@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { 
   Plus, Tag, ShoppingBag, Edit, Trash2, CheckCircle2, 
-  MapPin, X, Leaf, DollarSign, Calendar, Compass, AlertCircle
+  MapPin, X, Leaf, DollarSign, Calendar, Compass, AlertCircle, RefreshCw
 } from 'lucide-react';
 import { api } from '../api';
 import { formatDate } from '../utils/dateFormatter';
@@ -10,6 +10,7 @@ export default function FarmerListingsView({ onNavigate }) {
   const [listings, setListings] = useState([]);
   const [farms, setFarms] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [errorMsg, setErrorMsg] = useState(null);
 
   useEffect(() => {
     loadData();
@@ -17,16 +18,19 @@ export default function FarmerListingsView({ onNavigate }) {
 
   const loadData = async () => {
     setLoading(true);
+    setErrorMsg(null);
     try {
       const user = api.getUser();
+      const prodParams = user?.id ? { seller_id: user.id } : {};
       const [prods, farmList] = await Promise.all([
-        api.getProducts({ seller_id: user?.id }),
-        api.getFarms()
+        api.getProducts(prodParams),
+        api.getFarms().catch(() => [])
       ]);
       setListings(prods || []);
       setFarms(farmList || []);
     } catch (err) {
       console.error(err);
+      setErrorMsg(err?.message || 'Unable to load produce listings. Please check backend connection.');
     } finally {
       setLoading(false);
     }
@@ -55,7 +59,34 @@ export default function FarmerListingsView({ onNavigate }) {
       </div>
 
       {/* Grid of Listings */}
-      {listings.length === 0 ? (
+      {errorMsg && (
+        <div style={{
+          marginBottom: '18px',
+          padding: '12px 16px',
+          borderRadius: '12px',
+          background: '#FEF2F2',
+          border: '1px solid #FCA5A5',
+          color: '#991B1B',
+          fontSize: '0.84rem',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          gap: '12px'
+        }}>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
+            <AlertCircle size={16} /> {errorMsg}
+          </span>
+          <button type="button" className="btn-secondary" onClick={loadData} style={{ padding: '5px 12px', fontSize: '0.78rem' }}>
+            Retry
+          </button>
+        </div>
+      )}
+
+      {loading ? (
+        <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '35vh' }}>
+          <RefreshCw className="animate-spin" size={30} color="var(--forest-800)" />
+        </div>
+      ) : listings.length === 0 ? (
         <div className="glass-card" style={{ padding: '40px', textAlign: 'center' }}>
           <ShoppingBag size={40} color="var(--forest-800)" style={{ margin: '0 auto 12px' }} />
           <h3 style={{ fontSize: '1.15rem', color: 'var(--text-primary)', fontFamily: "'Fraunces', serif" }}>No Active Listings Posted</h3>

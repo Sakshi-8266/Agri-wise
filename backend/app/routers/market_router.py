@@ -3,7 +3,7 @@ from sqlalchemy.orm import Session
 from ..database import get_db
 from ..schemas import MarketForecastResponse
 from ..services.demand_forecaster import demand_service, COMMODITY_BASELINES
-from ..auth import get_current_user
+from ..auth import get_optional_current_user
 
 router = APIRouter(prefix="/market", tags=["Market Intelligence & Demand Forecasting"])
 
@@ -18,6 +18,6 @@ def get_supported_commodities():
 def get_market_forecast(
     product: str = Query("Wheat", description="Crop/Commodity name"),
     location: str = Query("Central Mandi Hub", description="Mandi/Region"),
-    current_user = Depends(get_current_user)
+    current_user = Depends(get_optional_current_user)
 ):
     return demand_service.forecast(product, location)

@@ -322,7 +322,11 @@ export const api = {
 
   // Marketplace
   getProducts: (params = {}) => {
-    const q = new URLSearchParams(params).toString();
+    const clean = {};
+    Object.entries(params || {}).forEach(([k, v]) => {
+      if (v !== undefined && v !== null && v !== '') clean[k] = v;
+    });
+    const q = new URLSearchParams(clean).toString();
     return api.request(`/products${q ? '?' + q : ''}`);
   },
   createProduct: (prod) => api.request('/products', { method: 'POST', body: JSON.stringify(prod) }),

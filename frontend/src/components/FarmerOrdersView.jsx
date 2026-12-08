@@ -9,6 +9,7 @@ import { api } from '../api';
 export default function FarmerOrdersView() {
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [errorMsg, setErrorMsg] = useState(null);
 
   // Tracking modal state for Farmer
   const [trackingOrder, setTrackingOrder] = useState(null);
@@ -22,11 +23,13 @@ export default function FarmerOrdersView() {
 
   const loadOrders = async () => {
     setLoading(true);
+    setErrorMsg(null);
     try {
       const data = await api.getOrders();
       setOrders(data || []);
     } catch (err) {
       console.error(err);
+      setErrorMsg(err?.message || 'Unable to load purchase orders. Please check backend connection.');
     } finally {
       setLoading(false);
     }
@@ -79,6 +82,29 @@ export default function FarmerOrdersView() {
           <RefreshCw size={16} /> Refresh Orders
         </button>
       </div>
+
+      {errorMsg && (
+        <div style={{
+          marginBottom: '18px',
+          padding: '12px 16px',
+          borderRadius: '12px',
+          background: '#FEF2F2',
+          border: '1px solid #FCA5A5',
+          color: '#991B1B',
+          fontSize: '0.84rem',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          gap: '12px'
+        }}>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
+            <AlertCircle size={16} /> {errorMsg}
+          </span>
+          <button type="button" className="btn-secondary" onClick={loadOrders} style={{ padding: '5px 12px', fontSize: '0.78rem' }}>
+            Retry
+          </button>
+        </div>
+      )}
 
       {loading ? (
         <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '40vh' }}>
@@ -135,7 +161,7 @@ export default function FarmerOrdersView() {
                   <div style={{ textAlign: 'right' }}>
                     <span style={{ fontSize: '0.74rem', color: 'var(--text-muted)' }}>PAYOUT VALUE</span>
                     <div style={{ fontSize: '1.45rem', fontWeight: 800, color: 'var(--forest-800)', fontFamily: "'Fraunces', serif" }}>
-                      ₹{o.total_amount.toLocaleString()}
+                      ₹{(o.total_amount ?? 0).toLocaleString()}
                     </div>
                   </div>
                 </div>
@@ -148,7 +174,7 @@ export default function FarmerOrdersView() {
                         {itm.product_name} <span style={{ color: 'var(--text-muted)', fontWeight: 400 }}>× {itm.quantity} {itm.unit}</span>
                       </span>
                       <span style={{ color: 'var(--forest-800)', fontWeight: 700 }}>
-                        ₹{itm.total_price.toLocaleString()} (@ ₹{itm.agreed_price_per_unit}/{itm.unit})
+                        ₹{(itm.total_price ?? 0).toLocaleString()} (@ ₹{itm.agreed_price_per_unit}/{itm.unit})
                       </span>
                     </div>
                   ))}
