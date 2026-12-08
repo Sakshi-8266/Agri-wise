@@ -4,38 +4,42 @@
   --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
 
-  /* 1. Fresh Green (Base & Growth) */
-  --bg-primary: #ECFDF5;       /* Background Canvas: Mint Mist */
-  --bg-secondary: #E6F9F0;     /* Soft Mint Tint */
+  /* 1. Fresh Light Botanical Green (Meadow & Leaf) */
+  --bg-primary: #F3FAF5;       /* Background Canvas: Soft Meadow Mist */
+  --bg-secondary: #E6F4EB;     /* Soft Leaf Sage */
   --bg-card: #FFFFFF;          /* Card Surface: Crisp White */
-  --bg-card-hover: #F0FDF4;
+  --bg-card-hover: #EDF8F0;
   --bg-input: #FFFFFF;
   
-  --border-subtle: rgba(6, 78, 59, 0.14);
-  --border-card: rgba(6, 78, 59, 0.10);    /* Sage-tinted Card Border */
-  --border-focus: #10B981;                 /* Emerald Pulse */
+  --border-subtle: rgba(36, 107, 67, 0.16);
+  --border-card: rgba(36, 107, 67, 0.10);    /* Soft Sage Card Border */
+  --border-focus: #38A169;                   /* Natural Leaf Accent */
 
-  /* Deep Forest: Sidebar, Primary CTA, Dark Surfaces */
-  --primary-dark: #064E3B;
-  --primary-dark-hover: #043D2E;
-  --forest-900: #022C22;
-  --forest-800: #064E3B;
-  --forest-700: #046A4E;
-  --forest-600: #059669;
+  /* Natural Botanical Leaf Greens */
+  --primary-dark: #246B43;
+  --primary-dark-hover: #1D5937;
+  --forest-900: #17492D;
+  --forest-800: #246B43;
+  --forest-700: #2E8B57;
+  --forest-600: #38A169;
 
-  /* Emerald Pulse: Growth, Upward KPI trends (+19.4%), Brand Accent */
-  --brand-primary: #10B981;
-  --brand-harvest: #10B981;
-  --brand-harvest-light: #ECFDF5;
-  --brand-harvest-dark: #047857;
-  --emerald-pulse: #10B981;
-  --accent-emerald: #10B981;
-  --accent-emerald-light: #ECFDF5;
-  --accent-emerald-dark: #047857;
+  /* Leaf Pulse: Growth & Fresh Accents */
+  --brand-primary: #38A169;
+  --brand-harvest: #38A169;
+  --brand-harvest-light: #EAF7EF;
+  --brand-harvest-dark: #246B43;
+  --emerald-pulse: #38A169;
+  --accent-emerald: #38A169;
+  --accent-emerald-light: #EAF7EF;
+  --accent-emerald-dark: #246B43;
 
-  /* Sage Tint & Mint Mist */
-  --sage-tint: #A7F3D0;
-  --mint-mist: #ECFDF5;
+  /* Light Sage & Meadow Scales */
+  --sage-100: #E3F5E9;
+  --sage-200: #C5EAD3;
+  --sage-300: #95D5B2;
+  --sage-500: #40916C;
+  --sage-tint: #B7E4C7;
+  --mint-mist: #F2FAF4;
 
   /* 2. Vibrant Red (Alerts & Risk) */
   --crimson-alert: #EF4444;    /* Crimson Alert: Critical alerts, downward KPI (-3.8%), urgent actions */
@@ -57,14 +61,14 @@
   --accent-sky-light: #E0F2FE;
 
   /* Typography Colors */
-  --text-primary: #064E3B;       /* Deep Forest for Headings & Contrast */
-  --text-secondary: #374151;     /* Clean Slate/Charcoal for Subtitles */
-  --text-muted: #6B7280;         /* Soft Slate */
+  --text-primary: #1B5233;       /* Natural Leaf Green for Headings */
+  --text-secondary: #3D5A47;     /* Soft Sage-Slate for Subtitles */
+  --text-muted: #688272;         /* Muted Sage */
 
-  --shadow-sm: 0 2px 8px rgba(6, 78, 59, 0.04);
-  --shadow-md: 0 10px 28px rgba(6, 78, 59, 0.08);
-  --shadow-lg: 0 18px 42px rgba(6, 78, 59, 0.12);
-  --shadow-glow: 0 0 24px rgba(16, 185, 129, 0.22);
+  --shadow-sm: 0 2px 8px rgba(36, 107, 67, 0.05);
+  --shadow-md: 0 10px 28px rgba(36, 107, 67, 0.09);
+  --shadow-lg: 0 18px 42px rgba(36, 107, 67, 0.13);
+  --shadow-glow: 0 0 24px rgba(56, 161, 105, 0.22);
 
   --radius-sm: 8px;
   --radius-md: 14px;
@@ -73,20 +77,20 @@
 }
 
 [data-theme="dark"] {
-  --bg-primary: #022C22;
-  --bg-secondary: #064E3B;
-  --bg-card: #043D2E;
-  --bg-card-hover: #065F46;
-  --bg-input: #022C22;
+  --bg-primary: #17492D;
+  --bg-secondary: #246B43;
+  --bg-card: #1E5C3A;
+  --bg-card-hover: #237448;
+  --bg-input: #17492D;
 
-  --border-subtle: rgba(16, 185, 129, 0.25);
+  --border-subtle: rgba(56, 161, 105, 0.25);
   --border-card: rgba(167, 243, 208, 0.15);
-  --border-focus: #10B981;
+  --border-focus: #38A169;
 
-  --forest-800: #ECFDF5;
-  --text-primary: #ECFDF5;
-  --text-secondary: #A7F3D0;
-  --text-muted: #6EE7B7;
+  --forest-800: #F2FAF4;
+  --text-primary: #F2FAF4;
+  --text-secondary: #B7E4C7;
+  --text-muted: #8FD4AA;
 
   --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.5);
   --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.6);
@@ -114,8 +118,8 @@ body {
   min-height: 100vh;
   overflow-x: hidden;
   background-image: 
-    radial-gradient(circle at 12% 10%, rgba(16, 185, 129, 0.06) 0%, transparent 45%),
-    radial-gradient(circle at 88% 85%, rgba(6, 78, 59, 0.05) 0%, transparent 50%);
+    radial-gradient(circle at 12% 10%, rgba(56, 161, 105, 0.06) 0%, transparent 45%),
+    radial-gradient(circle at 88% 85%, rgba(36, 107, 67, 0.05) 0%, transparent 50%);
   background-attachment: fixed;
 }
 
@@ -161,7 +165,7 @@ button, input, select, textarea {
 .interactive-metric-card:hover {
   transform: translateY(-4px);
   border-color: var(--brand-primary) !important;
-  box-shadow: 0 12px 28px rgba(6, 78, 59, 0.12), 0 2px 6px rgba(16, 185, 129, 0.24) !important;
+  box-shadow: 0 12px 28px rgba(36, 107, 67, 0.12), 0 2px 6px rgba(56, 161, 105, 0.24) !important;
 }
 
 /* Interactive Action Signals */
@@ -172,7 +176,7 @@ button, input, select, textarea {
 
 .interactive-signal-card:hover {
   transform: translateY(-3px);
-  box-shadow: 0 10px 26px rgba(6, 78, 59, 0.08) !important;
+  box-shadow: 0 10px 26px rgba(36, 107, 67, 0.08) !important;
   border-color: var(--sage-tint) !important;
 }
 
@@ -189,14 +193,14 @@ button, input, select, textarea {
   align-items: center;
   gap: 8px;
   font-size: 0.88rem;
-  box-shadow: 0 4px 14px rgba(6, 78, 59, 0.22);
+  box-shadow: 0 4px 14px rgba(36, 107, 67, 0.22);
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .btn-primary:hover {
   background: var(--primary-dark-hover);
   transform: translateY(-1px);
-  box-shadow: 0 6px 20px rgba(6, 78, 59, 0.30);
+  box-shadow: 0 6px 20px rgba(36, 107, 67, 0.30);
 }
 
 .btn-harvest {
@@ -211,14 +215,14 @@ button, input, select, textarea {
   align-items: center;
   gap: 8px;
   font-size: 0.88rem;
-  box-shadow: 0 4px 14px rgba(16, 185, 129, 0.24);
+  box-shadow: 0 4px 14px rgba(56, 161, 105, 0.24);
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .btn-harvest:hover {
   background: var(--forest-600);
   transform: translateY(-1px);
-  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.36);
+  box-shadow: 0 6px 20px rgba(56, 161, 105, 0.36);
 }
 
 .btn-secondary {
@@ -238,7 +242,7 @@ button, input, select, textarea {
 }
 
 .btn-secondary:hover {
-  background: #ECFDF5;
+  background: #F2FAF4;
   border-color: var(--brand-primary);
   color: var(--brand-primary);
 }
@@ -259,7 +263,7 @@ button, input, select, textarea {
 }
 
 .btn-outline:hover {
-  background: rgba(6, 78, 59, 0.08);
+  background: rgba(36, 107, 67, 0.08);
 }
 
 /* Cohesive Badges with High Contrast */
@@ -275,9 +279,9 @@ button, input, select, textarea {
 }
 
 .badge-emerald {
-  background: #ECFDF5;
-  color: #065F46;
-  border: 1px solid #A7F3D0;
+  background: #F2FAF4;
+  color: #237448;
+  border: 1px solid #B7E4C7;
 }
 
 .badge-amber {
@@ -309,9 +313,9 @@ button, input, select, textarea {
 }
 
 .tag-verified {
-  background: #ECFDF5;
-  color: #064E3B;
-  border: 1px solid #A7F3D0;
+  background: #F2FAF4;
+  color: #246B43;
+  border: 1px solid #B7E4C7;
 }
 
 .tag-ai {
@@ -337,7 +341,7 @@ button, input, select, textarea {
   width: 100%;
   padding: 10px 14px;
   background: var(--bg-input);
-  border: 1px solid rgba(6, 78, 59, 0.18);
+  border: 1px solid rgba(36, 107, 67, 0.18);
   border-radius: var(--radius-sm);
   color: var(--text-primary);
   font-size: 0.92rem;
@@ -347,7 +351,7 @@ button, input, select, textarea {
 .form-input:focus, .form-select:focus, .form-textarea:focus {
   outline: none;
   border-color: var(--brand-primary);
-  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18);
+  box-shadow: 0 0 0 3px rgba(56, 161, 105, 0.18);
 }
 
 /* Animations */
@@ -438,7 +442,7 @@ button, input, select, textarea {
   background: var(--bg-primary);
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(6, 78, 59, 0.20);
+  background: rgba(36, 107, 67, 0.20);
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {

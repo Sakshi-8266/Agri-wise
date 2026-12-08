@@ -106,13 +106,13 @@ export default function IndiaPoliticalMap({
           {/* Active Pin Pill */}
           <div style={{
             background: '#ffffff',
-            border: '1.5px solid rgba(16, 185, 129, 0.35)',
+            border: '1.5px solid rgba(56, 161, 105, 0.35)',
             borderRadius: '999px',
             padding: '4px 12px',
             display: 'inline-flex',
             alignItems: 'center',
             gap: '8px',
-            boxShadow: '0 2px 8px rgba(6, 78, 59, 0.06)'
+            boxShadow: '0 2px 8px rgba(36, 107, 67, 0.06)'
           }}>
             <span style={{
               width: '8px',
@@ -121,7 +121,7 @@ export default function IndiaPoliticalMap({
               background: '#EF4444',
               display: 'inline-block'
             }} />
-            <span style={{ fontSize: '0.76rem', fontWeight: 800, color: '#064E3B' }}>
+            <span style={{ fontSize: '0.76rem', fontWeight: 800, color: '#246B43' }}>
               Active Pin: {currentCity}, {currentState}
             </span>
           </div>
@@ -140,7 +140,7 @@ export default function IndiaPoliticalMap({
               onClick={() => setMode('political')}
               style={{
                 border: 'none',
-                background: mode === 'political' ? '#064E3B' : 'transparent',
+                background: mode === 'political' ? '#246B43' : 'transparent',
                 color: mode === 'political' ? '#ffffff' : '#4B5563',
                 padding: '4px 10px',
                 borderRadius: '6px',
@@ -160,7 +160,7 @@ export default function IndiaPoliticalMap({
               onClick={() => setMode('agro')}
               style={{
                 border: 'none',
-                background: mode === 'agro' ? '#064E3B' : 'transparent',
+                background: mode === 'agro' ? '#246B43' : 'transparent',
                 color: mode === 'agro' ? '#ffffff' : '#4B5563',
                 padding: '4px 10px',
                 borderRadius: '6px',
@@ -184,11 +184,11 @@ export default function IndiaPoliticalMap({
         style={{
           position: 'relative',
           background: 'radial-gradient(ellipse at 50% 50%, #F0FDF4 0%, #E6F4EA 60%, #D1EBE1 100%)',
-          border: '1.5px solid rgba(6, 78, 59, 0.15)',
+          border: '1.5px solid rgba(36, 107, 67, 0.15)',
           borderRadius: '16px',
           padding: '12px',
           overflow: 'hidden',
-          boxShadow: 'inset 0 2px 10px rgba(6, 78, 59, 0.04)'
+          boxShadow: 'inset 0 2px 10px rgba(36, 107, 67, 0.04)'
         }}
         onMouseMove={(e) => {
           const rect = e.currentTarget.getBoundingClientRect();
@@ -202,19 +202,19 @@ export default function IndiaPoliticalMap({
             maxHeight,
             display: 'block',
             margin: '0 auto',
-            filter: 'drop-shadow(0 4px 12px rgba(6, 78, 59, 0.08))'
+            filter: 'drop-shadow(0 4px 12px rgba(36, 107, 67, 0.08))'
           }}
           onClick={handleSvgClick}
         >
           <defs>
             {/* Fine geographic grid */}
             <pattern id="indiaPoliticalGrid" width="18" height="18" patternUnits="userSpaceOnUse">
-              <circle cx="2" cy="2" r="0.8" fill="rgba(6, 78, 59, 0.07)" />
+              <circle cx="2" cy="2" r="0.8" fill="rgba(36, 107, 67, 0.07)" />
             </pattern>
 
             {/* Selected State Glow Filter */}
             <filter id="activeStateGlow" x="-20%" y="-20%" width="140%" height="140%">
-              <feDropShadow dx="0" dy="2" stdDeviation="4" floodColor="#064E3B" floodOpacity="0.4" />
+              <feDropShadow dx="0" dy="2" stdDeviation="4" floodColor="#246B43" floodOpacity="0.4" />
             </filter>
 
             {/* Hover State Glow */}
@@ -227,13 +227,13 @@ export default function IndiaPoliticalMap({
           <rect width="100%" height="100%" fill="url(#indiaPoliticalGrid)" rx="12" />
 
           {/* Ambient Bay of Bengal / Arabian Sea Watermark */}
-          <text x="75" y="460" fontSize="11" fontWeight="700" fill="rgba(6, 78, 59, 0.20)" letterSpacing="2">
+          <text x="75" y="460" fontSize="11" fontWeight="700" fill="rgba(36, 107, 67, 0.20)" letterSpacing="2">
             ARABIAN SEA
           </text>
-          <text x="350" y="440" fontSize="11" fontWeight="700" fill="rgba(6, 78, 59, 0.20)" letterSpacing="2">
+          <text x="350" y="440" fontSize="11" fontWeight="700" fill="rgba(36, 107, 67, 0.20)" letterSpacing="2">
             BAY OF BENGAL
           </text>
-          <text x="200" y="585" fontSize="11" fontWeight="700" fill="rgba(6, 78, 59, 0.20)" letterSpacing="2">
+          <text x="200" y="585" fontSize="11" fontWeight="700" fill="rgba(36, 107, 67, 0.20)" letterSpacing="2">
             INDIAN OCEAN
           </text>
 
@@ -247,21 +247,21 @@ export default function IndiaPoliticalMap({
               let fillColor = '#FFFFFF';
               if (mode === 'political') {
                 fillColor = isSelected 
-                  ? '#10B981' 
+                  ? '#38A169' 
                   : isHovered 
                     ? '#FDE68A' 
                     : POLITICAL_TINTS[idx % POLITICAL_TINTS.length];
               } else {
                 // Agro mode
                 fillColor = isSelected 
-                  ? '#064E3B' 
+                  ? '#246B43' 
                   : isHovered 
                     ? '#F59E0B' 
                     : state.color;
               }
 
               const strokeColor = isSelected 
-                ? '#064E3B' 
+                ? '#246B43' 
                 : isHovered 
                   ? '#B45309' 
                   : '#4B5563';
@@ -303,7 +303,7 @@ export default function IndiaPoliticalMap({
                 cy={s.cy}
                 r="14"
                 fill="none"
-                stroke="#064E3B"
+                stroke="#246B43"
                 strokeWidth="2"
                 strokeDasharray="3 3"
                 opacity="0.6"
@@ -333,7 +333,7 @@ export default function IndiaPoliticalMap({
                     cx="0"
                     cy="0"
                     r={isSelectedCity ? 7 : 3.5}
-                    fill={isSelectedCity ? '#EF4444' : '#064E3B'}
+                    fill={isSelectedCity ? '#EF4444' : '#246B43'}
                     stroke="#FFFFFF"
                     strokeWidth={isSelectedCity ? 2 : 1.2}
                     filter="drop-shadow(0 1px 3px rgba(0,0,0,0.3))"
@@ -345,7 +345,7 @@ export default function IndiaPoliticalMap({
                     y="3"
                     fontSize={isSelectedCity ? "8.5" : "7"}
                     fontWeight={isSelectedCity ? "900" : "700"}
-                    fill={isSelectedCity ? "#991B1B" : "#064E3B"}
+                    fill={isSelectedCity ? "#991B1B" : "#246B43"}
                     stroke="#FFFFFF"
                     strokeWidth="2"
                     paintOrder="stroke"
@@ -389,7 +389,7 @@ export default function IndiaPoliticalMap({
               position: 'absolute',
               left: `${Math.min(Math.max(mousePos.x + 12, 10), 320)}px`,
               top: `${Math.max(mousePos.y - 45, 10)}px`,
-              background: 'rgba(6, 78, 59, 0.95)',
+              background: 'rgba(36, 107, 67, 0.95)',
               backdropFilter: 'blur(8px)',
               color: '#FFFFFF',
               borderRadius: '8px',
@@ -404,7 +404,7 @@ export default function IndiaPoliticalMap({
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
               <span>📍 {hoveredState.name}</span>
-              <span style={{ fontSize: '0.62rem', color: '#A7F3D0', fontWeight: 600 }}>
+              <span style={{ fontSize: '0.62rem', color: '#B7E4C7', fontWeight: 600 }}>
                 (Tap to Select)
               </span>
             </div>
@@ -422,7 +422,7 @@ export default function IndiaPoliticalMap({
         color: '#6B7280'
       }}>
         <span>💡 Click any state or mandi hub to shift agronomic advisory</span>
-        <span style={{ fontWeight: 700, color: '#064E3B' }}>36 States &amp; UTs</span>
+        <span style={{ fontWeight: 700, color: '#246B43' }}>36 States &amp; UTs</span>
       </div>
     </div>
   );

@@ -479,17 +479,17 @@ export default function AgronomyAssistantView() {
             width: '44px',
             height: '44px',
             borderRadius: '14px',
-            background: 'linear-gradient(135deg, #064E3B 0%, #046A4E 100%)',
+            background: 'linear-gradient(135deg, #246B43 0%, #2E8B57 100%)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            boxShadow: '0 6px 16px rgba(6, 78, 59, 0.22)'
+            boxShadow: '0 6px 16px rgba(36, 107, 67, 0.22)'
           }}>
             <CustomAgriLogo size={26} variant="icon" />
           </div>
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-              <h2 style={{ fontSize: '1.45rem', color: '#064E3B', fontWeight: 800, margin: 0, letterSpacing: '-0.02em' }}>
+              <h2 style={{ fontSize: '1.45rem', color: '#246B43', fontWeight: 800, margin: 0, letterSpacing: '-0.02em' }}>
                 Rakshak AI Copilot
               </h2>
               <span style={{
@@ -500,15 +500,15 @@ export default function AgronomyAssistantView() {
                 fontWeight: 700,
                 padding: '2px 9px',
                 borderRadius: '999px',
-                background: isLiveAiActive ? '#ECFDF5' : '#FEF3C7',
-                color: isLiveAiActive ? '#065F46' : '#92400E',
-                border: isLiveAiActive ? '1px solid #A7F3D0' : '1px solid #FDE68A'
+                background: isLiveAiActive ? '#F2FAF4' : '#FEF3C7',
+                color: isLiveAiActive ? '#237448' : '#92400E',
+                border: isLiveAiActive ? '1px solid #B7E4C7' : '1px solid #FDE68A'
               }}>
                 <span style={{
                   width: '6px',
                   height: '6px',
                   borderRadius: '50%',
-                  background: isLiveAiActive ? '#10B981' : '#F59E0B'
+                  background: isLiveAiActive ? '#38A169' : '#F59E0B'
                 }} />
                 {llmConfig.apiKey
                   ? `${llmConfig.provider.toUpperCase()} Live`
@@ -528,7 +528,7 @@ export default function AgronomyAssistantView() {
           <div style={{
             display: 'inline-flex',
             background: '#FFFFFF',
-            border: '1px solid rgba(6, 78, 59, 0.12)',
+            border: '1px solid rgba(36, 107, 67, 0.12)',
             borderRadius: '12px',
             padding: '3px',
             gap: '3px',
@@ -544,7 +544,7 @@ export default function AgronomyAssistantView() {
                 padding: '7px 14px',
                 borderRadius: '9px',
                 border: 'none',
-                background: viewMode === 'text' ? '#064E3B' : 'transparent',
+                background: viewMode === 'text' ? '#246B43' : 'transparent',
                 color: viewMode === 'text' ? '#FFFFFF' : '#4B5563',
                 fontWeight: 700,
                 fontSize: '0.8rem',
@@ -566,7 +566,7 @@ export default function AgronomyAssistantView() {
                 padding: '7px 14px',
                 borderRadius: '9px',
                 border: 'none',
-                background: viewMode === 'voice' ? '#064E3B' : 'transparent',
+                background: viewMode === 'voice' ? '#246B43' : 'transparent',
                 color: viewMode === 'voice' ? '#FFFFFF' : '#4B5563',
                 fontWeight: 700,
                 fontSize: '0.8rem',
@@ -574,7 +574,7 @@ export default function AgronomyAssistantView() {
                 transition: 'all 0.15s ease'
               }}
             >
-              <Mic size={14} color={viewMode === 'voice' ? '#F59E0B' : '#10B981'} />
+              <Mic size={14} color={viewMode === 'voice' ? '#F59E0B' : '#38A169'} />
               <span>Voice Copilot</span>
             </button>
           </div>
@@ -587,9 +587,9 @@ export default function AgronomyAssistantView() {
               height: '38px',
               padding: '0 12px',
               borderRadius: '12px',
-              border: showLlmSettings ? '1.5px solid #064E3B' : '1px solid rgba(6, 78, 59, 0.14)',
-              background: showLlmSettings ? '#ECFDF5' : '#FFFFFF',
-              color: '#064E3B',
+              border: showLlmSettings ? '1.5px solid #246B43' : '1px solid rgba(36, 107, 67, 0.14)',
+              background: showLlmSettings ? '#F2FAF4' : '#FFFFFF',
+              color: '#246B43',
               fontSize: '0.78rem',
               fontWeight: 700,
               cursor: 'pointer',
@@ -599,7 +599,7 @@ export default function AgronomyAssistantView() {
               boxShadow: 'var(--shadow-sm)'
             }}
           >
-            <KeyRound size={14} color="#10B981" />
+            <KeyRound size={14} color="#38A169" />
             <span>AI Key</span>
           </button>
 
@@ -618,7 +618,7 @@ export default function AgronomyAssistantView() {
           boxShadow: 'var(--shadow-sm)'
         }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px', flexWrap: 'wrap', gap: '8px' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.84rem', fontWeight: 800, color: '#064E3B' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.84rem', fontWeight: 800, color: '#246B43' }}>
               <Sparkles size={15} color="#F59E0B" />
               <span>Connect Live Generative AI (Gemini / Groq / OpenAI / OpenRouter)</span>
             </div>
@@ -633,11 +633,11 @@ export default function AgronomyAssistantView() {
               style={{
                 padding: '8px 12px',
                 borderRadius: '10px',
-                border: '1px solid rgba(6, 78, 59, 0.18)',
+                border: '1px solid rgba(36, 107, 67, 0.18)',
                 fontSize: '0.8rem',
                 fontWeight: 700,
                 background: '#F9FAFB',
-                color: '#064E3B'
+                color: '#246B43'
               }}
             >
               <option value="gemini">Google Gemini (aistudio.google.com)</option>
@@ -656,10 +656,10 @@ export default function AgronomyAssistantView() {
                 minWidth: '220px',
                 padding: '8px 12px',
                 borderRadius: '10px',
-                border: '1px solid rgba(6, 78, 59, 0.18)',
+                border: '1px solid rgba(36, 107, 67, 0.18)',
                 fontSize: '0.8rem',
                 background: '#FFFFFF',
-                color: '#064E3B'
+                color: '#246B43'
               }}
             />
             <button
@@ -677,7 +677,7 @@ export default function AgronomyAssistantView() {
       {/* 2. Slim Unified Telemetry Ribbon */}
       <div style={{
         background: '#FFFFFF',
-        border: '1px solid rgba(6, 78, 59, 0.10)',
+        border: '1px solid rgba(36, 107, 67, 0.10)',
         borderRadius: '14px',
         padding: '10px 16px',
         marginBottom: '16px',
@@ -689,13 +689,13 @@ export default function AgronomyAssistantView() {
         gap: '10px'
       }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '14px', flexWrap: 'wrap', fontSize: '0.78rem', color: '#374151' }}>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', fontWeight: 700, color: '#064E3B' }}>
-            <MapPin size={14} color="#10B981" />
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', fontWeight: 700, color: '#246B43' }}>
+            <MapPin size={14} color="#38A169" />
             {activeLocLabel}
           </span>
           <span style={{ color: '#D1D5DB' }}>|</span>
           <span>
-            Soil: <strong style={{ color: '#064E3B' }}>{regionalAdvisory?.soilType || 'Alluvial Loam'}</strong> (pH {regionalAdvisory?.phRange || '7.2–7.8'})
+            Soil: <strong style={{ color: '#246B43' }}>{regionalAdvisory?.soilType || 'Alluvial Loam'}</strong> (pH {regionalAdvisory?.phRange || '7.2–7.8'})
           </span>
         </div>
 
@@ -706,14 +706,14 @@ export default function AgronomyAssistantView() {
               alignItems: 'center',
               gap: '4px',
               fontSize: '0.73rem',
-              background: '#ECFDF5',
-              color: '#064E3B',
+              background: '#F2FAF4',
+              color: '#246B43',
               padding: '4px 10px',
               borderRadius: '999px',
               fontWeight: 700,
-              border: '1px solid #A7F3D0'
+              border: '1px solid #B7E4C7'
             }}>
-              <Sprout size={12} color="#10B981" />
+              <Sprout size={12} color="#38A169" />
               {c.crop_name ? c.crop_name : c.name.split('(')[0].trim()}
             </span>
           ))}
@@ -744,7 +744,7 @@ export default function AgronomyAssistantView() {
           {showHistorySidebar && (
             <div style={{
               background: '#FFFFFF',
-              border: '1px solid rgba(6, 78, 59, 0.10)',
+              border: '1px solid rgba(36, 107, 67, 0.10)',
               borderRadius: '18px',
               padding: '14px',
               boxShadow: 'var(--shadow-sm)',
@@ -759,7 +759,7 @@ export default function AgronomyAssistantView() {
                 onClick={handleStartNewChat}
                 style={{
                   width: '100%',
-                  background: '#064E3B',
+                  background: '#246B43',
                   color: '#FFFFFF',
                   border: 'none',
                   borderRadius: '11px',
@@ -772,7 +772,7 @@ export default function AgronomyAssistantView() {
                   justifyContent: 'center',
                   gap: '6px',
                   marginBottom: '12px',
-                  boxShadow: '0 4px 12px rgba(6, 78, 59, 0.18)'
+                  boxShadow: '0 4px 12px rgba(36, 107, 67, 0.18)'
                 }}
               >
                 <Plus size={15} />
@@ -805,8 +805,8 @@ export default function AgronomyAssistantView() {
                         style={{
                           padding: '9px 10px',
                           borderRadius: '10px',
-                          background: isActive ? '#ECFDF5' : 'transparent',
-                          borderLeft: isActive ? '3px solid #10B981' : '3px solid transparent',
+                          background: isActive ? '#F2FAF4' : 'transparent',
+                          borderLeft: isActive ? '3px solid #38A169' : '3px solid transparent',
                           cursor: 'pointer',
                           display: 'flex',
                           alignItems: 'center',
@@ -821,7 +821,7 @@ export default function AgronomyAssistantView() {
                           <div style={{
                             fontSize: '0.79rem',
                             fontWeight: isActive ? 700 : 600,
-                            color: isActive ? '#064E3B' : '#374151',
+                            color: isActive ? '#246B43' : '#374151',
                             overflow: 'hidden',
                             textOverflow: 'ellipsis',
                             whiteSpace: 'nowrap'
@@ -881,7 +881,7 @@ export default function AgronomyAssistantView() {
           {/* Main Chat Card */}
           <div style={{
             background: '#FFFFFF',
-            border: '1px solid rgba(6, 78, 59, 0.10)',
+            border: '1px solid rgba(36, 107, 67, 0.10)',
             borderRadius: '18px',
             boxShadow: 'var(--shadow-sm)',
             display: 'flex',
@@ -894,7 +894,7 @@ export default function AgronomyAssistantView() {
             {/* Chat Canvas Toolbar */}
             <div style={{
               padding: '11px 18px',
-              borderBottom: '1px solid rgba(6, 78, 59, 0.08)',
+              borderBottom: '1px solid rgba(36, 107, 67, 0.08)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'space-between',
@@ -918,7 +918,7 @@ export default function AgronomyAssistantView() {
                 >
                   {showHistorySidebar ? <PanelLeftClose size={16} /> : <PanelLeftOpen size={16} />}
                 </button>
-                <span style={{ fontSize: '0.86rem', fontWeight: 700, color: '#064E3B' }}>
+                <span style={{ fontSize: '0.86rem', fontWeight: 700, color: '#246B43' }}>
                   {activeConversationId ? `Consultation #${activeConversationId}` : 'Active Agronomic Session'}
                 </span>
               </div>
@@ -950,12 +950,12 @@ export default function AgronomyAssistantView() {
                   type="button"
                   onClick={handleStartNewChat}
                   style={{
-                    background: '#ECFDF5',
-                    border: '1px solid #A7F3D0',
+                    background: '#F2FAF4',
+                    border: '1px solid #B7E4C7',
                     borderRadius: '8px',
                     padding: '5px 11px',
                     fontSize: '0.74rem',
-                    color: '#064E3B',
+                    color: '#246B43',
                     fontWeight: 700,
                     cursor: 'pointer'
                   }}
@@ -994,26 +994,26 @@ export default function AgronomyAssistantView() {
                       width: '32px',
                       height: '32px',
                       borderRadius: '10px',
-                      background: isUser ? '#10B981' : '#064E3B',
+                      background: isUser ? '#38A169' : '#246B43',
                       color: '#FFFFFF',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
                       flexShrink: 0,
                       marginTop: '2px',
-                      boxShadow: '0 2px 6px rgba(6, 78, 59, 0.14)'
+                      boxShadow: '0 2px 6px rgba(36, 107, 67, 0.14)'
                     }}>
                       {isUser ? <User size={16} color="#FFFFFF" /> : <CustomAgriLogo size={18} variant="icon" />}
                     </div>
 
                     {/* Message Bubble */}
                     <div style={{
-                      background: isUser ? 'linear-gradient(135deg, #064E3B 0%, #046A4E 100%)' : '#FFFFFF',
+                      background: isUser ? 'linear-gradient(135deg, #246B43 0%, #2E8B57 100%)' : '#FFFFFF',
                       color: isUser ? '#FFFFFF' : '#1F2937',
-                      border: isUser ? 'none' : '1px solid rgba(6, 78, 59, 0.10)',
+                      border: isUser ? 'none' : '1px solid rgba(36, 107, 67, 0.10)',
                       borderRadius: isUser ? '16px 4px 16px 16px' : '4px 16px 16px 16px',
                       padding: '13px 16px',
-                      boxShadow: isUser ? '0 4px 14px rgba(6, 78, 59, 0.18)' : '0 2px 10px rgba(6, 78, 59, 0.04)',
+                      boxShadow: isUser ? '0 4px 14px rgba(36, 107, 67, 0.18)' : '0 2px 10px rgba(36, 107, 67, 0.04)',
                       fontSize: '0.87rem'
                     }}>
                       <AiMessageContent text={m.content} inverted={isUser} />
@@ -1022,14 +1022,14 @@ export default function AgronomyAssistantView() {
                       <div style={{
                         marginTop: '10px',
                         paddingTop: !isUser ? '8px' : '0',
-                        borderTop: !isUser ? '1px solid rgba(6, 78, 59, 0.06)' : 'none',
+                        borderTop: !isUser ? '1px solid rgba(36, 107, 67, 0.06)' : 'none',
                         display: 'flex',
                         justifyContent: 'space-between',
                         alignItems: 'center',
                         gap: '10px',
                         flexWrap: 'wrap'
                       }}>
-                        <span style={{ fontSize: '0.67rem', color: isUser ? '#A7F3D0' : '#9CA3AF' }}>
+                        <span style={{ fontSize: '0.67rem', color: isUser ? '#B7E4C7' : '#9CA3AF' }}>
                           {m.timestamp}
                         </span>
 
@@ -1040,12 +1040,12 @@ export default function AgronomyAssistantView() {
                                 type="button"
                                 onClick={() => setExpandedSources(prev => ({ ...prev, [idx]: !prev[idx] }))}
                                 style={{
-                                  background: sourcesOpen ? '#ECFDF5' : '#F9FAFB',
-                                  border: '1px solid rgba(6, 78, 59, 0.12)',
+                                  background: sourcesOpen ? '#F2FAF4' : '#F9FAFB',
+                                  border: '1px solid rgba(36, 107, 67, 0.12)',
                                   borderRadius: '999px',
                                   padding: '3px 9px',
                                   fontSize: '0.69rem',
-                                  color: '#064E3B',
+                                  color: '#246B43',
                                   fontWeight: 700,
                                   cursor: 'pointer',
                                   display: 'inline-flex',
@@ -1053,7 +1053,7 @@ export default function AgronomyAssistantView() {
                                   gap: '4px'
                                 }}
                               >
-                                <BookOpen size={11} color="#10B981" />
+                                <BookOpen size={11} color="#38A169" />
                                 <span>{m.sources.length} {m.sources.length === 1 ? 'Source' : 'Sources'}</span>
                                 {sourcesOpen ? <ChevronUp size={11} /> : <ChevronDown size={11} />}
                               </button>
@@ -1065,11 +1065,11 @@ export default function AgronomyAssistantView() {
                               title="Copy response"
                               style={{
                                 background: '#F9FAFB',
-                                border: '1px solid rgba(6, 78, 59, 0.10)',
+                                border: '1px solid rgba(36, 107, 67, 0.10)',
                                 borderRadius: '999px',
                                 padding: '3px 8px',
                                 fontSize: '0.69rem',
-                                color: copiedIdx === idx ? '#059669' : '#4B5563',
+                                color: copiedIdx === idx ? '#38A169' : '#4B5563',
                                 fontWeight: 600,
                                 cursor: 'pointer',
                                 display: 'inline-flex',
@@ -1085,12 +1085,12 @@ export default function AgronomyAssistantView() {
                               type="button"
                               onClick={() => handleSpeakMessage(m.content, idx)}
                               style={{
-                                background: speakingIdx === idx ? '#FEE2E2' : '#ECFDF5',
-                                border: speakingIdx === idx ? '1px solid #FCA5A5' : '1px solid #A7F3D0',
+                                background: speakingIdx === idx ? '#FEE2E2' : '#F2FAF4',
+                                border: speakingIdx === idx ? '1px solid #FCA5A5' : '1px solid #B7E4C7',
                                 borderRadius: '999px',
                                 padding: '3px 9px',
                                 fontSize: '0.69rem',
-                                color: speakingIdx === idx ? '#B91C1C' : '#065F46',
+                                color: speakingIdx === idx ? '#B91C1C' : '#237448',
                                 display: 'inline-flex',
                                 alignItems: 'center',
                                 gap: '4px',
@@ -1113,14 +1113,14 @@ export default function AgronomyAssistantView() {
                               key={sIdx}
                               style={{
                                 background: '#F9FAFB',
-                                border: '1px solid rgba(6, 78, 59, 0.08)',
+                                border: '1px solid rgba(36, 107, 67, 0.08)',
                                 borderRadius: '10px',
                                 padding: '8px 10px'
                               }}
                             >
                               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
-                                <strong style={{ fontSize: '0.74rem', color: '#064E3B' }}>{src.title}</strong>
-                                <span style={{ fontSize: '0.67rem', color: '#059669', fontWeight: 700, flexShrink: 0 }}>
+                                <strong style={{ fontSize: '0.74rem', color: '#246B43' }}>{src.title}</strong>
+                                <span style={{ fontSize: '0.67rem', color: '#38A169', fontWeight: 700, flexShrink: 0 }}>
                                   {Math.round((src.relevance_score || 0.95) * 100)}% match
                                 </span>
                               </div>
@@ -1152,25 +1152,25 @@ export default function AgronomyAssistantView() {
                       style={{
                         textAlign: 'left',
                         background: '#FFFFFF',
-                        border: '1px solid rgba(6, 78, 59, 0.12)',
+                        border: '1px solid rgba(36, 107, 67, 0.12)',
                         borderRadius: '14px',
                         padding: '12px 14px',
                         cursor: 'pointer',
                         transition: 'all 0.16s ease',
-                        boxShadow: '0 2px 6px rgba(6, 78, 59, 0.03)'
+                        boxShadow: '0 2px 6px rgba(36, 107, 67, 0.03)'
                       }}
                       onMouseEnter={(e) => {
-                        e.currentTarget.style.borderColor = '#10B981';
-                        e.currentTarget.style.background = '#ECFDF5';
+                        e.currentTarget.style.borderColor = '#38A169';
+                        e.currentTarget.style.background = '#F2FAF4';
                         e.currentTarget.style.transform = 'translateY(-1px)';
                       }}
                       onMouseLeave={(e) => {
-                        e.currentTarget.style.borderColor = 'rgba(6, 78, 59, 0.12)';
+                        e.currentTarget.style.borderColor = 'rgba(36, 107, 67, 0.12)';
                         e.currentTarget.style.background = '#FFFFFF';
                         e.currentTarget.style.transform = 'translateY(0)';
                       }}
                     >
-                      <div style={{ fontSize: '0.81rem', fontWeight: 700, color: '#064E3B' }}>{p.title}</div>
+                      <div style={{ fontSize: '0.81rem', fontWeight: 700, color: '#246B43' }}>{p.title}</div>
                       <div style={{ fontSize: '0.72rem', color: '#6B7280', marginTop: '2px' }}>{p.subtitle}</div>
                     </button>
                   ))}
@@ -1181,14 +1181,14 @@ export default function AgronomyAssistantView() {
               {loading && (
                 <div style={{ display: 'flex', gap: '10px', alignSelf: 'flex-start', maxWidth: '80%' }}>
                   <div style={{
-                    width: '32px', height: '32px', borderRadius: '10px', background: '#064E3B',
+                    width: '32px', height: '32px', borderRadius: '10px', background: '#246B43',
                     display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0
                   }}>
                     <CustomAgriLogo size={18} variant="icon" />
                   </div>
                   <div style={{
                     background: '#FFFFFF',
-                    border: '1px solid rgba(6, 78, 59, 0.10)',
+                    border: '1px solid rgba(36, 107, 67, 0.10)',
                     borderRadius: '4px 16px 16px 16px',
                     padding: '10px 14px',
                     minWidth: '250px'
@@ -1242,7 +1242,7 @@ export default function AgronomyAssistantView() {
             </div>
 
             {/* Modern Pill Input Composer */}
-            <div style={{ padding: '12px 16px', background: '#FFFFFF', borderTop: '1px solid rgba(6, 78, 59, 0.08)' }}>
+            <div style={{ padding: '12px 16px', background: '#FFFFFF', borderTop: '1px solid rgba(36, 107, 67, 0.08)' }}>
               <form
                 onSubmit={(e) => { e.preventDefault(); handleSendMessage(); }}
                 style={{
@@ -1250,7 +1250,7 @@ export default function AgronomyAssistantView() {
                   alignItems: 'center',
                   gap: '8px',
                   background: '#F9FAFB',
-                  border: isListening ? '1.5px solid #EF4444' : '1.5px solid rgba(6, 78, 59, 0.14)',
+                  border: isListening ? '1.5px solid #EF4444' : '1.5px solid rgba(36, 107, 67, 0.14)',
                   borderRadius: '16px',
                   padding: '6px 8px 6px 10px',
                   transition: 'border-color 0.15s ease'
@@ -1265,8 +1265,8 @@ export default function AgronomyAssistantView() {
                     height: '36px',
                     borderRadius: '10px',
                     border: 'none',
-                    background: isListening ? '#FEE2E2' : '#ECFDF5',
-                    color: isListening ? '#DC2626' : '#064E3B',
+                    background: isListening ? '#FEE2E2' : '#F2FAF4',
+                    color: isListening ? '#DC2626' : '#246B43',
                     cursor: 'pointer',
                     display: 'flex',
                     alignItems: 'center',
@@ -1274,7 +1274,7 @@ export default function AgronomyAssistantView() {
                     flexShrink: 0
                   }}
                 >
-                  {isListening ? <MicOff size={17} /> : <Mic size={17} color="#10B981" />}
+                  {isListening ? <MicOff size={17} /> : <Mic size={17} color="#38A169" />}
                 </button>
 
                 <input
@@ -1295,7 +1295,7 @@ export default function AgronomyAssistantView() {
                     outline: 'none',
                     background: 'transparent',
                     fontSize: '0.88rem',
-                    color: '#064E3B',
+                    color: '#246B43',
                     padding: '6px 4px'
                   }}
                 />
@@ -1308,7 +1308,7 @@ export default function AgronomyAssistantView() {
                     padding: '0 16px',
                     borderRadius: '11px',
                     border: 'none',
-                    background: input.trim() && !loading ? '#064E3B' : '#D1D5DB',
+                    background: input.trim() && !loading ? '#246B43' : '#D1D5DB',
                     color: '#FFFFFF',
                     fontSize: '0.82rem',
                     fontWeight: 700,

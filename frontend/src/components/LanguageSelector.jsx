@@ -29,8 +29,8 @@ export default function LanguageSelector({
         style={{
           display: 'inline-flex',
           alignItems: 'center',
-          background: '#ECFDF5',
-          border: '1px solid rgba(6, 78, 59, 0.12)',
+          background: '#F2FAF4',
+          border: '1px solid rgba(36, 107, 67, 0.12)',
           borderRadius: '999px',
           padding: '3px 4px',
           gap: '2px',
@@ -53,7 +53,7 @@ export default function LanguageSelector({
           type="button"
           onClick={() => handleSelect('en')}
           style={{
-            background: currentLang === 'en' ? '#064E3B' : 'transparent',
+            background: currentLang === 'en' ? '#246B43' : 'transparent',
             color: currentLang === 'en' ? '#ffffff' : '#374151',
             border: 'none',
             borderRadius: '999px',
@@ -62,7 +62,7 @@ export default function LanguageSelector({
             fontWeight: currentLang === 'en' ? 800 : 600,
             cursor: 'pointer',
             transition: 'all 0.16s ease',
-            boxShadow: currentLang === 'en' ? '0 1px 4px rgba(6, 78, 59, 0.25)' : 'none'
+            boxShadow: currentLang === 'en' ? '0 1px 4px rgba(36, 107, 67, 0.25)' : 'none'
           }}
         >
           English
@@ -72,7 +72,7 @@ export default function LanguageSelector({
           type="button"
           onClick={() => handleSelect('hi')}
           style={{
-            background: currentLang === 'hi' ? '#064E3B' : 'transparent',
+            background: currentLang === 'hi' ? '#246B43' : 'transparent',
             color: currentLang === 'hi' ? '#ffffff' : '#374151',
             border: 'none',
             borderRadius: '999px',
@@ -81,7 +81,7 @@ export default function LanguageSelector({
             fontWeight: currentLang === 'hi' ? 800 : 600,
             cursor: 'pointer',
             transition: 'all 0.16s ease',
-            boxShadow: currentLang === 'hi' ? '0 1px 4px rgba(6, 78, 59, 0.25)' : 'none'
+            boxShadow: currentLang === 'hi' ? '0 1px 4px rgba(36, 107, 67, 0.25)' : 'none'
           }}
         >
           हिन्दी
@@ -102,7 +102,7 @@ export default function LanguageSelector({
           left: 0,
           right: 0,
           bottom: 0,
-          background: 'rgba(6, 78, 59, 0.65)',
+          background: 'rgba(36, 107, 67, 0.65)',
           backdropFilter: 'blur(5px)',
           display: 'flex',
           alignItems: 'center',
@@ -123,8 +123,8 @@ export default function LanguageSelector({
             width: '100%',
             background: '#ffffff',
             borderRadius: '20px',
-            boxShadow: '0 24px 60px rgba(6, 78, 59, 0.28)',
-            border: '1px solid rgba(6, 78, 59, 0.12)',
+            boxShadow: '0 24px 60px rgba(36, 107, 67, 0.28)',
+            border: '1px solid rgba(36, 107, 67, 0.12)',
             padding: '24px',
             position: 'relative',
             display: 'flex',
@@ -137,7 +137,7 @@ export default function LanguageSelector({
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
               <span style={{ fontSize: '1.4rem' }}>🇮🇳</span>
               <div>
-                <h3 style={{ fontSize: '1.1rem', fontWeight: 800, color: '#064E3B', margin: 0 }}>
+                <h3 style={{ fontSize: '1.1rem', fontWeight: 800, color: '#246B43', margin: 0 }}>
                   {t('common.selectLanguage', 'Select Language')}
                 </h3>
                 <p style={{ margin: '2px 0 0', fontSize: '0.76rem', color: '#374151' }}>
@@ -153,7 +153,7 @@ export default function LanguageSelector({
                 if (externalOnClose) externalOnClose();
               }}
               style={{
-                background: '#ECFDF5',
+                background: '#F2FAF4',
                 border: 'none',
                 borderRadius: '50%',
                 width: '32px',
@@ -184,22 +184,22 @@ export default function LanguageSelector({
                     justifyContent: 'space-between',
                     padding: '14px 18px',
                     borderRadius: '14px',
-                    border: isSelected ? '2px solid #10B981' : '1px solid rgba(6, 78, 59, 0.12)',
-                    background: isSelected ? 'rgba(16, 185, 129, 0.08)' : '#ffffff',
+                    border: isSelected ? '2px solid #38A169' : '1px solid rgba(36, 107, 67, 0.12)',
+                    background: isSelected ? 'rgba(56, 161, 105, 0.08)' : '#ffffff',
                     cursor: 'pointer',
                     transition: 'all 0.18s ease',
                     textAlign: 'left'
                   }}
                   onMouseEnter={(e) => {
                     if (!isSelected) {
-                      e.currentTarget.style.background = '#ECFDF5';
-                      e.currentTarget.style.borderColor = '#10B981';
+                      e.currentTarget.style.background = '#F2FAF4';
+                      e.currentTarget.style.borderColor = '#38A169';
                     }
                   }}
                   onMouseLeave={(e) => {
                     if (!isSelected) {
                       e.currentTarget.style.background = '#ffffff';
-                      e.currentTarget.style.borderColor = 'rgba(6, 78, 59, 0.12)';
+                      e.currentTarget.style.borderColor = 'rgba(36, 107, 67, 0.12)';
                     }
                   }}
                 >
@@ -208,8 +208,8 @@ export default function LanguageSelector({
                       width: '38px',
                       height: '38px',
                       borderRadius: '10px',
-                      background: isSelected ? '#064E3B' : 'rgba(6, 78, 59, 0.08)',
-                      color: isSelected ? '#F59E0B' : '#064E3B',
+                      background: isSelected ? '#246B43' : 'rgba(36, 107, 67, 0.08)',
+                      color: isSelected ? '#F59E0B' : '#246B43',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
@@ -219,7 +219,7 @@ export default function LanguageSelector({
                       {lang.short}
                     </div>
                     <div>
-                      <div style={{ fontSize: '0.96rem', fontWeight: 800, color: '#064E3B' }}>
+                      <div style={{ fontSize: '0.96rem', fontWeight: 800, color: '#246B43' }}>
                         {lang.nativeName} {lang.nativeName !== lang.name && `(${lang.name})`}
                       </div>
                       <div style={{ fontSize: '0.74rem', color: '#374151', marginTop: '2px' }}>
@@ -233,7 +233,7 @@ export default function LanguageSelector({
                       width: '24px',
                       height: '24px',
                       borderRadius: '50%',
-                      background: '#10B981',
+                      background: '#38A169',
                       color: '#ffffff',
                       display: 'flex',
                       alignItems: 'center',

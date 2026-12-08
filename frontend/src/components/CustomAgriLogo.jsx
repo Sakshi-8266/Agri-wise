@@ -25,9 +25,9 @@ export default function CustomAgriLogo({
       <defs>
         {/* Fresh Green & Emerald Growth Brand Gradient */}
         <linearGradient id="agriHarvestGrad" x1="6" y1="42" x2="38" y2="6" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#064E3B" />
-          <stop offset="50%" stopColor="#10B981" />
-          <stop offset="100%" stopColor="#A7F3D0" />
+          <stop offset="0%" stopColor="#246B43" />
+          <stop offset="50%" stopColor="#38A169" />
+          <stop offset="100%" stopColor="#B7E4C7" />
         </linearGradient>
 
         {/* Sunlit Gold AI Intelligence Accent */}
@@ -38,7 +38,7 @@ export default function CustomAgriLogo({
 
         {/* Soft Ambient Warm Glow */}
         <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
-          <feDropShadow dx="0" dy="2" stdDeviation="3" floodColor="#10B981" floodOpacity="0.30" />
+          <feDropShadow dx="0" dy="2" stdDeviation="3" floodColor="#38A169" floodOpacity="0.30" />
         </filter>
       </defs>
 
@@ -49,15 +49,15 @@ export default function CustomAgriLogo({
         width="44" 
         height="44" 
         rx="12" 
-        fill={inverted ? '#043D2E' : '#064E3B'} 
-        stroke={inverted ? 'rgba(167, 243, 208, 0.20)' : 'rgba(6, 78, 59, 0.20)'} 
+        fill={inverted ? '#1E5C3A' : '#246B43'} 
+        stroke={inverted ? 'rgba(167, 243, 208, 0.20)' : 'rgba(36, 107, 67, 0.20)'} 
         strokeWidth="1.2"
       />
 
       {/* Central Sprout Stem */}
       <path 
         d="M24 40 V22" 
-        stroke={inverted ? '#A7F3D0' : '#10B981'} 
+        stroke={inverted ? '#B7E4C7' : '#38A169'} 
         strokeWidth="2.5" 
         strokeLinecap="round" 
       />
@@ -66,7 +66,7 @@ export default function CustomAgriLogo({
       <path 
         d="M24 28 C16 28 11 22 13 14 C18 14 24 19 24 28 Z" 
         fill="url(#agriHarvestGrad)" 
-        stroke={inverted ? '#A7F3D0' : '#064E3B'} 
+        stroke={inverted ? '#B7E4C7' : '#246B43'} 
         strokeWidth="1.2"
       />
 
@@ -93,7 +93,7 @@ export default function CustomAgriLogo({
       {/* Base Earth Soil Anchor Arc */}
       <path 
         d="M15 40 Q24 42 33 40" 
-        stroke={inverted ? '#A7F3D0' : '#064E3B'} 
+        stroke={inverted ? '#B7E4C7' : '#246B43'} 
         strokeWidth="2" 
         strokeLinecap="round" 
       />
@@ -113,7 +113,7 @@ export default function CustomAgriLogo({
             fontSize: '0.86rem', 
             fontWeight: 800, 
             letterSpacing: '-0.01em', 
-            color: inverted ? '#ECFDF5' : '#064E3B',
+            color: inverted ? '#F2FAF4' : '#246B43',
             lineHeight: 1
           }}>
             Rakshak AI
@@ -143,7 +143,7 @@ export default function CustomAgriLogo({
           fontSize: '1.28rem', 
           fontWeight: 800, 
           letterSpacing: '-0.03em', 
-          color: inverted ? '#ECFDF5' : '#064E3B',
+          color: inverted ? '#F2FAF4' : '#246B43',
           lineHeight: 1.05,
           fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif"
         }}>
@@ -153,7 +153,7 @@ export default function CustomAgriLogo({
           fontSize: '0.62rem', 
           fontWeight: 700, 
           letterSpacing: '0.18em', 
-          color: inverted ? '#A7F3D0' : '#10B981', 
+          color: inverted ? '#B7E4C7' : '#38A169', 
           textTransform: 'uppercase',
           lineHeight: 1,
           marginTop: '3px'

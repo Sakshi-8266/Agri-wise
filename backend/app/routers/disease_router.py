@@ -18,7 +18,7 @@ async def analyze_crop_image(
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db)
 ):
-    if not file.content_type.startswith("image/"):
+    if not (file.content_type or "").startswith("image/"):
         raise HTTPException(status_code=400, detail="Only image files (JPEG, PNG, WebP) are supported.")
 
     image_bytes = await file.read()
@@ -27,8 +27,12 @@ async def analyze_crop_image(
 
     result = disease_service.analyze_image(image_bytes, crop_hint=crop_name)
 
-    # Convert small preview thumbnail to base64 for history display
-    preview_b64 = f"data:{file.content_type};base64,{base64.b64encode(image_bytes[:2048]).decode('utf-8')}"
+    # Convert small preview thumbnail to base64 when under 64KB; otherwise avoid storing truncated binary bytes
+    preview_b64 = (
+        f"data:{file.content_type};base64,{base64.b64encode(image_bytes).decode('utf-8')}"
+        if len(image_bytes) <= 65536
+        else ""
+    )
 
     # Store analysis record
     record = DiseaseAnalysis(

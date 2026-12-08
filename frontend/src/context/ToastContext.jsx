@@ -60,12 +60,12 @@ export function ToastProvider({ children }) {
                 alignItems: 'center',
                 gap: '12px',
                 padding: '12px 18px',
-                background: '#064E3B',
-                color: '#ECFDF5',
+                background: '#246B43',
+                color: '#F2FAF4',
                 borderRadius: '14px',
-                boxShadow: '0 12px 36px rgba(6, 78, 59, 0.35), 0 2px 8px rgba(0, 0, 0, 0.1)',
+                boxShadow: '0 12px 36px rgba(36, 107, 67, 0.35), 0 2px 8px rgba(0, 0, 0, 0.1)',
                 border: `1px solid ${
-                  isSuccess ? '#10B981' : isWarning ? '#f59e0b' : isError ? '#ef4444' : 'rgba(255, 255, 255, 0.18)'
+                  isSuccess ? '#38A169' : isWarning ? '#f59e0b' : isError ? '#ef4444' : 'rgba(255, 255, 255, 0.18)'
                 }`,
                 backdropFilter: 'blur(10px)'
               }}
@@ -84,7 +84,7 @@ export function ToastProvider({ children }) {
                 fontSize: '0.86rem',
                 fontWeight: 600,
                 lineHeight: 1.35,
-                color: '#ECFDF5'
+                color: '#F2FAF4'
               }}>
                 {toast.message}
               </div>

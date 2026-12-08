@@ -349,7 +349,7 @@ export default function DeliveryDashboard({ activeSubTab = 'delivery-ops', setAc
               width: '42px',
               height: '42px',
               borderRadius: '10px',
-              background: '#10B981',
+              background: '#38A169',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -482,7 +482,7 @@ export default function DeliveryDashboard({ activeSubTab = 'delivery-ops', setAc
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'space-between',
-        borderBottom: '1px solid rgba(6, 78, 59, 0.10)',
+        borderBottom: '1px solid rgba(36, 107, 67, 0.10)',
         paddingBottom: '12px',
         flexWrap: 'wrap',
         gap: '12px'
@@ -497,7 +497,7 @@ export default function DeliveryDashboard({ activeSubTab = 'delivery-ops', setAc
               padding: '9px 18px',
               borderRadius: '10px',
               border: 'none',
-              background: currentView === 'assigned' ? '#064E3B' : '#eef3ef',
+              background: currentView === 'assigned' ? '#246B43' : '#eef3ef',
               color: currentView === 'assigned' ? '#ffffff' : '#33483c',
               fontWeight: 700,
               fontSize: '0.86rem',
@@ -521,7 +521,7 @@ export default function DeliveryDashboard({ activeSubTab = 'delivery-ops', setAc
               padding: '9px 18px',
               borderRadius: '10px',
               border: 'none',
-              background: currentView === 'available' ? '#064E3B' : '#eef3ef',
+              background: currentView === 'available' ? '#246B43' : '#eef3ef',
               color: currentView === 'available' ? '#ffffff' : '#33483c',
               fontWeight: 700,
               fontSize: '0.86rem',
@@ -545,7 +545,7 @@ export default function DeliveryDashboard({ activeSubTab = 'delivery-ops', setAc
               padding: '9px 18px',
               borderRadius: '10px',
               border: 'none',
-              background: currentView === 'gps' ? '#064E3B' : '#eef3ef',
+              background: currentView === 'gps' ? '#246B43' : '#eef3ef',
               color: currentView === 'gps' ? '#ffffff' : '#33483c',
               fontWeight: 700,
               fontSize: '0.86rem',
@@ -569,7 +569,7 @@ export default function DeliveryDashboard({ activeSubTab = 'delivery-ops', setAc
               padding: '9px 18px',
               borderRadius: '10px',
               border: 'none',
-              background: currentView === 'history' ? '#064E3B' : '#eef3ef',
+              background: currentView === 'history' ? '#246B43' : '#eef3ef',
               color: currentView === 'history' ? '#ffffff' : '#33483c',
               fontWeight: 700,
               fontSize: '0.86rem',
@@ -612,7 +612,7 @@ export default function DeliveryDashboard({ activeSubTab = 'delivery-ops', setAc
         <div style={{ display: 'grid', gridTemplateColumns: 'minmax(320px, 420px) 1fr', gap: '24px' }}>
           {/* Left Column: List of assigned orders */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
-            <h3 style={{ fontSize: '1.05rem', fontWeight: 800, color: '#064E3B', margin: 0 }}>
+            <h3 style={{ fontSize: '1.05rem', fontWeight: 800, color: '#246B43', margin: 0 }}>
               Active Delivery Assignments ({assignedOrders.length})
             </h3>
 
@@ -644,7 +644,7 @@ export default function DeliveryDashboard({ activeSubTab = 'delivery-ops', setAc
                     onClick={() => handleSelectOrder(order)}
                     style={{
                       background: '#ffffff',
-                      border: isSelected ? '2px solid #10B981' : '1px solid rgba(6, 78, 59, 0.10)',
+                      border: isSelected ? '2px solid #38A169' : '1px solid rgba(36, 107, 67, 0.10)',
                       borderRadius: '16px',
                       padding: '18px',
                       cursor: 'pointer',
@@ -654,24 +654,24 @@ export default function DeliveryDashboard({ activeSubTab = 'delivery-ops', setAc
                     }}
                   >
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
-                      <span style={{ fontSize: '0.78rem', fontWeight: 800, color: '#064E3B' }}>
+                      <span style={{ fontSize: '0.78rem', fontWeight: 800, color: '#246B43' }}>
                         ORDER #{order.id}
                       </span>
                       {getStatusBadge(order.delivery_status)}
                     </div>
 
-                    <div style={{ fontSize: '0.94rem', fontWeight: 700, color: '#064E3B', marginBottom: '4px' }}>
+                    <div style={{ fontSize: '0.94rem', fontWeight: 700, color: '#246B43', marginBottom: '4px' }}>
                       {order.items?.map(i => `${i.quantity} ${i.unit} ${i.product_name}`).join(', ') || 'Agricultural Produce'}
                     </div>
 
                     <div style={{ fontSize: '0.78rem', color: '#576f62', display: 'flex', flexDirection: 'column', gap: '4px', margin: '10px 0' }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                        <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#10B981', flexShrink: 0 }} />
-                        <strong style={{ color: '#064E3B' }}>Pick:</strong> {order.pickup_address}
+                        <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#38A169', flexShrink: 0 }} />
+                        <strong style={{ color: '#246B43' }}>Pick:</strong> {order.pickup_address}
                       </div>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                         <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#b45309', flexShrink: 0 }} />
-                        <strong style={{ color: '#064E3B' }}>Drop:</strong> {order.delivery_address}
+                        <strong style={{ color: '#246B43' }}>Drop:</strong> {order.delivery_address}
                       </div>
                     </div>
 
@@ -680,7 +680,7 @@ export default function DeliveryDashboard({ activeSubTab = 'delivery-ops', setAc
                       justifyContent: 'space-between',
                       alignItems: 'center',
                       paddingTop: '10px',
-                      borderTop: '1px solid rgba(6, 78, 59, 0.08)',
+                      borderTop: '1px solid rgba(36, 107, 67, 0.08)',
                       fontSize: '0.78rem'
                     }}>
                       <span style={{ color: '#576f62' }}>
@@ -701,7 +701,7 @@ export default function DeliveryDashboard({ activeSubTab = 'delivery-ops', setAc
             <div style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
               <div style={{
                 background: '#ffffff',
-                border: '1px solid rgba(6, 78, 59, 0.10)',
+                border: '1px solid rgba(36, 107, 67, 0.10)',
                 borderRadius: '20px',
                 padding: '24px',
                 boxShadow: '0 4px 16px rgba(0,0,0,0.03)'
@@ -709,7 +709,7 @@ export default function DeliveryDashboard({ activeSubTab = 'delivery-ops', setAc
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '12px', marginBottom: '16px' }}>
                   <div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
-                      <h2 style={{ fontSize: '1.35rem', fontWeight: 800, color: '#064E3B', margin: 0 }}>
+                      <h2 style={{ fontSize: '1.35rem', fontWeight: 800, color: '#246B43', margin: 0 }}>
                         Shipment #{selectedOrder.id} Details
                       </h2>
                       {getStatusBadge(selectedOrder.delivery_status)}
@@ -724,7 +724,7 @@ export default function DeliveryDashboard({ activeSubTab = 'delivery-ops', setAc
                     <button
                       onClick={() => handleOpenStatusModal(selectedOrder)}
                       style={{
-                        background: '#064E3B',
+                        background: '#246B43',
                         color: '#ffffff',
                         border: 'none',
                         borderRadius: '10px',
@@ -767,8 +767,8 @@ export default function DeliveryDashboard({ activeSubTab = 'delivery-ops', setAc
 
                 {/* Status Stepper Progression */}
                 <div style={{
-                  background: '#ECFDF5',
-                  border: '1px solid rgba(6, 78, 59, 0.08)',
+                  background: '#F2FAF4',
+                  border: '1px solid rgba(36, 107, 67, 0.08)',
                   borderRadius: '14px',
                   padding: '16px 20px',
                   marginBottom: '20px'
@@ -796,23 +796,23 @@ export default function DeliveryDashboard({ activeSubTab = 'delivery-ops', setAc
                             width: '28px',
                             height: '28px',
                             borderRadius: '50%',
-                            background: isCurrent ? '#10B981' : isComplete ? '#dcfce7' : '#e2e8f0',
+                            background: isCurrent ? '#38A169' : isComplete ? '#dcfce7' : '#e2e8f0',
                             color: isCurrent ? '#ffffff' : isComplete ? '#15803d' : '#64748b',
-                            border: isCurrent ? '2px solid #064E3B' : 'none',
+                            border: isCurrent ? '2px solid #246B43' : 'none',
                             display: 'flex',
                             alignItems: 'center',
                             justifyContent: 'center',
                             fontSize: '0.75rem',
                             fontWeight: 800,
                             zIndex: 2,
-                            boxShadow: isCurrent ? '0 0 0 4px rgba(16, 185, 129, 0.20)' : 'none'
+                            boxShadow: isCurrent ? '0 0 0 4px rgba(56, 161, 105, 0.20)' : 'none'
                           }}>
                             {isComplete ? <Check size={14} /> : idx + 1}
                           </div>
                           <span style={{
                             fontSize: '0.68rem',
                             fontWeight: isCurrent ? 800 : 600,
-                            color: isCurrent ? '#064E3B' : isComplete ? '#10B981' : '#64748b',
+                            color: isCurrent ? '#246B43' : isComplete ? '#38A169' : '#64748b',
                             marginTop: '6px',
                             textAlign: 'center'
                           }}>
@@ -828,16 +828,16 @@ export default function DeliveryDashboard({ activeSubTab = 'delivery-ops', setAc
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px', marginBottom: '20px' }}>
                   {/* Pickup Details */}
                   <div style={{
-                    background: '#ECFDF5',
+                    background: '#F2FAF4',
                     border: '1px solid rgba(45, 106, 79, 0.15)',
                     borderRadius: '14px',
                     padding: '16px'
                   }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px', color: '#10B981', fontWeight: 800, fontSize: '0.84rem' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px', color: '#38A169', fontWeight: 800, fontSize: '0.84rem' }}>
                       <MapPin size={16} />
                       PICKUP (FARM GATE)
                     </div>
-                    <div style={{ fontSize: '0.92rem', fontWeight: 700, color: '#064E3B', marginBottom: '4px' }}>
+                    <div style={{ fontSize: '0.92rem', fontWeight: 700, color: '#246B43', marginBottom: '4px' }}>
                       {selectedOrder.pickup_contact_name || selectedOrder.seller_name}
                     </div>
                     <p style={{ margin: '0 0 8px', fontSize: '0.82rem', color: '#4a6054', lineHeight: 1.4 }}>
@@ -851,10 +851,10 @@ export default function DeliveryDashboard({ activeSubTab = 'delivery-ops', setAc
                           alignItems: 'center',
                           gap: '6px',
                           background: '#ffffff',
-                          border: '1px solid rgba(16, 185, 129, 0.20)',
+                          border: '1px solid rgba(56, 161, 105, 0.20)',
                           padding: '5px 12px',
                           borderRadius: '8px',
-                          color: '#10B981',
+                          color: '#38A169',
                           fontSize: '0.78rem',
                           fontWeight: 700,
                           textDecoration: 'none'
@@ -877,7 +877,7 @@ export default function DeliveryDashboard({ activeSubTab = 'delivery-ops', setAc
                       <MapPin size={16} />
                       DROP-OFF (BUYER / WAREHOUSE)
                     </div>
-                    <div style={{ fontSize: '0.92rem', fontWeight: 700, color: '#064E3B', marginBottom: '4px' }}>
+                    <div style={{ fontSize: '0.92rem', fontWeight: 700, color: '#246B43', marginBottom: '4px' }}>
                       {selectedOrder.buyer_name}
                     </div>
                     <p style={{ margin: '0 0 8px', fontSize: '0.82rem', color: '#68513b', lineHeight: 1.4 }}>
@@ -910,7 +910,7 @@ export default function DeliveryDashboard({ activeSubTab = 'delivery-ops', setAc
                 {/* Produce & Handling Specifications */}
                 <div style={{
                   background: '#ffffff',
-                  border: '1px solid rgba(6, 78, 59, 0.08)',
+                  border: '1px solid rgba(36, 107, 67, 0.08)',
                   borderRadius: '14px',
                   padding: '16px',
                   marginBottom: '18px'
@@ -920,7 +920,7 @@ export default function DeliveryDashboard({ activeSubTab = 'delivery-ops', setAc
                   </div>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                     {selectedOrder.items?.map((item, i) => (
-                      <div key={i} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.86rem', color: '#064E3B' }}>
+                      <div key={i} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.86rem', color: '#246B43' }}>
                         <span>• <strong>{item.quantity} {item.unit}</strong> {item.product_name}</span>
                         <span style={{ fontWeight: 700 }}>Consignment Value: ₹{item.total_price?.toLocaleString()}</span>
                       </div>
@@ -933,7 +933,7 @@ export default function DeliveryDashboard({ activeSubTab = 'delivery-ops', setAc
                       padding: '10px 14px',
                       background: '#fbfaf6',
                       borderRadius: '8px',
-                      borderLeft: '4px solid #10B981',
+                      borderLeft: '4px solid #38A169',
                       fontSize: '0.8rem',
                       color: '#465b50'
                     }}>
@@ -945,7 +945,7 @@ export default function DeliveryDashboard({ activeSubTab = 'delivery-ops', setAc
                     <div style={{
                       marginTop: '8px',
                       padding: '10px 14px',
-                      background: 'rgba(16, 185, 129, 0.08)',
+                      background: 'rgba(56, 161, 105, 0.08)',
                       borderRadius: '8px',
                       borderLeft: '4px solid #16a34a',
                       fontSize: '0.8rem',
@@ -966,9 +966,9 @@ export default function DeliveryDashboard({ activeSubTab = 'delivery-ops', setAc
                   padding: '12px 18px'
                 }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                    <Compass size={20} color="#10B981" />
+                    <Compass size={20} color="#38A169" />
                     <div>
-                      <div style={{ fontSize: '0.84rem', fontWeight: 700, color: '#064E3B' }}>
+                      <div style={{ fontSize: '0.84rem', fontWeight: 700, color: '#246B43' }}>
                         Live Route & GPS Telemetry
                       </div>
                       <div style={{ fontSize: '0.72rem', color: '#576f62' }}>
@@ -983,7 +983,7 @@ export default function DeliveryDashboard({ activeSubTab = 'delivery-ops', setAc
                       if (setActiveSubTab) setActiveSubTab('delivery-gps');
                     }}
                     style={{
-                      background: '#10B981',
+                      background: '#38A169',
                       color: '#ffffff',
                       border: 'none',
                       padding: '7px 14px',
@@ -1004,7 +1004,7 @@ export default function DeliveryDashboard({ activeSubTab = 'delivery-ops', setAc
           ) : (
             <div style={{
               background: '#ffffff',
-              border: '1px solid rgba(6, 78, 59, 0.10)',
+              border: '1px solid rgba(36, 107, 67, 0.10)',
               borderRadius: '20px',
               padding: '48px',
               textAlign: 'center',
@@ -1021,7 +1021,7 @@ export default function DeliveryDashboard({ activeSubTab = 'delivery-ops', setAc
         <div style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px' }}>
             <div>
-              <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#064E3B', margin: '0 0 4px' }}>
+              <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#246B43', margin: '0 0 4px' }}>
                 Open Agricultural Freight Pool ({availableOrders.length})
               </h3>
               <p style={{ margin: 0, fontSize: '0.84rem', color: '#5e7568' }}>
@@ -1039,8 +1039,8 @@ export default function DeliveryDashboard({ activeSubTab = 'delivery-ops', setAc
               textAlign: 'center',
               color: '#607469'
             }}>
-              <CheckCircle2 size={42} color="#10B981" style={{ margin: '0 auto 12px' }} />
-              <h4 style={{ fontSize: '1.1rem', fontWeight: 800, color: '#064E3B', margin: '0 0 6px' }}>
+              <CheckCircle2 size={42} color="#38A169" style={{ margin: '0 auto 12px' }} />
+              <h4 style={{ fontSize: '1.1rem', fontWeight: 800, color: '#246B43', margin: '0 0 6px' }}>
                 All Shipments Claimed!
               </h4>
               <p style={{ margin: '0 0 16px', fontSize: '0.84rem' }}>
@@ -1057,7 +1057,7 @@ export default function DeliveryDashboard({ activeSubTab = 'delivery-ops', setAc
                   key={order.id}
                   style={{
                     background: '#ffffff',
-                    border: '1px solid rgba(6, 78, 59, 0.12)',
+                    border: '1px solid rgba(36, 107, 67, 0.12)',
                     borderRadius: '18px',
                     padding: '22px',
                     display: 'flex',
@@ -1070,8 +1070,8 @@ export default function DeliveryDashboard({ activeSubTab = 'delivery-ops', setAc
                   <div>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
                       <span style={{
-                        background: 'rgba(16, 185, 129, 0.08)',
-                        color: '#10B981',
+                        background: 'rgba(56, 161, 105, 0.08)',
+                        color: '#38A169',
                         padding: '4px 10px',
                         borderRadius: '999px',
                         fontSize: '0.72rem',
@@ -1079,26 +1079,26 @@ export default function DeliveryDashboard({ activeSubTab = 'delivery-ops', setAc
                       }}>
                         READY FOR DISPATCH
                       </span>
-                      <span style={{ fontSize: '1.15rem', fontWeight: 800, color: '#064E3B' }}>
+                      <span style={{ fontSize: '1.15rem', fontWeight: 800, color: '#246B43' }}>
                         ₹{order.delivery_fee} Fee
                       </span>
                     </div>
 
-                    <h4 style={{ fontSize: '1.05rem', fontWeight: 800, color: '#064E3B', margin: '0 0 8px' }}>
+                    <h4 style={{ fontSize: '1.05rem', fontWeight: 800, color: '#246B43', margin: '0 0 8px' }}>
                       Consignment #{order.id}: {order.items?.map(i => `${i.quantity} ${i.unit} ${i.product_name}`).join(', ') || 'Produce'}
                     </h4>
 
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', fontSize: '0.82rem', color: '#4a5e52', margin: '14px 0' }}>
                       <div style={{ display: 'flex', alignItems: 'flex-start', gap: '8px' }}>
-                        <MapPin size={15} color="#10B981" style={{ flexShrink: 0, marginTop: '2px' }} />
+                        <MapPin size={15} color="#38A169" style={{ flexShrink: 0, marginTop: '2px' }} />
                         <div>
-                          <strong style={{ color: '#064E3B' }}>Farm Pickup:</strong> {order.pickup_address}
+                          <strong style={{ color: '#246B43' }}>Farm Pickup:</strong> {order.pickup_address}
                         </div>
                       </div>
                       <div style={{ display: 'flex', alignItems: 'flex-start', gap: '8px' }}>
                         <MapPin size={15} color="#b45309" style={{ flexShrink: 0, marginTop: '2px' }} />
                         <div>
-                          <strong style={{ color: '#064E3B' }}>Mandi Drop:</strong> {order.delivery_address}
+                          <strong style={{ color: '#246B43' }}>Mandi Drop:</strong> {order.delivery_address}
                         </div>
                       </div>
                     </div>
@@ -1108,7 +1108,7 @@ export default function DeliveryDashboard({ activeSubTab = 'delivery-ops', setAc
                       alignItems: 'center',
                       gap: '12px',
                       padding: '10px 14px',
-                      background: '#ECFDF5',
+                      background: '#F2FAF4',
                       borderRadius: '10px',
                       fontSize: '0.78rem',
                       color: '#556c5e',
@@ -1125,7 +1125,7 @@ export default function DeliveryDashboard({ activeSubTab = 'delivery-ops', setAc
                     disabled={actionLoading}
                     style={{
                       width: '100%',
-                      background: '#064E3B',
+                      background: '#246B43',
                       color: '#ffffff',
                       border: 'none',
                       borderRadius: '10px',
@@ -1156,7 +1156,7 @@ export default function DeliveryDashboard({ activeSubTab = 'delivery-ops', setAc
           {/* Top Control Bar for Selected Order */}
           <div style={{
             background: '#ffffff',
-            border: '1px solid rgba(6, 78, 59, 0.10)',
+            border: '1px solid rgba(36, 107, 67, 0.10)',
             borderRadius: '16px',
             padding: '16px 20px',
             display: 'flex',
@@ -1170,7 +1170,7 @@ export default function DeliveryDashboard({ activeSubTab = 'delivery-ops', setAc
                 width: '42px',
                 height: '42px',
                 borderRadius: '10px',
-                background: '#064E3B',
+                background: '#246B43',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -1182,7 +1182,7 @@ export default function DeliveryDashboard({ activeSubTab = 'delivery-ops', setAc
                 <div style={{ fontSize: '0.72rem', color: '#657e70', fontWeight: 700, textTransform: 'uppercase' }}>
                   Live Navigation Feed
                 </div>
-                <div style={{ fontSize: '1.05rem', fontWeight: 800, color: '#064E3B' }}>
+                <div style={{ fontSize: '1.05rem', fontWeight: 800, color: '#246B43' }}>
                   {selectedOrder ? `Tracking Order #${selectedOrder.id}` : 'Select a Shipment'}
                 </div>
               </div>
@@ -1212,7 +1212,7 @@ export default function DeliveryDashboard({ activeSubTab = 'delivery-ops', setAc
                 onClick={handleSimulateGpsPulse}
                 disabled={isSimulatingGps || !selectedOrder}
                 style={{
-                  background: '#10B981',
+                  background: '#38A169',
                   color: '#ffffff',
                   border: 'none',
                   borderRadius: '10px',
@@ -1413,7 +1413,7 @@ export default function DeliveryDashboard({ activeSubTab = 'delivery-ops', setAc
             {/* Route Optimization & Multi-Point Waypoints Panel */}
             <div style={{
               background: '#ffffff',
-              border: '1px solid rgba(6, 78, 59, 0.10)',
+              border: '1px solid rgba(36, 107, 67, 0.10)',
               borderRadius: '20px',
               padding: '22px',
               display: 'flex',
@@ -1423,12 +1423,12 @@ export default function DeliveryDashboard({ activeSubTab = 'delivery-ops', setAc
             }}>
               <div>
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '14px' }}>
-                  <h4 style={{ fontSize: '1.05rem', fontWeight: 800, color: '#064E3B', margin: 0 }}>
+                  <h4 style={{ fontSize: '1.05rem', fontWeight: 800, color: '#246B43', margin: 0 }}>
                     Route Optimization Intelligence
                   </h4>
                   <span style={{
                     background: '#eef8f2',
-                    color: '#10B981',
+                    color: '#38A169',
                     fontSize: '0.72rem',
                     fontWeight: 700,
                     padding: '3px 8px',
@@ -1445,22 +1445,22 @@ export default function DeliveryDashboard({ activeSubTab = 'delivery-ops', setAc
                   gap: '10px',
                   marginBottom: '18px'
                 }}>
-                  <div style={{ background: '#ECFDF5', padding: '10px 14px', borderRadius: '10px', border: '1px solid rgba(27, 56, 43, 0.06)' }}>
+                  <div style={{ background: '#F2FAF4', padding: '10px 14px', borderRadius: '10px', border: '1px solid rgba(27, 56, 43, 0.06)' }}>
                     <div style={{ fontSize: '0.7rem', color: '#5e7568', display: 'flex', alignItems: 'center', gap: '4px' }}>
-                      <Fuel size={13} color="#10B981" />
+                      <Fuel size={13} color="#38A169" />
                       Fuel Saved
                     </div>
-                    <div style={{ fontSize: '1.05rem', fontWeight: 800, color: '#064E3B' }}>
+                    <div style={{ fontSize: '1.05rem', fontWeight: 800, color: '#246B43' }}>
                       {routeData?.estimated_fuel_saved_liters || 1.4} Liters
                     </div>
                   </div>
 
-                  <div style={{ background: '#ECFDF5', padding: '10px 14px', borderRadius: '10px', border: '1px solid rgba(27, 56, 43, 0.06)' }}>
+                  <div style={{ background: '#F2FAF4', padding: '10px 14px', borderRadius: '10px', border: '1px solid rgba(27, 56, 43, 0.06)' }}>
                     <div style={{ fontSize: '0.7rem', color: '#5e7568', display: 'flex', alignItems: 'center', gap: '4px' }}>
                       <Zap size={13} color="#b45309" />
                       Eco-Driving Score
                     </div>
-                    <div style={{ fontSize: '1.05rem', fontWeight: 800, color: '#064E3B' }}>
+                    <div style={{ fontSize: '1.05rem', fontWeight: 800, color: '#246B43' }}>
                       {routeData?.fuel_efficiency_score || '94%'}
                     </div>
                   </div>
@@ -1473,9 +1473,9 @@ export default function DeliveryDashboard({ activeSubTab = 'delivery-ops', setAc
 
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
                   {(routeData?.waypoints || [
-                    { step: 1, name: 'Farm Gate Anand', road_type: 'Rural Link Road', traffic: 'LOW', traffic_color: '#10B981', eta_mins: 0 },
+                    { step: 1, name: 'Farm Gate Anand', road_type: 'Rural Link Road', traffic: 'LOW', traffic_color: '#38A169', eta_mins: 0 },
                     { step: 2, name: 'SH-188 Western Bypass', road_type: '4-Lane State Highway', traffic: 'MODERATE', traffic_color: '#b59b58', eta_mins: 11 },
-                    { step: 3, name: 'NE-1 Express Tollway', road_type: 'Expressway', traffic: 'CLEAR', traffic_color: '#10B981', eta_mins: 26 },
+                    { step: 3, name: 'NE-1 Express Tollway', road_type: 'Expressway', traffic: 'CLEAR', traffic_color: '#38A169', eta_mins: 26 },
                     { step: 4, name: 'APMC Naroda Bay Dock', road_type: 'Commercial Terminal', traffic: 'MODERATE', traffic_color: '#b59b58', eta_mins: 42 }
                   ]).map((wp, idx) => (
                     <div
@@ -1483,7 +1483,7 @@ export default function DeliveryDashboard({ activeSubTab = 'delivery-ops', setAc
                       style={{
                         padding: '10px 14px',
                         background: '#fbfcfb',
-                        border: '1px solid rgba(6, 78, 59, 0.08)',
+                        border: '1px solid rgba(36, 107, 67, 0.08)',
                         borderRadius: '10px',
                         display: 'flex',
                         alignItems: 'center',
@@ -1495,7 +1495,7 @@ export default function DeliveryDashboard({ activeSubTab = 'delivery-ops', setAc
                           width: '24px',
                           height: '24px',
                           borderRadius: '50%',
-                          background: '#064E3B',
+                          background: '#246B43',
                           color: '#ffffff',
                           display: 'flex',
                           alignItems: 'center',
@@ -1506,7 +1506,7 @@ export default function DeliveryDashboard({ activeSubTab = 'delivery-ops', setAc
                           {wp.step}
                         </div>
                         <div>
-                          <div style={{ fontSize: '0.84rem', fontWeight: 700, color: '#064E3B' }}>{wp.name}</div>
+                          <div style={{ fontSize: '0.84rem', fontWeight: 700, color: '#246B43' }}>{wp.name}</div>
                           <div style={{ fontSize: '0.72rem', color: '#647c6e' }}>{wp.road_type}</div>
                         </div>
                       </div>
@@ -1518,7 +1518,7 @@ export default function DeliveryDashboard({ activeSubTab = 'delivery-ops', setAc
                           padding: '2px 6px',
                           borderRadius: '4px',
                           background: wp.traffic === 'CLEAR' || wp.traffic === 'LOW' ? '#dcfce7' : '#fef3c7',
-                          color: wp.traffic_color || '#10B981'
+                          color: wp.traffic_color || '#38A169'
                         }}>
                           {wp.traffic}
                         </span>
@@ -1531,12 +1531,12 @@ export default function DeliveryDashboard({ activeSubTab = 'delivery-ops', setAc
 
               {/* Action: Next Step Button */}
               {selectedOrder && (
-                <div style={{ marginTop: '16px', paddingTop: '14px', borderTop: '1px solid rgba(6, 78, 59, 0.08)' }}>
+                <div style={{ marginTop: '16px', paddingTop: '14px', borderTop: '1px solid rgba(36, 107, 67, 0.08)' }}>
                   <button
                     onClick={() => handleOpenStatusModal(selectedOrder)}
                     style={{
                       width: '100%',
-                      background: '#064E3B',
+                      background: '#246B43',
                       color: '#ffffff',
                       border: 'none',
                       padding: '11px',
@@ -1564,7 +1564,7 @@ export default function DeliveryDashboard({ activeSubTab = 'delivery-ops', setAc
         <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px' }}>
             <div>
-              <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#064E3B', margin: '0 0 4px' }}>
+              <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#246B43', margin: '0 0 4px' }}>
                 Completed Deliveries & Freight Ledger
               </h3>
               <p style={{ margin: 0, fontSize: '0.84rem', color: '#5e7568' }}>
@@ -1582,13 +1582,13 @@ export default function DeliveryDashboard({ activeSubTab = 'delivery-ops', setAc
               textAlign: 'center',
               color: '#607469'
             }}>
-              <CheckCircle2 size={40} color="#10B981" style={{ margin: '0 auto 10px' }} />
+              <CheckCircle2 size={40} color="#38A169" style={{ margin: '0 auto 10px' }} />
               <p style={{ margin: 0, fontWeight: 600 }}>No completed delivery history records found yet.</p>
             </div>
           ) : (
             <div style={{
               background: '#ffffff',
-              border: '1px solid rgba(6, 78, 59, 0.10)',
+              border: '1px solid rgba(36, 107, 67, 0.10)',
               borderRadius: '20px',
               overflow: 'hidden',
               boxShadow: '0 4px 16px rgba(0,0,0,0.03)'
@@ -1596,7 +1596,7 @@ export default function DeliveryDashboard({ activeSubTab = 'delivery-ops', setAc
               <div style={{ overflowX: 'auto' }}>
                 <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.84rem' }}>
                   <thead>
-                    <tr style={{ background: '#f5f9f6', borderBottom: '1px solid rgba(6, 78, 59, 0.10)', color: '#10B981', fontSize: '0.74rem', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+                    <tr style={{ background: '#f5f9f6', borderBottom: '1px solid rgba(36, 107, 67, 0.10)', color: '#38A169', fontSize: '0.74rem', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
                       <th style={{ padding: '14px 18px' }}>Trip ID</th>
                       <th style={{ padding: '14px 18px' }}>Produce Cargo</th>
                       <th style={{ padding: '14px 18px' }}>Pickup Gate</th>
@@ -1616,10 +1616,10 @@ export default function DeliveryDashboard({ activeSubTab = 'delivery-ops', setAc
                           background: idx % 2 === 0 ? '#ffffff' : '#fcfdfc'
                         }}
                       >
-                        <td style={{ padding: '14px 18px', fontWeight: 800, color: '#064E3B' }}>
+                        <td style={{ padding: '14px 18px', fontWeight: 800, color: '#246B43' }}>
                           #{order.id}
                         </td>
-                        <td style={{ padding: '14px 18px', color: '#064E3B', fontWeight: 600 }}>
+                        <td style={{ padding: '14px 18px', color: '#246B43', fontWeight: 600 }}>
                           {order.items?.map(i => `${i.quantity} ${i.unit} ${i.product_name}`).join(', ') || 'Produce Cargo'}
                         </td>
                         <td style={{ padding: '14px 18px', color: '#4a5f53' }}>
@@ -1628,7 +1628,7 @@ export default function DeliveryDashboard({ activeSubTab = 'delivery-ops', setAc
                         <td style={{ padding: '14px 18px', color: '#4a5f53' }}>
                           {order.delivery_address}
                         </td>
-                        <td style={{ padding: '14px 18px', color: '#064E3B', fontWeight: 700 }}>
+                        <td style={{ padding: '14px 18px', color: '#246B43', fontWeight: 700 }}>
                           {order.estimated_distance_km} km
                         </td>
                         <td style={{ padding: '14px 18px' }}>
@@ -1690,7 +1690,7 @@ export default function DeliveryDashboard({ activeSubTab = 'delivery-ops', setAc
           }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
               <div>
-                <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#064E3B', margin: 0 }}>
+                <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#246B43', margin: 0 }}>
                   Advance Delivery Milestone
                 </h3>
                 <div style={{ fontSize: '0.78rem', color: '#5e7568' }}>
@@ -1707,7 +1707,7 @@ export default function DeliveryDashboard({ activeSubTab = 'delivery-ops', setAc
 
             <form onSubmit={handleUpdateStatusSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
               <div>
-                <label style={{ fontSize: '0.8rem', fontWeight: 700, color: '#064E3B', display: 'block', marginBottom: '6px' }}>
+                <label style={{ fontSize: '0.8rem', fontWeight: 700, color: '#246B43', display: 'block', marginBottom: '6px' }}>
                   Target Delivery Status
                 </label>
                 <select
@@ -1729,7 +1729,7 @@ export default function DeliveryDashboard({ activeSubTab = 'delivery-ops', setAc
               </div>
 
               <div>
-                <label style={{ fontSize: '0.8rem', fontWeight: 700, color: '#064E3B', display: 'block', marginBottom: '6px' }}>
+                <label style={{ fontSize: '0.8rem', fontWeight: 700, color: '#246B43', display: 'block', marginBottom: '6px' }}>
                   Waypoint / Location Name
                 </label>
                 <input
@@ -1744,7 +1744,7 @@ export default function DeliveryDashboard({ activeSubTab = 'delivery-ops', setAc
               </div>
 
               <div>
-                <label style={{ fontSize: '0.8rem', fontWeight: 700, color: '#064E3B', display: 'block', marginBottom: '6px' }}>
+                <label style={{ fontSize: '0.8rem', fontWeight: 700, color: '#246B43', display: 'block', marginBottom: '6px' }}>
                   Driver Observation Notes (Quality & Cold-Chain)
                 </label>
                 <textarea
@@ -1764,7 +1764,7 @@ export default function DeliveryDashboard({ activeSubTab = 'delivery-ops', setAc
                   style={{
                     flex: 1,
                     background: '#f1f5f3',
-                    border: '1px solid rgba(6, 78, 59, 0.10)',
+                    border: '1px solid rgba(36, 107, 67, 0.10)',
                     padding: '11px',
                     borderRadius: '10px',
                     fontSize: '0.86rem',
@@ -1812,7 +1812,7 @@ export default function DeliveryDashboard({ activeSubTab = 'delivery-ops', setAc
           }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
               <div>
-                <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#064E3B', margin: 0 }}>
+                <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#246B43', margin: 0 }}>
                   Confirm Delivery & Verify OTP
                 </h3>
                 <div style={{ fontSize: '0.78rem', color: '#5e7568' }}>
@@ -1830,7 +1830,7 @@ export default function DeliveryDashboard({ activeSubTab = 'delivery-ops', setAc
             <form onSubmit={handleConfirmDeliverySubmit} style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
               {/* 4-Digit OTP Input */}
               <div style={{
-                background: 'rgba(16, 185, 129, 0.08)',
+                background: 'rgba(56, 161, 105, 0.08)',
                 border: '1px solid #bbf7d0',
                 borderRadius: '12px',
                 padding: '16px',
@@ -1857,7 +1857,7 @@ export default function DeliveryDashboard({ activeSubTab = 'delivery-ops', setAc
                     width: '180px',
                     margin: '0 auto',
                     background: '#ffffff',
-                    color: '#064E3B'
+                    color: '#246B43'
                   }}
                 />
                 <div style={{ fontSize: '0.7rem', color: '#15803d', marginTop: '6px' }}>
@@ -1866,7 +1866,7 @@ export default function DeliveryDashboard({ activeSubTab = 'delivery-ops', setAc
               </div>
 
               <div>
-                <label style={{ fontSize: '0.8rem', fontWeight: 700, color: '#064E3B', display: 'block', marginBottom: '6px' }}>
+                <label style={{ fontSize: '0.8rem', fontWeight: 700, color: '#246B43', display: 'block', marginBottom: '6px' }}>
                   Proof of Delivery (POD) Sign-off
                 </label>
                 <input
@@ -1881,7 +1881,7 @@ export default function DeliveryDashboard({ activeSubTab = 'delivery-ops', setAc
               </div>
 
               <div>
-                <label style={{ fontSize: '0.8rem', fontWeight: 700, color: '#064E3B', display: 'block', marginBottom: '6px' }}>
+                <label style={{ fontSize: '0.8rem', fontWeight: 700, color: '#246B43', display: 'block', marginBottom: '6px' }}>
                   Receiver Condition Verification Notes
                 </label>
                 <textarea
@@ -1895,7 +1895,7 @@ export default function DeliveryDashboard({ activeSubTab = 'delivery-ops', setAc
               </div>
 
               <div style={{
-                background: '#ECFDF5',
+                background: '#F2FAF4',
                 padding: '10px 14px',
                 borderRadius: '10px',
                 display: 'flex',
@@ -1914,7 +1914,7 @@ export default function DeliveryDashboard({ activeSubTab = 'delivery-ops', setAc
                   style={{
                     flex: 1,
                     background: '#f1f5f3',
-                    border: '1px solid rgba(6, 78, 59, 0.10)',
+                    border: '1px solid rgba(36, 107, 67, 0.10)',
                     padding: '11px',
                     borderRadius: '10px',
                     fontSize: '0.86rem',

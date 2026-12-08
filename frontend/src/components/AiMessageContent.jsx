@@ -8,9 +8,9 @@ export default function AiMessageContent({ text = '', inverted = false }) {
   if (!text) return null;
 
   const baseColor = inverted ? '#FFFFFF' : '#1F2937';
-  const headingColor = inverted ? '#ECFDF5' : '#064E3B';
-  const codeBg = inverted ? 'rgba(255, 255, 255, 0.16)' : '#ECFDF5';
-  const codeColor = inverted ? '#FFFFFF' : '#065F46';
+  const headingColor = inverted ? '#F2FAF4' : '#246B43';
+  const codeBg = inverted ? 'rgba(255, 255, 255, 0.16)' : '#F2FAF4';
+  const codeColor = inverted ? '#FFFFFF' : '#237448';
 
   const renderInline = (line) => {
     // Split on **bold** and `code` tokens
@@ -74,7 +74,7 @@ export default function AiMessageContent({ text = '', inverted = false }) {
                   width: '5px',
                   height: '5px',
                   borderRadius: '50%',
-                  background: inverted ? '#A7F3D0' : '#10B981',
+                  background: inverted ? '#B7E4C7' : '#38A169',
                   marginTop: '8px',
                   flexShrink: 0,
                 }}
@@ -94,8 +94,8 @@ export default function AiMessageContent({ text = '', inverted = false }) {
                   minWidth: '18px',
                   height: '18px',
                   borderRadius: '50%',
-                  background: inverted ? 'rgba(255,255,255,0.18)' : '#ECFDF5',
-                  color: inverted ? '#FFFFFF' : '#064E3B',
+                  background: inverted ? 'rgba(255,255,255,0.18)' : '#F2FAF4',
+                  color: inverted ? '#FFFFFF' : '#246B43',
                   fontSize: '0.72em',
                   fontWeight: 800,
                   display: 'inline-flex',

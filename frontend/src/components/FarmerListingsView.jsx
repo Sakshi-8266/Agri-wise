@@ -110,7 +110,7 @@ export default function FarmerListingsView({ onNavigate }) {
                 </div>
                 <div style={{ position: 'absolute', bottom: '10px', right: '10px' }}>
                   <span style={{ 
-                    background: '#064E3B', color: '#fff', padding: '4px 10px', 
+                    background: '#246B43', color: '#fff', padding: '4px 10px', 
                     borderRadius: '6px', fontSize: '0.82rem', fontWeight: 700 
                   }}>
                     {item.status}
@@ -124,7 +124,7 @@ export default function FarmerListingsView({ onNavigate }) {
                   
                   {/* Region & Mandi Location */}
                   <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginTop: '6px', flexWrap: 'wrap' }}>
-                    <span style={{ fontSize: '0.75rem', background: 'rgba(16, 185, 129, 0.10)', color: '#10B981', padding: '2px 8px', borderRadius: '6px', fontWeight: 600 }}>
+                    <span style={{ fontSize: '0.75rem', background: 'rgba(56, 161, 105, 0.10)', color: '#38A169', padding: '2px 8px', borderRadius: '6px', fontWeight: 600 }}>
                       📍 {item.region || 'Western Plain Zone'}
                     </span>
                     <span style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', display: 'flex', alignItems: 'center', gap: '4px' }}>
@@ -136,7 +136,7 @@ export default function FarmerListingsView({ onNavigate }) {
                   <div style={{ fontSize: '0.75rem', color: '#374151', marginTop: '8px', display: 'flex', alignItems: 'center', gap: '6px' }}>
                     <Calendar size={13} color="#b47818" />
                     <span>
-                      Harvest Date: <strong style={{ color: '#064E3B' }}>{formatDate(item.harvest_date || item.created_at, 'readable')}</strong> ({formatDate(item.harvest_date || item.created_at, 'regional')})
+                      Harvest Date: <strong style={{ color: '#246B43' }}>{formatDate(item.harvest_date || item.created_at, 'readable')}</strong> ({formatDate(item.harvest_date || item.created_at, 'regional')})
                     </span>
                   </div>
 

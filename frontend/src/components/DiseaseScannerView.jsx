@@ -226,7 +226,7 @@ export default function DiseaseScannerView() {
           <span className="badge badge-emerald">Vision Diagnostics Engine</span>
           <span style={{ fontSize: '0.8rem', color: '#576c60' }}>Computer Vision & ICAR Pathological Diagnostic Matrix</span>
         </div>
-        <h2 style={{ fontSize: '1.75rem', color: '#064E3B', marginTop: '6px', fontFamily: "'Fraunces', serif" }}>
+        <h2 style={{ fontSize: '1.75rem', color: '#246B43', marginTop: '6px', fontFamily: "'Fraunces', serif" }}>
           AI Foliar Disease & Pest Scanner
         </h2>
         <p style={{ color: '#4a5c52', fontSize: '0.9rem', maxWidth: '800px' }}>
@@ -238,7 +238,7 @@ export default function DiseaseScannerView() {
         {/* Left Column: Image Upload & Vision Canvas */}
         <div>
           <div className="glass-card" style={{ padding: '28px' }}>
-            <h3 style={{ fontSize: '1.15rem', color: '#064E3B', fontFamily: "'Fraunces', serif", marginBottom: '14px' }}>
+            <h3 style={{ fontSize: '1.15rem', color: '#246B43', fontFamily: "'Fraunces', serif", marginBottom: '14px' }}>
               Submit Crop Foliage Image
             </h3>
 
@@ -331,8 +331,8 @@ export default function DiseaseScannerView() {
                 </div>
               ) : (
                 <div>
-                  <UploadCloud size={46} color="#10B981" style={{ margin: '0 auto 12px' }} />
-                  <p style={{ fontSize: '0.95rem', fontWeight: 700, color: '#064E3B' }}>
+                  <UploadCloud size={46} color="#38A169" style={{ margin: '0 auto 12px' }} />
+                  <p style={{ fontSize: '0.95rem', fontWeight: 700, color: '#246B43' }}>
                     Click or Drag Crop Leaf Image Here
                   </p>
                   <p style={{ fontSize: '0.8rem', color: '#687e72', marginTop: '4px' }}>
@@ -346,7 +346,7 @@ export default function DiseaseScannerView() {
             <div style={{ marginBottom: '18px' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '8px' }}>
                 <CustomAgriLogo size={16} variant="icon" />
-                <span style={{ fontSize: '0.78rem', color: '#064E3B', fontWeight: 700 }}>
+                <span style={{ fontSize: '0.78rem', color: '#246B43', fontWeight: 700 }}>
                   Instant Test Leaf Samples (Real Field Scenarios):
                 </span>
               </div>
@@ -354,21 +354,21 @@ export default function DiseaseScannerView() {
                 <button 
                   type="button"
                   onClick={() => handleLoadSampleLeaf('early_blight')} 
-                  style={{ background: '#ECFDF5', border: '1px solid rgba(217, 119, 6, 0.25)', color: '#064E3B', padding: '5px 10px', borderRadius: '8px', fontSize: '0.75rem', fontWeight: 600, cursor: 'pointer' }}
+                  style={{ background: '#F2FAF4', border: '1px solid rgba(217, 119, 6, 0.25)', color: '#246B43', padding: '5px 10px', borderRadius: '8px', fontSize: '0.75rem', fontWeight: 600, cursor: 'pointer' }}
                 >
                   🍅 Tomato Early Blight
                 </button>
                 <button 
                   type="button"
                   onClick={() => handleLoadSampleLeaf('wheat_rust')} 
-                  style={{ background: '#ECFDF5', border: '1px solid rgba(217, 119, 6, 0.25)', color: '#064E3B', padding: '5px 10px', borderRadius: '8px', fontSize: '0.75rem', fontWeight: 600, cursor: 'pointer' }}
+                  style={{ background: '#F2FAF4', border: '1px solid rgba(217, 119, 6, 0.25)', color: '#246B43', padding: '5px 10px', borderRadius: '8px', fontSize: '0.75rem', fontWeight: 600, cursor: 'pointer' }}
                 >
                   🌾 Wheat Stripe Rust
                 </button>
                 <button 
                   type="button"
                   onClick={() => handleLoadSampleLeaf('rice_blast')} 
-                  style={{ background: '#ECFDF5', border: '1px solid rgba(217, 119, 6, 0.25)', color: '#064E3B', padding: '5px 10px', borderRadius: '8px', fontSize: '0.75rem', fontWeight: 600, cursor: 'pointer' }}
+                  style={{ background: '#F2FAF4', border: '1px solid rgba(217, 119, 6, 0.25)', color: '#246B43', padding: '5px 10px', borderRadius: '8px', fontSize: '0.75rem', fontWeight: 600, cursor: 'pointer' }}
                 >
                   🌱 Rice Blast Lesion
                 </button>
@@ -403,7 +403,7 @@ export default function DiseaseScannerView() {
         {/* Right Column: Diagnostic & Remediation Result */}
         <div>
           {result ? (
-            <div className="glass-card animate-fade-in" style={{ padding: '28px', border: '1px solid rgba(6, 78, 59, 0.12)' }}>
+            <div className="glass-card animate-fade-in" style={{ padding: '28px', border: '1px solid rgba(36, 107, 67, 0.12)' }}>
               {/* Header Badges */}
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
                 <span className="badge badge-emerald" style={{ fontSize: '0.82rem' }}>
@@ -421,11 +421,11 @@ export default function DiseaseScannerView() {
               </div>
 
               {/* Diagnosis Header */}
-              <div style={{ marginTop: '16px', paddingBottom: '16px', borderBottom: '1px solid rgba(6, 78, 59, 0.10)' }}>
+              <div style={{ marginTop: '16px', paddingBottom: '16px', borderBottom: '1px solid rgba(36, 107, 67, 0.10)' }}>
                 <span style={{ fontSize: '0.75rem', color: '#687e72', textTransform: 'uppercase', fontWeight: 800, letterSpacing: '0.06em' }}>
                   Identified Condition
                 </span>
-                <h2 style={{ fontSize: '1.75rem', color: '#064E3B', fontFamily: "'Fraunces', serif", marginTop: '2px' }}>
+                <h2 style={{ fontSize: '1.75rem', color: '#246B43', fontFamily: "'Fraunces', serif", marginTop: '2px' }}>
                   {result.predicted_disease}
                 </h2>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginTop: '6px', flexWrap: 'wrap' }}>
@@ -441,17 +441,17 @@ export default function DiseaseScannerView() {
 
               {/* Leaf Infection & Tissue Health Meter */}
               <div style={{
-                background: '#ECFDF5',
+                background: '#F2FAF4',
                 border: '1px solid rgba(45, 106, 79, 0.15)',
                 borderRadius: '14px',
                 padding: '14px 18px',
                 marginTop: '16px'
               }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
-                  <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#064E3B' }}>
+                  <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#246B43' }}>
                     Foliar Infection Coverage:
                   </span>
-                  <span style={{ fontSize: '0.88rem', fontWeight: 800, color: result.infection_coverage_pct > 20 ? '#dc2626' : '#10B981' }}>
+                  <span style={{ fontSize: '0.88rem', fontWeight: 800, color: result.infection_coverage_pct > 20 ? '#dc2626' : '#38A169' }}>
                     {result.infection_coverage_pct}% Leaf Area Affected
                   </span>
                 </div>
@@ -460,7 +460,7 @@ export default function DiseaseScannerView() {
                   <div style={{
                     width: `${Math.min(100, Math.max(5, result.infection_coverage_pct))}%`,
                     height: '100%',
-                    background: result.infection_coverage_pct > 25 ? '#dc2626' : result.infection_coverage_pct > 10 ? '#f59e0b' : '#10b981',
+                    background: result.infection_coverage_pct > 25 ? '#dc2626' : result.infection_coverage_pct > 10 ? '#f59e0b' : '#38A169',
                     borderRadius: '999px',
                     transition: 'width 0.5s ease'
                   }} />
@@ -474,7 +474,7 @@ export default function DiseaseScannerView() {
 
               {/* Symptoms */}
               <div style={{ marginTop: '16px' }}>
-                <h4 style={{ fontSize: '0.88rem', color: '#064E3B', fontWeight: 700, marginBottom: '4px' }}>
+                <h4 style={{ fontSize: '0.88rem', color: '#246B43', fontWeight: 700, marginBottom: '4px' }}>
                   Visible Clinical Symptoms
                 </h4>
                 <p style={{ fontSize: '0.84rem', color: '#334155', lineHeight: 1.5 }}>
@@ -484,13 +484,13 @@ export default function DiseaseScannerView() {
 
               {/* Remediation Tabs (Organic vs Chemical vs Prevention) */}
               <div style={{ marginTop: '20px' }}>
-                <div style={{ display: 'flex', gap: '8px', borderBottom: '1px solid rgba(6, 78, 59, 0.10)', paddingBottom: '8px', marginBottom: '12px' }}>
+                <div style={{ display: 'flex', gap: '8px', borderBottom: '1px solid rgba(36, 107, 67, 0.10)', paddingBottom: '8px', marginBottom: '12px' }}>
                   <button
                     onClick={() => setActiveTab('organic')}
                     style={{
-                      background: activeTab === 'organic' ? '#064E3B' : '#ECFDF5',
+                      background: activeTab === 'organic' ? '#246B43' : '#F2FAF4',
                       color: activeTab === 'organic' ? '#ffffff' : '#374151',
-                      border: '1px solid rgba(6, 78, 59, 0.15)',
+                      border: '1px solid rgba(36, 107, 67, 0.15)',
                       padding: '6px 14px',
                       borderRadius: '999px',
                       fontSize: '0.8rem',
@@ -503,9 +503,9 @@ export default function DiseaseScannerView() {
                   <button
                     onClick={() => setActiveTab('chemical')}
                     style={{
-                      background: activeTab === 'chemical' ? '#064E3B' : '#ECFDF5',
+                      background: activeTab === 'chemical' ? '#246B43' : '#F2FAF4',
                       color: activeTab === 'chemical' ? '#ffffff' : '#374151',
-                      border: '1px solid rgba(6, 78, 59, 0.15)',
+                      border: '1px solid rgba(36, 107, 67, 0.15)',
                       padding: '6px 14px',
                       borderRadius: '999px',
                       fontSize: '0.8rem',
@@ -518,9 +518,9 @@ export default function DiseaseScannerView() {
                   <button
                     onClick={() => setActiveTab('prevention')}
                     style={{
-                      background: activeTab === 'prevention' ? '#064E3B' : '#ECFDF5',
+                      background: activeTab === 'prevention' ? '#246B43' : '#F2FAF4',
                       color: activeTab === 'prevention' ? '#ffffff' : '#374151',
-                      border: '1px solid rgba(6, 78, 59, 0.15)',
+                      border: '1px solid rgba(36, 107, 67, 0.15)',
                       padding: '6px 14px',
                       borderRadius: '999px',
                       fontSize: '0.8rem',
@@ -532,10 +532,10 @@ export default function DiseaseScannerView() {
                   </button>
                 </div>
 
-                <div style={{ background: '#faf9f5', border: '1px solid rgba(6, 78, 59, 0.08)', borderRadius: '12px', padding: '16px' }}>
+                <div style={{ background: '#faf9f5', border: '1px solid rgba(36, 107, 67, 0.08)', borderRadius: '12px', padding: '16px' }}>
                   {activeTab === 'organic' && (
                     <div>
-                      <h5 style={{ fontSize: '0.82rem', color: '#064E3B', fontWeight: 700, marginBottom: '8px' }}>
+                      <h5 style={{ fontSize: '0.82rem', color: '#246B43', fontWeight: 700, marginBottom: '8px' }}>
                         Bio-Fungicide & Natural Formulation Protocols:
                       </h5>
                       <ul style={{ paddingLeft: '18px', fontSize: '0.82rem', color: '#334155', lineHeight: 1.6 }}>
@@ -564,7 +564,7 @@ export default function DiseaseScannerView() {
 
                   {activeTab === 'prevention' && (
                     <div>
-                      <h5 style={{ fontSize: '0.82rem', color: '#064E3B', fontWeight: 700, marginBottom: '8px' }}>
+                      <h5 style={{ fontSize: '0.82rem', color: '#246B43', fontWeight: 700, marginBottom: '8px' }}>
                         Long-Term Agronomic Prevention & Field Hygiene:
                       </h5>
                       <p style={{ fontSize: '0.82rem', color: '#334155', lineHeight: 1.6 }}>
@@ -582,8 +582,8 @@ export default function DiseaseScannerView() {
             </div>
           ) : (
             <div className="glass-card" style={{ padding: '40px', textAlign: 'center' }}>
-              <ShieldAlert size={44} color="#10B981" style={{ margin: '0 auto 12px' }} />
-              <h3 style={{ fontSize: '1.15rem', color: '#064E3B', fontFamily: "'Fraunces', serif" }}>
+              <ShieldAlert size={44} color="#38A169" style={{ margin: '0 auto 12px' }} />
+              <h3 style={{ fontSize: '1.15rem', color: '#246B43', fontFamily: "'Fraunces', serif" }}>
                 Awaiting Crop Foliage Image
               </h3>
               <p style={{ fontSize: '0.85rem', color: '#576c60', marginTop: '6px', maxWidth: '380px', margin: '6px auto 0' }}>
@@ -596,14 +596,14 @@ export default function DiseaseScannerView() {
           {history.length > 0 && (
             <div className="glass-card" style={{ marginTop: '24px', padding: '20px' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '12px' }}>
-                <Clock size={16} color="#064E3B" />
-                <h4 style={{ fontSize: '0.92rem', color: '#064E3B', fontWeight: 700 }}>Recent Diagnostic History</h4>
+                <Clock size={16} color="#246B43" />
+                <h4 style={{ fontSize: '0.92rem', color: '#246B43', fontWeight: 700 }}>Recent Diagnostic History</h4>
               </div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                 {history.slice(0, 4).map((h, idx) => (
                   <div key={idx} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '8px 12px', background: '#fcfbf8', borderRadius: '8px', fontSize: '0.8rem' }}>
                     <div>
-                      <span style={{ fontWeight: 700, color: '#064E3B' }}>{h.predicted_disease}</span>
+                      <span style={{ fontWeight: 700, color: '#246B43' }}>{h.predicted_disease}</span>
                       <span style={{ color: '#687e72', marginLeft: '6px' }}>({h.crop_name})</span>
                     </div>
                     <span className="badge badge-emerald">{Math.round(h.confidence * 100)}% Match</span>

@@ -95,11 +95,11 @@ export default function WeatherCenterView() {
       {/* 1. TOP HEADER BANNER (From Video) */}
       <div style={{
         background: '#ffffff',
-        border: '1.5px solid rgba(6, 78, 59, 0.12)',
+        border: '1.5px solid rgba(36, 107, 67, 0.12)',
         borderRadius: '24px',
         padding: '24px 32px',
         marginBottom: '20px',
-        boxShadow: '0 8px 24px rgba(6, 78, 59, 0.05)',
+        boxShadow: '0 8px 24px rgba(36, 107, 67, 0.05)',
         display: 'flex',
         justifyContent: 'space-between',
         alignItems: 'center',
@@ -127,7 +127,7 @@ export default function WeatherCenterView() {
 
             <span style={{
               background: '#F0FDF4',
-              color: '#064E3B',
+              color: '#246B43',
               border: '1px solid #BBF7D0',
               fontSize: '0.72rem',
               fontWeight: 700,
@@ -144,7 +144,7 @@ export default function WeatherCenterView() {
           <h1 style={{
             fontSize: 'clamp(1.7rem, 2.8vw, 2.2rem)',
             fontWeight: 900,
-            color: '#064E3B',
+            color: '#246B43',
             letterSpacing: '-0.02em',
             margin: '0 0 4px'
           }}>
@@ -186,7 +186,7 @@ export default function WeatherCenterView() {
             onClick={detectLocation}
             disabled={detecting}
             style={{
-              background: '#064E3B',
+              background: '#246B43',
               color: '#ffffff',
               border: 'none',
               borderRadius: '12px',
@@ -197,10 +197,10 @@ export default function WeatherCenterView() {
               display: 'inline-flex',
               alignItems: 'center',
               gap: '6px',
-              boxShadow: '0 4px 14px rgba(6, 78, 59, 0.20)'
+              boxShadow: '0 4px 14px rgba(36, 107, 67, 0.20)'
             }}
           >
-            <Compass size={15} color="#10B981" className={detecting ? 'animate-spin' : ''} />
+            <Compass size={15} color="#38A169" className={detecting ? 'animate-spin' : ''} />
             <span>{detecting ? 'Detecting...' : 'Sync GPS Location'}</span>
           </button>
         </div>
@@ -299,7 +299,7 @@ export default function WeatherCenterView() {
       {/* 3. ACTIVE MONITORED PLOTS STRIP */}
       <div style={{
         background: '#ffffff',
-        border: '1.5px solid rgba(6, 78, 59, 0.10)',
+        border: '1.5px solid rgba(36, 107, 67, 0.10)',
         borderRadius: '16px',
         padding: '14px 24px',
         marginBottom: '20px',
@@ -310,8 +310,8 @@ export default function WeatherCenterView() {
         gap: '12px'
       }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.80rem', fontWeight: 800, color: '#064E3B' }}>
-            <Sprout size={16} color="#10B981" />
+          <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.80rem', fontWeight: 800, color: '#246B43' }}>
+            <Sprout size={16} color="#38A169" />
             <span>ACTIVE MONITORED PLOTS ({monitoredPlots.length}):</span>
           </div>
 
@@ -357,7 +357,7 @@ export default function WeatherCenterView() {
           onClick={() => setShowAddCropModal(true)}
           style={{
             background: '#F0FDF4',
-            color: '#064E3B',
+            color: '#246B43',
             border: '1px solid #BBF7D0',
             borderRadius: '10px',
             padding: '7px 14px',
@@ -369,7 +369,7 @@ export default function WeatherCenterView() {
             gap: '6px'
           }}
         >
-          <Plus size={14} color="#064E3B" />
+          <Plus size={14} color="#246B43" />
           <span>Add Standing Crop</span>
         </button>
       </div>
@@ -385,23 +385,23 @@ export default function WeatherCenterView() {
         {/* Card 1: Chemical Spray Window */}
         <div style={{
           background: '#ffffff',
-          border: '1.5px solid #10B981',
+          border: '1.5px solid #38A169',
           borderRadius: '20px',
           padding: '24px',
-          boxShadow: '0 4px 16px rgba(16, 185, 129, 0.08)'
+          boxShadow: '0 4px 16px rgba(56, 161, 105, 0.08)'
         }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
             <span style={{ fontSize: '0.72rem', fontWeight: 800, color: '#4B5563', letterSpacing: '0.06em' }}>
               CHEMICAL SPRAY WINDOW
             </span>
             <span style={{
-              background: '#ECFDF5',
-              color: '#065F46',
+              background: '#F2FAF4',
+              color: '#237448',
               fontSize: '0.68rem',
               fontWeight: 800,
               padding: '2px 8px',
               borderRadius: '999px',
-              border: '1px solid #A7F3D0'
+              border: '1px solid #B7E4C7'
             }}>
               SAFE TODAY
             </span>
@@ -513,9 +513,9 @@ export default function WeatherCenterView() {
           </div>
 
           <span style={{
-            background: '#ECFDF5',
-            color: '#064E3B',
-            border: '1px solid #A7F3D0',
+            background: '#F2FAF4',
+            color: '#246B43',
+            border: '1px solid #B7E4C7',
             borderRadius: '999px',
             padding: '4px 12px',
             fontSize: '0.72rem',
@@ -575,9 +575,9 @@ export default function WeatherCenterView() {
               </div>
 
               <div style={{
-                background: '#ECFDF5',
-                color: '#065F46',
-                border: '1px solid #A7F3D0',
+                background: '#F2FAF4',
+                color: '#237448',
+                border: '1px solid #B7E4C7',
                 borderRadius: '8px',
                 padding: '4px 10px',
                 fontSize: '0.72rem',
@@ -620,13 +620,13 @@ export default function WeatherCenterView() {
                       alignItems: 'flex-start',
                       gap: '10px',
                       fontSize: '0.82rem',
-                      color: completedActions[item.id] ? '#065F46' : '#374151',
+                      color: completedActions[item.id] ? '#237448' : '#374151',
                       cursor: 'pointer',
                       textDecoration: completedActions[item.id] ? 'line-through' : 'none'
                     }}
                   >
                     {completedActions[item.id] ? (
-                      <CheckSquare size={17} color="#10B981" style={{ flexShrink: 0, marginTop: '2px' }} />
+                      <CheckSquare size={17} color="#38A169" style={{ flexShrink: 0, marginTop: '2px' }} />
                     ) : (
                       <Square size={17} color="#9CA3AF" style={{ flexShrink: 0, marginTop: '2px' }} />
                     )}
@@ -684,9 +684,9 @@ export default function WeatherCenterView() {
               </div>
 
               <div style={{
-                background: '#ECFDF5',
-                color: '#065F46',
-                border: '1px solid #A7F3D0',
+                background: '#F2FAF4',
+                color: '#237448',
+                border: '1px solid #B7E4C7',
                 borderRadius: '8px',
                 padding: '4px 10px',
                 fontSize: '0.72rem',
@@ -729,13 +729,13 @@ export default function WeatherCenterView() {
                       alignItems: 'flex-start',
                       gap: '10px',
                       fontSize: '0.82rem',
-                      color: completedActions[item.id] ? '#065F46' : '#374151',
+                      color: completedActions[item.id] ? '#237448' : '#374151',
                       cursor: 'pointer',
                       textDecoration: completedActions[item.id] ? 'line-through' : 'none'
                     }}
                   >
                     {completedActions[item.id] ? (
-                      <CheckSquare size={17} color="#10B981" style={{ flexShrink: 0, marginTop: '2px' }} />
+                      <CheckSquare size={17} color="#38A169" style={{ flexShrink: 0, marginTop: '2px' }} />
                     ) : (
                       <Square size={17} color="#9CA3AF" style={{ flexShrink: 0, marginTop: '2px' }} />
                     )}
@@ -793,9 +793,9 @@ export default function WeatherCenterView() {
               </div>
 
               <div style={{
-                background: '#ECFDF5',
-                color: '#065F46',
-                border: '1px solid #A7F3D0',
+                background: '#F2FAF4',
+                color: '#237448',
+                border: '1px solid #B7E4C7',
                 borderRadius: '8px',
                 padding: '4px 10px',
                 fontSize: '0.72rem',
@@ -838,13 +838,13 @@ export default function WeatherCenterView() {
                       alignItems: 'flex-start',
                       gap: '10px',
                       fontSize: '0.82rem',
-                      color: completedActions[item.id] ? '#065F46' : '#374151',
+                      color: completedActions[item.id] ? '#237448' : '#374151',
                       cursor: 'pointer',
                       textDecoration: completedActions[item.id] ? 'line-through' : 'none'
                     }}
                   >
                     {completedActions[item.id] ? (
-                      <CheckSquare size={17} color="#10B981" style={{ flexShrink: 0, marginTop: '2px' }} />
+                      <CheckSquare size={17} color="#38A169" style={{ flexShrink: 0, marginTop: '2px' }} />
                     ) : (
                       <Square size={17} color="#9CA3AF" style={{ flexShrink: 0, marginTop: '2px' }} />
                     )}
@@ -861,7 +861,7 @@ export default function WeatherCenterView() {
       <div style={{
         background: '#ffffff',
         borderRadius: '24px',
-        border: '1.5px solid rgba(6, 78, 59, 0.12)',
+        border: '1.5px solid rgba(36, 107, 67, 0.12)',
         padding: '24px 28px',
         boxShadow: '0 4px 18px rgba(0,0,0,0.03)'
       }}>
@@ -984,14 +984,14 @@ export default function WeatherCenterView() {
           <div style={{
             background: '#ffffff',
             borderRadius: '20px',
-            border: '1.5px solid rgba(6, 78, 59, 0.15)',
+            border: '1.5px solid rgba(36, 107, 67, 0.15)',
             padding: '24px 28px',
             width: '100%',
             maxWidth: '420px',
             boxShadow: '0 20px 40px rgba(0,0,0,0.2)'
           }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
-              <h3 style={{ fontSize: '1.15rem', fontWeight: 900, color: '#064E3B', margin: 0 }}>
+              <h3 style={{ fontSize: '1.15rem', fontWeight: 900, color: '#246B43', margin: 0 }}>
                 🌱 Add Standing Crop Plot
               </h3>
               <button
@@ -1021,7 +1021,7 @@ export default function WeatherCenterView() {
                     border: '1px solid #D1D5DB',
                     fontSize: '0.84rem',
                     outline: 'none',
-                    color: '#064E3B',
+                    color: '#246B43',
                     boxSizing: 'border-box'
                   }}
                 />
@@ -1044,7 +1044,7 @@ export default function WeatherCenterView() {
                     border: '1px solid #D1D5DB',
                     fontSize: '0.84rem',
                     outline: 'none',
-                    color: '#064E3B',
+                    color: '#246B43',
                     boxSizing: 'border-box'
                   }}
                 />
@@ -1072,7 +1072,7 @@ export default function WeatherCenterView() {
                     padding: '9px 18px',
                     borderRadius: '8px',
                     border: 'none',
-                    background: '#064E3B',
+                    background: '#246B43',
                     color: '#ffffff',
                     fontSize: '0.82rem',
                     fontWeight: 800,

@@ -202,7 +202,7 @@ export default function FarmManagement() {
       {/* Title */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px', flexWrap: 'wrap', gap: '16px' }}>
         <div>
-          <h2 style={{ fontSize: '1.75rem', color: '#064E3B', fontWeight: 800 }}>Farm & Cultivation Management</h2>
+          <h2 style={{ fontSize: '1.75rem', color: '#246B43', fontWeight: 800 }}>Farm & Cultivation Management</h2>
           <p style={{ color: '#576c60', fontSize: '0.9rem' }}>
             Multi-farm land records, crop growth phase tracking, field operations log, and granular input accounting.
           </p>
@@ -226,21 +226,21 @@ export default function FarmManagement() {
                 padding: '16px 20px',
                 minWidth: '240px',
                 cursor: 'pointer',
-                borderColor: isSelected ? '#064E3B' : 'rgba(6, 78, 59, 0.08)',
+                borderColor: isSelected ? '#246B43' : 'rgba(36, 107, 67, 0.08)',
                 background: isSelected ? '#eef4f0' : '#ffffff',
                 boxShadow: isSelected ? 'var(--shadow-md)' : 'var(--shadow-sm)',
                 transition: 'all 0.2s ease'
               }}
             >
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <span style={{ fontSize: '1rem', fontWeight: 700, color: '#064E3B' }}>{f.farm_name}</span>
+                <span style={{ fontSize: '1rem', fontWeight: 700, color: '#246B43' }}>{f.farm_name}</span>
                 {isSelected && <CheckCircle size={16} color="#2d5740" />}
               </div>
               <p style={{ fontSize: '0.78rem', color: '#576c60', marginTop: '4px', display: 'flex', alignItems: 'center', gap: '4px' }}>
                 <MapPin size={12} /> {f.location}
               </p>
               <div style={{ display: 'flex', gap: '12px', marginTop: '10px', fontSize: '0.75rem', color: '#788c80' }}>
-                <span><strong style={{ color: '#064E3B' }}>{f.area}</strong> {f.area_unit}</span>
+                <span><strong style={{ color: '#246B43' }}>{f.area}</strong> {f.area_unit}</span>
                 <span>•</span>
                 <span>{f.soil_type}</span>
               </div>
@@ -257,7 +257,7 @@ export default function FarmManagement() {
             <div className="glass-card" style={{ padding: '24px', marginBottom: '24px' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
                 <div>
-                  <h3 style={{ fontSize: '1.15rem', color: '#064E3B', fontWeight: 700 }}>Active Crop Cultivation Records</h3>
+                  <h3 style={{ fontSize: '1.15rem', color: '#246B43', fontWeight: 700 }}>Active Crop Cultivation Records</h3>
                   <p style={{ fontSize: '0.8rem', color: '#576c60' }}>Tracks phenological stages and expected harvest dates.</p>
                 </div>
                 <button className="btn-secondary" onClick={() => setShowAddCrop(true)}>
@@ -277,17 +277,17 @@ export default function FarmManagement() {
                       style={{
                         padding: '16px',
                         background: '#fcfbf8',
-                        border: '1px solid rgba(6, 78, 59, 0.08)',
+                        border: '1px solid rgba(36, 107, 67, 0.08)',
                         borderRadius: 'var(--radius-sm)'
                       }}
                     >
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
                         <div>
                           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-                            <span style={{ fontSize: '1rem', fontWeight: 700, color: '#064E3B' }}>{c.crop_name}</span>
+                            <span style={{ fontSize: '1rem', fontWeight: 700, color: '#246B43' }}>{c.crop_name}</span>
                             <span className="badge badge-emerald">{c.season}</span>
                             {c.region && (
-                              <span style={{ fontSize: '0.72rem', background: 'rgba(16, 185, 129, 0.08)', color: '#10B981', padding: '2px 8px', borderRadius: '6px', fontWeight: 600 }}>
+                              <span style={{ fontSize: '0.72rem', background: 'rgba(56, 161, 105, 0.08)', color: '#38A169', padding: '2px 8px', borderRadius: '6px', fontWeight: 600 }}>
                                 📍 {c.region}
                               </span>
                             )}
@@ -302,10 +302,10 @@ export default function FarmManagement() {
                       {/* Timeline steps with proper regional date format */}
                       <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: '16px', fontSize: '0.75rem', color: 'var(--text-muted)', flexWrap: 'wrap', gap: '8px' }}>
                         <span>
-                          <strong style={{ color: '#064E3B' }}>Sown Date:</strong> {formatDate(c.sowing_date, 'readable')} <span style={{ color: '#687e72' }}>({formatDate(c.sowing_date, 'regional')})</span>
+                          <strong style={{ color: '#246B43' }}>Sown Date:</strong> {formatDate(c.sowing_date, 'readable')} <span style={{ color: '#687e72' }}>({formatDate(c.sowing_date, 'regional')})</span>
                         </span>
                         <span>
-                          <strong style={{ color: '#064E3B' }}>Expected Harvest:</strong> {formatDate(c.expected_harvest_date, 'readable')} <span style={{ color: '#687e72' }}>({formatDate(c.expected_harvest_date, 'regional')})</span>
+                          <strong style={{ color: '#246B43' }}>Expected Harvest:</strong> {formatDate(c.expected_harvest_date, 'readable')} <span style={{ color: '#687e72' }}>({formatDate(c.expected_harvest_date, 'regional')})</span>
                         </span>
                       </div>
                     </div>
@@ -318,7 +318,7 @@ export default function FarmManagement() {
             <div className="glass-card" style={{ padding: '24px' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
                 <div>
-                  <h3 style={{ fontSize: '1.15rem', color: '#064E3B', fontWeight: 700 }}>Field Activities & Interventions</h3>
+                  <h3 style={{ fontSize: '1.15rem', color: '#246B43', fontWeight: 700 }}>Field Activities & Interventions</h3>
                   <p style={{ fontSize: '0.8rem', color: '#576c60' }}>Log of sowing, irrigation, fertilizer, spraying, and weeding.</p>
                 </div>
                 <button className="btn-secondary" onClick={() => setShowAddActivity(true)}>
@@ -338,8 +338,8 @@ export default function FarmManagement() {
                       style={{
                         padding: '12px 16px',
                         background: '#fcfbf8',
-                        border: '1px solid rgba(6, 78, 59, 0.08)',
-                        borderLeft: '3px solid #10B981',
+                        border: '1px solid rgba(36, 107, 67, 0.08)',
+                        borderLeft: '3px solid #38A169',
                         borderRadius: '4px',
                         display: 'flex',
                         justifyContent: 'space-between',
@@ -348,7 +348,7 @@ export default function FarmManagement() {
                     >
                       <div>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                          <span style={{ fontSize: '0.86rem', fontWeight: 700, color: '#064E3B' }}>{a.activity_type}</span>
+                          <span style={{ fontSize: '0.86rem', fontWeight: 700, color: '#246B43' }}>{a.activity_type}</span>
                           <span style={{ fontSize: '0.74rem', color: '#788c80' }}>{a.activity_date}</span>
                         </div>
                         <p style={{ fontSize: '0.78rem', color: '#4a5c52', marginTop: '2px' }}>
@@ -372,7 +372,7 @@ export default function FarmManagement() {
             <div className="glass-card" style={{ padding: '24px' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
                 <div>
-                  <h3 style={{ fontSize: '1.15rem', color: '#064E3B', fontWeight: 700 }}>Input Cost & Expense Accounting</h3>
+                  <h3 style={{ fontSize: '1.15rem', color: '#246B43', fontWeight: 700 }}>Input Cost & Expense Accounting</h3>
                   <p style={{ fontSize: '0.8rem', color: '#576c60' }}>Granular breakdown of operational farm inputs.</p>
                 </div>
                 <button className="btn-secondary" onClick={() => setShowAddExpense(true)}>
@@ -393,7 +393,7 @@ export default function FarmManagement() {
               }}>
                 <div>
                   <span style={{ fontSize: '0.78rem', color: '#946d14', fontWeight: 700 }}>CUMULATIVE PLOT EXPENSES</span>
-                  <div style={{ fontSize: '1.6rem', fontWeight: 800, color: '#064E3B' }}>
+                  <div style={{ fontSize: '1.6rem', fontWeight: 800, color: '#246B43' }}>
                     ₹{totalFarmExpenses.toLocaleString()}
                   </div>
                 </div>
@@ -412,7 +412,7 @@ export default function FarmManagement() {
                       style={{
                         padding: '10px 14px',
                         background: '#fcfbf8',
-                        border: '1px solid rgba(6, 78, 59, 0.08)',
+                        border: '1px solid rgba(36, 107, 67, 0.08)',
                         borderRadius: 'var(--radius-sm)',
                         display: 'flex',
                         justifyContent: 'space-between',
@@ -420,7 +420,7 @@ export default function FarmManagement() {
                       }}
                     >
                       <div>
-                        <span style={{ fontSize: '0.84rem', fontWeight: 700, color: '#064E3B' }}>{exp.category}</span>
+                        <span style={{ fontSize: '0.84rem', fontWeight: 700, color: '#246B43' }}>{exp.category}</span>
                         <p style={{ fontSize: '0.74rem', color: '#788c80' }}>{exp.description || 'Farm Input'}</p>
                       </div>
                       <div style={{ textAlign: 'right' }}>
@@ -444,7 +444,7 @@ export default function FarmManagement() {
         }}>
           <div className="glass-card" style={{ maxWidth: '500px', width: '100%', padding: '28px', background: '#ffffff', boxShadow: 'var(--shadow-lg)' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
-              <h3 style={{ fontSize: '1.25rem', color: '#064E3B', fontWeight: 700 }}>Register New Farm Record</h3>
+              <h3 style={{ fontSize: '1.25rem', color: '#246B43', fontWeight: 700 }}>Register New Farm Record</h3>
               <X size={20} style={{ cursor: 'pointer', color: '#788c80' }} onClick={() => setShowAddFarm(false)} />
             </div>
             <form onSubmit={handleCreateFarm} style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
@@ -507,7 +507,7 @@ export default function FarmManagement() {
           <div className="glass-card" style={{ maxWidth: '540px', width: '100%', padding: '28px', background: '#ffffff', boxShadow: 'var(--shadow-lg)', maxHeight: '90vh', overflowY: 'auto' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
               <div>
-                <h3 style={{ fontSize: '1.25rem', color: '#064E3B', fontWeight: 800, fontFamily: "'Fraunces', serif" }}>
+                <h3 style={{ fontSize: '1.25rem', color: '#246B43', fontWeight: 800, fontFamily: "'Fraunces', serif" }}>
                   Register Cultivation Batch
                 </h3>
                 <p style={{ fontSize: '0.78rem', color: '#576c60' }}>
@@ -540,18 +540,18 @@ export default function FarmManagement() {
             <form onSubmit={handleCreateCrop} style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
               {/* PRIORITY 1: REGION SELECTION (Must be selected first) */}
               <div style={{
-                background: '#ECFDF5',
-                border: cropErrors.region ? '1.5px solid #dc2626' : '1px solid rgba(16, 185, 129, 0.20)',
+                background: '#F2FAF4',
+                border: cropErrors.region ? '1.5px solid #dc2626' : '1px solid rgba(56, 161, 105, 0.20)',
                 borderRadius: '12px',
                 padding: '14px'
               }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
-                  <label style={{ fontSize: '0.82rem', color: '#064E3B', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '6px' }}>
-                    <Compass size={14} color="#10B981" />
+                  <label style={{ fontSize: '0.82rem', color: '#246B43', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '6px' }}>
+                    <Compass size={14} color="#38A169" />
                     <span>Priority 1: Agricultural Region / Zone</span>
                     <span style={{ color: '#dc2626', fontWeight: 800 }}>*</span>
                   </label>
-                  <span style={{ fontSize: '0.7rem', fontWeight: 700, color: '#10B981', background: '#dcfce7', padding: '1px 6px', borderRadius: '4px' }}>
+                  <span style={{ fontSize: '0.7rem', fontWeight: 700, color: '#38A169', background: '#dcfce7', padding: '1px 6px', borderRadius: '4px' }}>
                     Select First
                   </span>
                 </div>
@@ -585,12 +585,12 @@ export default function FarmManagement() {
               {/* PRIORITY 2: CROPPING DATES (DD/MM/YYYY Format) */}
               <div style={{
                 background: '#faf9f5',
-                border: (cropErrors.sowing_date || cropErrors.expected_harvest_date) ? '1.5px solid #dc2626' : '1px solid rgba(6, 78, 59, 0.10)',
+                border: (cropErrors.sowing_date || cropErrors.expected_harvest_date) ? '1.5px solid #dc2626' : '1px solid rgba(36, 107, 67, 0.10)',
                 borderRadius: '12px',
                 padding: '14px'
               }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
-                  <label style={{ fontSize: '0.82rem', color: '#064E3B', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '6px' }}>
+                  <label style={{ fontSize: '0.82rem', color: '#246B43', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '6px' }}>
                     <Calendar size={14} color="#b47818" />
                     <span>Priority 2: Cultivation Dates</span>
                     <span style={{ color: '#dc2626', fontWeight: 800 }}>*</span>
@@ -616,7 +616,7 @@ export default function FarmManagement() {
                       style={{ borderColor: cropErrors.sowing_date ? '#dc2626' : undefined }}
                     />
                     {cropForm.sowing_date ? (
-                      <span style={{ fontSize: '0.7rem', color: '#10B981', fontWeight: 600, display: 'block', marginTop: '2px' }}>
+                      <span style={{ fontSize: '0.7rem', color: '#38A169', fontWeight: 600, display: 'block', marginTop: '2px' }}>
                         📅 {formatDate(cropForm.sowing_date, 'regional')} ({formatDate(cropForm.sowing_date, 'readable')})
                       </span>
                     ) : (
@@ -641,7 +641,7 @@ export default function FarmManagement() {
                       style={{ borderColor: cropErrors.expected_harvest_date ? '#dc2626' : undefined }}
                     />
                     {cropForm.expected_harvest_date ? (
-                      <span style={{ fontSize: '0.7rem', color: '#10B981', fontWeight: 600, display: 'block', marginTop: '2px' }}>
+                      <span style={{ fontSize: '0.7rem', color: '#38A169', fontWeight: 600, display: 'block', marginTop: '2px' }}>
                         🌾 {formatDate(cropForm.expected_harvest_date, 'regional')} ({formatDate(cropForm.expected_harvest_date, 'readable')})
                       </span>
                     ) : (
@@ -742,7 +742,7 @@ export default function FarmManagement() {
                 </div>
               </div>
 
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '14px', paddingTop: '12px', borderTop: '1px solid rgba(6, 78, 59, 0.08)' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '14px', paddingTop: '12px', borderTop: '1px solid rgba(36, 107, 67, 0.08)' }}>
                 <span style={{ fontSize: '0.74rem', color: '#dc2626', fontWeight: 600 }}>
                   * All fields marked with asterisk are mandatory
                 </span>
@@ -772,7 +772,7 @@ export default function FarmManagement() {
         }}>
           <div className="glass-card" style={{ maxWidth: '450px', width: '100%', padding: '28px', background: '#ffffff', boxShadow: 'var(--shadow-lg)' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
-              <h3 style={{ fontSize: '1.25rem', color: '#064E3B', fontWeight: 700 }}>Log Field Activity</h3>
+              <h3 style={{ fontSize: '1.25rem', color: '#246B43', fontWeight: 700 }}>Log Field Activity</h3>
               <X size={20} style={{ cursor: 'pointer', color: '#788c80' }} onClick={() => setShowAddActivity(false)} />
             </div>
             <form onSubmit={handleCreateActivity} style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
@@ -816,7 +816,7 @@ export default function FarmManagement() {
         }}>
           <div className="glass-card" style={{ maxWidth: '450px', width: '100%', padding: '28px', background: '#ffffff', boxShadow: 'var(--shadow-lg)' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
-              <h3 style={{ fontSize: '1.25rem', color: '#064E3B', fontWeight: 700 }}>Record Input Expense</h3>
+              <h3 style={{ fontSize: '1.25rem', color: '#246B43', fontWeight: 700 }}>Record Input Expense</h3>
               <X size={20} style={{ cursor: 'pointer', color: '#788c80' }} onClick={() => setShowAddExpense(false)} />
             </div>
             <form onSubmit={handleCreateExpense} style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>

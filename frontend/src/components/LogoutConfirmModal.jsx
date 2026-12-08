@@ -40,15 +40,15 @@ export default function LogoutConfirmModal({
           maxWidth: '460px',
           background: '#ffffff',
           borderRadius: '24px',
-          border: '1px solid rgba(6, 78, 59, 0.14)',
-          boxShadow: '0 24px 60px rgba(6, 78, 59, 0.28), 0 4px 16px rgba(0,0,0,0.06)',
+          border: '1px solid rgba(36, 107, 67, 0.14)',
+          boxShadow: '0 24px 60px rgba(36, 107, 67, 0.28), 0 4px 16px rgba(0,0,0,0.06)',
           overflow: 'hidden',
           animation: 'scaleIn 0.22s cubic-bezier(0.16, 1, 0.3, 1)'
         }}
       >
         {/* Header Ribbon */}
         <div style={{
-          background: 'linear-gradient(135deg, #064E3B 0%, #046A4E 100%)',
+          background: 'linear-gradient(135deg, #246B43 0%, #2E8B57 100%)',
           padding: '20px 24px',
           color: '#ffffff',
           display: 'flex',
@@ -61,7 +61,7 @@ export default function LogoutConfirmModal({
               width: '42px',
               height: '42px',
               borderRadius: '12px',
-              background: 'rgba(16, 185, 129, 0.22)',
+              background: 'rgba(56, 161, 105, 0.22)',
               border: '1px solid rgba(217, 119, 6, 0.4)',
               display: 'flex',
               alignItems: 'center',
@@ -105,8 +105,8 @@ export default function LogoutConfirmModal({
         <div style={{ padding: '24px' }}>
           {/* Active User Card */}
           <div style={{
-            background: '#ECFDF5',
-            border: '1px solid rgba(6, 78, 59, 0.10)',
+            background: '#F2FAF4',
+            border: '1px solid rgba(36, 107, 67, 0.10)',
             borderRadius: '14px',
             padding: '14px 16px',
             marginBottom: '18px',
@@ -118,7 +118,7 @@ export default function LogoutConfirmModal({
               width: '40px',
               height: '40px',
               borderRadius: '50%',
-              background: '#10B981',
+              background: '#38A169',
               color: '#ffffff',
               display: 'flex',
               alignItems: 'center',
@@ -131,11 +131,11 @@ export default function LogoutConfirmModal({
               {cleanName[0] || 'U'}
             </div>
             <div style={{ flex: 1, minWidth: 0 }}>
-              <div style={{ fontSize: '0.92rem', fontWeight: 800, color: '#064E3B' }}>
+              <div style={{ fontSize: '0.92rem', fontWeight: 800, color: '#246B43' }}>
                 {cleanName}
               </div>
               <div style={{ fontSize: '0.74rem', color: '#374151', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                <span style={{ color: '#10B981', fontWeight: 700 }}>{currentUser?.role || 'Farmer'}</span>
+                <span style={{ color: '#38A169', fontWeight: 700 }}>{currentUser?.role || 'Farmer'}</span>
                 <span>•</span>
                 <span>{currentUser?.email || 'Active Session'}</span>
               </div>
@@ -194,9 +194,9 @@ export default function LogoutConfirmModal({
                   width: '100%',
                   padding: '11px 18px',
                   borderRadius: '12px',
-                  border: '1px solid rgba(6, 78, 59, 0.16)',
-                  background: '#ECFDF5',
-                  color: '#064E3B',
+                  border: '1px solid rgba(36, 107, 67, 0.16)',
+                  background: '#F2FAF4',
+                  color: '#246B43',
                   fontSize: '0.86rem',
                   fontWeight: 700,
                   cursor: 'pointer',
@@ -208,11 +208,11 @@ export default function LogoutConfirmModal({
                 }}
                 onMouseEnter={(e) => {
                   e.currentTarget.style.background = '#F4EFEA';
-                  e.currentTarget.style.borderColor = '#10B981';
+                  e.currentTarget.style.borderColor = '#38A169';
                 }}
                 onMouseLeave={(e) => {
-                  e.currentTarget.style.background = '#ECFDF5';
-                  e.currentTarget.style.borderColor = 'rgba(6, 78, 59, 0.16)';
+                  e.currentTarget.style.background = '#F2FAF4';
+                  e.currentTarget.style.borderColor = 'rgba(36, 107, 67, 0.16)';
                 }}
               >
                 <ArrowLeft size={15} />
@@ -236,8 +236,8 @@ export default function LogoutConfirmModal({
                 transition: 'all 0.15s ease'
               }}
               onMouseEnter={(e) => {
-                e.currentTarget.style.background = '#ECFDF5';
-                e.currentTarget.style.color = '#064E3B';
+                e.currentTarget.style.background = '#F2FAF4';
+                e.currentTarget.style.color = '#246B43';
               }}
               onMouseLeave={(e) => {
                 e.currentTarget.style.background = 'transparent';

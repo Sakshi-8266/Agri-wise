@@ -16,7 +16,7 @@ export default function LocationBanner({ variant = 'hero' }) {
           alignItems: 'center',
           gap: '8px',
           background: 'rgba(250, 248, 245, 0.95)',
-          border: '1px solid rgba(6, 78, 59, 0.18)',
+          border: '1px solid rgba(36, 107, 67, 0.18)',
           padding: '6px 14px',
           borderRadius: '999px',
           cursor: 'pointer',
@@ -29,14 +29,14 @@ export default function LocationBanner({ variant = 'hero' }) {
           width: '8px',
           height: '8px',
           borderRadius: '50%',
-          background: location.isGps ? '#10B981' : '#F59E0B',
-          boxShadow: location.isGps ? '0 0 8px #10B981' : '0 0 6px #F59E0B'
+          background: location.isGps ? '#38A169' : '#F59E0B',
+          boxShadow: location.isGps ? '0 0 8px #38A169' : '0 0 6px #F59E0B'
         }} />
-        <MapPin size={14} color="#10B981" />
-        <span style={{ fontSize: '0.82rem', fontWeight: 800, color: '#064E3B', whiteSpace: 'nowrap' }}>
+        <MapPin size={14} color="#38A169" />
+        <span style={{ fontSize: '0.82rem', fontWeight: 800, color: '#246B43', whiteSpace: 'nowrap' }}>
           {cityName}, {location.state}
         </span>
-        <span style={{ fontSize: '0.68rem', color: '#10B981', fontWeight: 700, paddingLeft: '2px' }}>
+        <span style={{ fontSize: '0.68rem', color: '#38A169', fontWeight: 700, paddingLeft: '2px' }}>
           Change
         </span>
       </div>
@@ -48,8 +48,8 @@ export default function LocationBanner({ variant = 'hero' }) {
     <div 
       className="glass-card" 
       style={{
-        background: 'linear-gradient(135deg, #ffffff 0%, #ECFDF5 100%)',
-        border: '1px solid rgba(6, 78, 59, 0.12)',
+        background: 'linear-gradient(135deg, #ffffff 0%, #F2FAF4 100%)',
+        border: '1px solid rgba(36, 107, 67, 0.12)',
         borderRadius: '18px',
         padding: '18px 24px',
         boxShadow: 'var(--shadow-sm)',
@@ -68,7 +68,7 @@ export default function LocationBanner({ variant = 'hero' }) {
           width: '44px',
           height: '44px',
           borderRadius: '12px',
-          background: '#064E3B',
+          background: '#246B43',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
@@ -86,7 +86,7 @@ export default function LocationBanner({ variant = 'hero' }) {
               fontWeight: 800,
               textTransform: 'uppercase',
               letterSpacing: '0.06em',
-              color: '#10B981'
+              color: '#38A169'
             }}>
               Active Agricultural Location
             </span>
@@ -112,7 +112,7 @@ export default function LocationBanner({ variant = 'hero' }) {
           </div>
 
           <div style={{ display: 'flex', alignItems: 'baseline', gap: '8px', marginTop: '2px' }}>
-            <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#064E3B', margin: 0 }}>
+            <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#246B43', margin: 0 }}>
               {cityName}, {location.state}
             </h3>
             <span style={{ fontSize: '0.78rem', color: '#374151', fontWeight: 600 }}>

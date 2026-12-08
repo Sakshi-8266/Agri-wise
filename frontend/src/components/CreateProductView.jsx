@@ -187,12 +187,12 @@ export default function CreateProductView({ onNavigate }) {
             alignItems: 'center',
             gap: '8px',
             background: '#ffffff',
-            border: '1px solid rgba(6, 78, 59, 0.15)',
+            border: '1px solid rgba(36, 107, 67, 0.15)',
             borderRadius: '10px',
             padding: '8px 16px',
             fontSize: '0.84rem',
             fontWeight: 700,
-            color: '#064E3B',
+            color: '#246B43',
             cursor: 'pointer',
             transition: 'all 0.18s ease'
           }}
@@ -210,16 +210,16 @@ export default function CreateProductView({ onNavigate }) {
       {/* Main Form Card */}
       <div style={{
         background: '#ffffff',
-        border: '1px solid rgba(6, 78, 59, 0.12)',
+        border: '1px solid rgba(36, 107, 67, 0.12)',
         borderRadius: '20px',
         padding: '32px 36px',
-        boxShadow: '0 4px 20px rgba(6, 78, 59, 0.05)'
+        boxShadow: '0 4px 20px rgba(36, 107, 67, 0.05)'
       }}>
-        <div style={{ marginBottom: '24px', borderBottom: '1px solid rgba(6, 78, 59, 0.08)', paddingBottom: '16px' }}>
+        <div style={{ marginBottom: '24px', borderBottom: '1px solid rgba(36, 107, 67, 0.08)', paddingBottom: '16px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
             <span style={{
-              background: 'rgba(16, 185, 129, 0.08)',
-              color: '#064E3B',
+              background: 'rgba(56, 161, 105, 0.08)',
+              color: '#246B43',
               padding: '2px 10px',
               borderRadius: '999px',
               fontSize: '0.72rem',
@@ -228,11 +228,11 @@ export default function CreateProductView({ onNavigate }) {
             }}>
               Marketplace Hub
             </span>
-            <span style={{ fontSize: '0.76rem', color: '#10B981', fontWeight: 700 }}>
+            <span style={{ fontSize: '0.76rem', color: '#38A169', fontWeight: 700 }}>
               ✓ Verified Wholesale Traceability
             </span>
           </div>
-          <h2 style={{ fontSize: '1.75rem', fontWeight: 800, color: '#064E3B', margin: '6px 0 2px' }}>
+          <h2 style={{ fontSize: '1.75rem', fontWeight: 800, color: '#246B43', margin: '6px 0 2px' }}>
             Create a Product
           </h2>
           <p style={{ fontSize: '0.86rem', color: '#576c60', margin: 0 }}>
@@ -243,8 +243,8 @@ export default function CreateProductView({ onNavigate }) {
         <form onSubmit={handleSubmit}>
           {/* Section 1: Basic Details */}
           <div style={{ marginBottom: '24px' }}>
-            <h3 style={{ fontSize: '1rem', fontWeight: 800, color: '#064E3B', marginBottom: '14px', display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <Tag size={16} color="#10B981" /> 1. Crop & Product Identification
+            <h3 style={{ fontSize: '1rem', fontWeight: 800, color: '#246B43', marginBottom: '14px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <Tag size={16} color="#38A169" /> 1. Crop & Product Identification
             </h3>
 
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '16px' }}>
@@ -261,7 +261,7 @@ export default function CreateProductView({ onNavigate }) {
                     width: '100%',
                     padding: '10px 14px',
                     borderRadius: '10px',
-                    border: errors.product_name ? '1.5px solid #ef4444' : '1px solid rgba(6, 78, 59, 0.18)',
+                    border: errors.product_name ? '1.5px solid #ef4444' : '1px solid rgba(36, 107, 67, 0.18)',
                     fontSize: '0.88rem',
                     boxSizing: 'border-box'
                   }}
@@ -284,7 +284,7 @@ export default function CreateProductView({ onNavigate }) {
                     width: '100%',
                     padding: '10px 14px',
                     borderRadius: '10px',
-                    border: errors.category ? '1.5px solid #ef4444' : '1px solid rgba(6, 78, 59, 0.18)',
+                    border: errors.category ? '1.5px solid #ef4444' : '1px solid rgba(36, 107, 67, 0.18)',
                     fontSize: '0.88rem',
                     background: '#ffffff',
                     boxSizing: 'border-box'
@@ -303,8 +303,8 @@ export default function CreateProductView({ onNavigate }) {
 
           {/* Section 2: Area / Location Selection */}
           <div style={{ marginBottom: '24px' }}>
-            <h3 style={{ fontSize: '1rem', fontWeight: 800, color: '#064E3B', marginBottom: '14px', display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <MapPin size={16} color="#10B981" /> 2. Farm Location & Regional Mandi
+            <h3 style={{ fontSize: '1rem', fontWeight: 800, color: '#246B43', marginBottom: '14px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <MapPin size={16} color="#38A169" /> 2. Farm Location & Regional Mandi
             </h3>
 
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '14px' }}>
@@ -319,7 +319,7 @@ export default function CreateProductView({ onNavigate }) {
                     width: '100%',
                     padding: '10px 14px',
                     borderRadius: '10px',
-                    border: '1px solid rgba(6, 78, 59, 0.18)',
+                    border: '1px solid rgba(36, 107, 67, 0.18)',
                     fontSize: '0.88rem',
                     background: '#ffffff',
                     boxSizing: 'border-box'
@@ -342,7 +342,7 @@ export default function CreateProductView({ onNavigate }) {
                     width: '100%',
                     padding: '10px 14px',
                     borderRadius: '10px',
-                    border: '1px solid rgba(6, 78, 59, 0.18)',
+                    border: '1px solid rgba(36, 107, 67, 0.18)',
                     fontSize: '0.88rem',
                     background: '#ffffff',
                     boxSizing: 'border-box'
@@ -367,7 +367,7 @@ export default function CreateProductView({ onNavigate }) {
                     width: '100%',
                     padding: '10px 14px',
                     borderRadius: '10px',
-                    border: errors.mandi_location ? '1.5px solid #ef4444' : '1px solid rgba(6, 78, 59, 0.18)',
+                    border: errors.mandi_location ? '1.5px solid #ef4444' : '1px solid rgba(36, 107, 67, 0.18)',
                     fontSize: '0.88rem',
                     boxSizing: 'border-box'
                   }}
@@ -378,8 +378,8 @@ export default function CreateProductView({ onNavigate }) {
 
           {/* Section 3: Quantity, Harvest Date & Pricing */}
           <div style={{ marginBottom: '24px' }}>
-            <h3 style={{ fontSize: '1rem', fontWeight: 800, color: '#064E3B', marginBottom: '14px', display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <Package size={16} color="#10B981" /> 3. Harvest Availability & Pricing
+            <h3 style={{ fontSize: '1rem', fontWeight: 800, color: '#246B43', marginBottom: '14px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <Package size={16} color="#38A169" /> 3. Harvest Availability & Pricing
             </h3>
 
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '14px' }}>
@@ -395,7 +395,7 @@ export default function CreateProductView({ onNavigate }) {
                     width: '100%',
                     padding: '10px 14px',
                     borderRadius: '10px',
-                    border: errors.harvest_date ? '1.5px solid #ef4444' : '1px solid rgba(6, 78, 59, 0.18)',
+                    border: errors.harvest_date ? '1.5px solid #ef4444' : '1px solid rgba(36, 107, 67, 0.18)',
                     fontSize: '0.88rem',
                     boxSizing: 'border-box'
                   }}
@@ -423,7 +423,7 @@ export default function CreateProductView({ onNavigate }) {
                       flex: 1,
                       padding: '10px 14px',
                       borderRadius: '10px',
-                      border: errors.available_quantity ? '1.5px solid #ef4444' : '1px solid rgba(6, 78, 59, 0.18)',
+                      border: errors.available_quantity ? '1.5px solid #ef4444' : '1px solid rgba(36, 107, 67, 0.18)',
                       fontSize: '0.88rem'
                     }}
                   />
@@ -434,7 +434,7 @@ export default function CreateProductView({ onNavigate }) {
                       width: '100px',
                       padding: '10px 8px',
                       borderRadius: '10px',
-                      border: '1px solid rgba(6, 78, 59, 0.18)',
+                      border: '1px solid rgba(36, 107, 67, 0.18)',
                       background: '#ffffff',
                       fontSize: '0.85rem'
                     }}
@@ -467,7 +467,7 @@ export default function CreateProductView({ onNavigate }) {
                     width: '100%',
                     padding: '10px 14px',
                     borderRadius: '10px',
-                    border: errors.asking_price ? '1.5px solid #ef4444' : '1px solid rgba(6, 78, 59, 0.18)',
+                    border: errors.asking_price ? '1.5px solid #ef4444' : '1px solid rgba(36, 107, 67, 0.18)',
                     fontSize: '0.88rem',
                     boxSizing: 'border-box'
                   }}
@@ -484,7 +484,7 @@ export default function CreateProductView({ onNavigate }) {
           {/* Section 4: Organic Certification Toggle & Dynamic File Proof */}
           <div style={{
             background: form.is_organic ? '#f0fdf4' : '#fafcfb',
-            border: form.is_organic ? '1.5px solid #10B981' : '1px solid rgba(6, 78, 59, 0.12)',
+            border: form.is_organic ? '1.5px solid #38A169' : '1px solid rgba(36, 107, 67, 0.12)',
             borderRadius: '14px',
             padding: '20px',
             marginBottom: '24px',
@@ -496,7 +496,7 @@ export default function CreateProductView({ onNavigate }) {
                   width: '36px',
                   height: '36px',
                   borderRadius: '10px',
-                  background: form.is_organic ? '#10B981' : '#e2e8e4',
+                  background: form.is_organic ? '#38A169' : '#e2e8e4',
                   color: form.is_organic ? '#ffffff' : '#687e71',
                   display: 'flex',
                   alignItems: 'center',
@@ -505,7 +505,7 @@ export default function CreateProductView({ onNavigate }) {
                   <ShieldCheck size={20} />
                 </div>
                 <div>
-                  <label htmlFor="certified-toggle" style={{ fontSize: '0.92rem', fontWeight: 800, color: '#064E3B', cursor: 'pointer', display: 'block' }}>
+                  <label htmlFor="certified-toggle" style={{ fontSize: '0.92rem', fontWeight: 800, color: '#246B43', cursor: 'pointer', display: 'block' }}>
                     Certified Organic / Quality Inspected Produce
                   </label>
                   <span style={{ fontSize: '0.78rem', color: '#576c60' }}>
@@ -527,7 +527,7 @@ export default function CreateProductView({ onNavigate }) {
                   position: 'absolute',
                   cursor: 'pointer',
                   top: 0, left: 0, right: 0, bottom: 0,
-                  background: form.is_organic ? '#10B981' : '#cbd5e1',
+                  background: form.is_organic ? '#38A169' : '#cbd5e1',
                   borderRadius: '34px',
                   transition: '0.2s'
                 }}>
@@ -555,19 +555,19 @@ export default function CreateProductView({ onNavigate }) {
                 animation: 'fadeIn 0.25s ease'
               }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '8px' }}>
-                  <FileText size={16} color="#10B981" />
-                  <strong style={{ fontSize: '0.84rem', color: '#065f46' }}>
+                  <FileText size={16} color="#38A169" />
+                  <strong style={{ fontSize: '0.84rem', color: '#237448' }}>
                     Required Certification Proof Document *
                   </strong>
                 </div>
-                <p style={{ fontSize: '0.76rem', color: '#047857', margin: '0 0 10px' }}>
+                <p style={{ fontSize: '0.76rem', color: '#2B8453', margin: '0 0 10px' }}>
                   Upload a scanned copy or PDF of your organic certification (NPOP / Jaivik Bharat / Soil Health Audit):
                 </p>
 
                 <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', alignItems: 'center' }}>
                   <label style={{
                     background: '#ffffff',
-                    border: errors.certificate ? '1.5px solid #ef4444' : '1.5px dashed #10B981',
+                    border: errors.certificate ? '1.5px solid #ef4444' : '1.5px dashed #38A169',
                     borderRadius: '10px',
                     padding: '10px 18px',
                     cursor: 'pointer',
@@ -575,10 +575,10 @@ export default function CreateProductView({ onNavigate }) {
                     alignItems: 'center',
                     gap: '8px',
                     fontSize: '0.82rem',
-                    color: '#064E3B',
+                    color: '#246B43',
                     fontWeight: 700
                   }}>
-                    <Upload size={16} color="#10B981" />
+                    <Upload size={16} color="#38A169" />
                     <span>{form.certificate_file_name ? 'Change Document' : 'Upload Certificate (PDF / Image)'}</span>
                     <input 
                       type="file" 
@@ -618,7 +618,7 @@ export default function CreateProductView({ onNavigate }) {
                       minWidth: '220px',
                       padding: '9px 12px',
                       borderRadius: '10px',
-                      border: errors.certificate ? '1.5px solid #ef4444' : '1px solid rgba(6, 78, 59, 0.18)',
+                      border: errors.certificate ? '1.5px solid #ef4444' : '1px solid rgba(36, 107, 67, 0.18)',
                       fontSize: '0.82rem',
                       background: '#ffffff'
                     }}
@@ -648,7 +648,7 @@ export default function CreateProductView({ onNavigate }) {
                 width: '100%',
                 padding: '10px 14px',
                 borderRadius: '10px',
-                border: '1px solid rgba(6, 78, 59, 0.18)',
+                border: '1px solid rgba(36, 107, 67, 0.18)',
                 fontSize: '0.86rem',
                 fontFamily: 'inherit',
                 boxSizing: 'border-box'

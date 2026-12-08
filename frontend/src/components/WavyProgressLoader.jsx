@@ -8,7 +8,7 @@ import React from 'react';
 export default function WavyProgressLoader({ 
   text = 'Processing agronomic telemetry...', 
   compact = false,
-  color = '#10B981',
+  color = '#38A169',
   accentColor = '#f59e0b'
 }) {
   return (
@@ -21,7 +21,7 @@ export default function WavyProgressLoader({
           marginBottom: '8px',
           fontSize: '0.82rem',
           fontWeight: 600,
-          color: '#064E3B'
+          color: '#246B43'
         }}>
           <span style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
             <span className="wavy-pulsing-dot" />
@@ -40,7 +40,7 @@ export default function WavyProgressLoader({
           position: 'relative',
           width: '100%',
           height: compact ? '4px' : '6px',
-          background: 'rgba(6, 78, 59, 0.10)',
+          background: 'rgba(36, 107, 67, 0.10)',
           borderRadius: '999px',
           overflow: 'hidden'
         }}
@@ -102,9 +102,9 @@ export default function WavyProgressLoader({
             />
             <defs>
               <linearGradient id="playStoreWaveGrad" x1="0" y1="0" x2="800" y2="0" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stopColor="#10b981" />
+                <stop offset="0%" stopColor="#38A169" />
                 <stop offset="30%" stopColor="#f59e0b" />
-                <stop offset="70%" stopColor="#10b981" />
+                <stop offset="70%" stopColor="#38A169" />
                 <stop offset="100%" stopColor="#f59e0b" />
               </linearGradient>
             </defs>
