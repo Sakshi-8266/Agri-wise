@@ -50,9 +50,12 @@ export default function VoiceAssistant({ variant = 'compact' }) {
   const [liveSpeechText, setLiveSpeechText] = useState('');
   const [lastAiResponseText, setLastAiResponseText] = useState('');
 
-  // Optional session keys for Gemini & Sarvam AI
+  // Optional session keys for Gemini & Sarvam AI + optional Render Backend URL override
   const [sarvamKey, setSarvamKey] = useState(() => sessionStorage.getItem('agriwise_sarvam_key') || '');
   const [sarvamSpeaker, setSarvamSpeaker] = useState(() => sessionStorage.getItem('agriwise_sarvam_speaker') || 'shubh');
+  const [backendUrlOverride, setBackendUrlOverride] = useState(() => {
+    try { return localStorage.getItem('agriwise_api_base_url') || ''; } catch { return ''; }
+  });
   const [geminiKey, setGeminiKey] = useState(() => {
     try {
       const saved = JSON.parse(sessionStorage.getItem('agriwise_llm_config') || '{}');
@@ -158,9 +161,10 @@ export default function VoiceAssistant({ variant = 'compact' }) {
     } else {
       sessionStorage.setItem('agriwise_llm_config', JSON.stringify({ provider: 'sarvam', apiKey: cleanSarvam }));
     }
+    api.setBackendUrlOverride(backendUrlOverride);
     setConnectionError(null);
     setShowConfigDrawer(false);
-    api.getVoiceConfig().then((cfg) => { if (cfg) setVoiceConfig(cfg); }).catch(() => {});
+    loadConfigAndContext();
   };
 
   const hasSarvamVoice = Boolean(voiceConfig?.has_sarvam || sarvamKey.trim().length > 10);
@@ -343,11 +347,19 @@ export default function VoiceAssistant({ variant = 'compact' }) {
           sessionActiveRef.current = false;
           setVoiceSessionActive(false);
         } else if (event.error === 'network') {
-          const msg = !voiceConfig && !sarvamKey.trim()
-            ? 'Backend server is unreachable and browser Web Speech is offline/blocked. Ensure backend is running (`npm run dev`), open ⚙️ Settings to add a Sarvam key, or type below.'
-            : !hasSarvamVoice
-              ? 'Browser speech is blocked/offline in this browser and no Sarvam API key is active on the server. Add your Sarvam key in ⚙️ Settings above or type below.'
-              : 'Network error: neither Sarvam AI nor browser speech could connect. Check your internet connection or type below.';
+          const isLocal =
+            typeof window !== 'undefined' &&
+            (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+          const hasRemoteBackend = api.hasConfiguredRemoteBackend();
+          const msg = !voiceConfig && !isLocal && !hasRemoteBackend
+            ? 'Live site has no Backend API URL configured (VITE_API_BASE_URL is missing on Vercel), and browser speech is blocked/offline. Open ⚙️ Settings to paste your Render backend URL, or type below.'
+            : !voiceConfig && !isLocal && hasRemoteBackend
+              ? `Could not reach backend server (${api.getEffectiveApiBase()} — Render may be waking up or offline) and browser speech is blocked. Wait 30s and tap Mic again, or type below.`
+              : !voiceConfig && !sarvamKey.trim()
+                ? 'Local backend server is unreachable and browser Web Speech is offline/blocked. Ensure backend is running (`npm run dev`), or type below.'
+                : !hasSarvamVoice
+                  ? 'Browser speech is blocked/offline and no Sarvam API key is active on the server. Add SARVAM_API_KEY on Render or in ⚙️ Settings above, or type below.'
+                  : 'Network error: neither Sarvam AI nor browser speech could connect. Check your internet connection or type below.';
           setConnectionError(msg);
           sessionActiveRef.current = false;
           setVoiceSessionActive(false);
@@ -679,13 +691,26 @@ export default function VoiceAssistant({ variant = 'compact' }) {
           color: '#78350F',
           flexShrink: 0
         }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
-            <span style={{ fontWeight: 800 }}>Gemini AI & Sarvam AI Voice Settings</span>
-            <span style={{ fontSize: '0.68rem', color: '#059669', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
-              <CheckCircle2 size={12} /> Active
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px', gap: '8px', flexWrap: 'wrap' }}>
+            <span style={{ fontWeight: 800 }}>Gemini AI, Sarvam AI & Backend Settings</span>
+            <span style={{ fontSize: '0.68rem', color: voiceConfig ? '#059669' : '#B45309', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+              <CheckCircle2 size={12} /> {voiceConfig ? 'Backend Linked' : `API: ${api.getEffectiveApiBase()}`}
             </span>
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+            <input
+              type="url"
+              placeholder="Render Backend URL (e.g. https://agriwise-backend.onrender.com)"
+              value={backendUrlOverride}
+              onChange={(e) => setBackendUrlOverride(e.target.value)}
+              style={{
+                padding: '6px 9px',
+                borderRadius: '8px',
+                border: '1px solid #F59E0B',
+                background: '#FFFFFF',
+                fontSize: '0.73rem'
+              }}
+            />
             <input
               type="password"
               placeholder="Gemini API Key (AIza...) — Optional override"

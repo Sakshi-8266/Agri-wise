@@ -1,11 +1,30 @@
 import { generateOfflineAgronomyReply } from './data/localAgronomyFallback';
 
-const RAW_BASE = (import.meta.env.VITE_API_BASE_URL || import.meta.env.VITE_API_URL || '').trim();
-const CLEAN_BASE = RAW_BASE.replace(/\/+$/, '').replace(/\/api\/v1$/i, '');
-const HAS_REMOTE_BASE = Boolean(CLEAN_BASE && !CLEAN_BASE.includes('your-agriwise-backend'));
-const API_BASE = HAS_REMOTE_BASE
-  ? `${CLEAN_BASE}/api/v1`
-  : '/api/v1';
+const ENV_RAW_BASE = (import.meta.env.VITE_API_BASE_URL || import.meta.env.VITE_API_URL || '').trim();
+
+function normalizeBackendOrigin(raw) {
+  const cleaned = String(raw || '').trim().replace(/\/+$/, '').replace(/\/api\/v1$/i, '');
+  if (!cleaned || cleaned.includes('your-agriwise-backend')) return '';
+  return cleaned;
+}
+
+function getApiRuntimeConfig() {
+  let override = '';
+  try {
+    if (typeof window !== 'undefined' && window.localStorage) {
+      override = localStorage.getItem('agriwise_api_base_url') || '';
+    }
+  } catch {
+    // ignore storage errors
+  }
+  const cleanOrigin = normalizeBackendOrigin(override) || normalizeBackendOrigin(ENV_RAW_BASE);
+  const hasRemote = Boolean(cleanOrigin);
+  return {
+    hasRemote,
+    origin: cleanOrigin,
+    apiBase: hasRemote ? `${cleanOrigin}/api/v1` : '/api/v1',
+  };
+}
 
 export const DEMO_ACCOUNTS = {
   Farmer: { email: 'farmer@agriwise.com', password: 'Farmer@123', label: 'Ramesh Patel (Farmer)', role: 'Farmer' },
@@ -24,6 +43,18 @@ export const DEMO_PROFILES = {
 };
 
 export const api = {
+  getEffectiveApiBase: () => getApiRuntimeConfig().apiBase,
+  hasConfiguredRemoteBackend: () => getApiRuntimeConfig().hasRemote,
+  setBackendUrlOverride: (url) => {
+    const clean = normalizeBackendOrigin(url);
+    try {
+      if (clean) localStorage.setItem('agriwise_api_base_url', clean);
+      else localStorage.removeItem('agriwise_api_base_url');
+    } catch {
+      // ignore
+    }
+    return clean;
+  },
   getToken: () => localStorage.getItem('agriwise_token'),
   setToken: (token) => localStorage.setItem('agriwise_token', token),
   clearToken: () => localStorage.removeItem('agriwise_token'),
@@ -55,16 +86,17 @@ export const api = {
       typeof window !== 'undefined' &&
       (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
     const method = (options.method || 'GET').toUpperCase();
+    const { hasRemote, apiBase } = getApiRuntimeConfig();
 
     let res = null;
     try {
-      res = await fetch(`${API_BASE}${endpoint}`, {
+      res = await fetch(`${apiBase}${endpoint}`, {
         ...options,
         headers
       });
     } catch (fetchErr) {
       res = null;
-      if (HAS_REMOTE_BASE || !isLocalHost) {
+      if (hasRemote || !isLocalHost) {
         throw new Error(fetchErr.message || 'Unable to connect to Agriwise backend API. Please check your internet connection or verify the backend service status.');
       }
     }
@@ -72,10 +104,21 @@ export const api = {
     const isProxyDown = (r) =>
       !r ||
       r.status === 502 ||
+      r.status === 503 ||
       r.status === 504 ||
       (r.status === 500 && !(r.headers.get('content-type') || '').includes('application/json'));
 
-    if (!HAS_REMOTE_BASE && isLocalHost && isProxyDown(res)) {
+    // Handle Render free-tier cold start (502/503/504) cleanly on idempotent GETs
+    if (hasRemote && method === 'GET' && res && [502, 503, 504].includes(res.status)) {
+      await new Promise((r) => setTimeout(r, 2200));
+      try {
+        res = await fetch(`${apiBase}${endpoint}`, { ...options, headers });
+      } catch {
+        // fall through to normal error handling
+      }
+    }
+
+    if (!hasRemote && isLocalHost && isProxyDown(res)) {
       const maxAttempts = method === 'GET' ? 6 : 2;
       for (let attempt = 0; attempt < maxAttempts; attempt++) {
         for (const fallbackOrigin of ['http://127.0.0.1:8001', 'http://127.0.0.1:8000']) {
