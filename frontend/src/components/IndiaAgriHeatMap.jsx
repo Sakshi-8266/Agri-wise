@@ -4,6 +4,7 @@ import {
   Navigation, Compass, Search, ChevronDown 
 } from 'lucide-react';
 import { useLocation, latLonToMapCoords, INDIAN_CITIES_DATABASE } from '../context/LocationContext';
+import IndiaPoliticalMap from './IndiaPoliticalMap';
 
 /**
  * Interactive Agro-Climatic Heat Map of India
@@ -37,7 +38,7 @@ export const AGRO_CLIMATIC_ZONES = [
     name: 'Deccan & Central Black Soil Belt',
     shortName: 'Central Black Soil',
     states: ['Maharashtra', 'Madhya Pradesh', 'Gujarat', 'North Karnataka'],
-    color: '#059669', // Deep Forest Green
+    color: '#10B981', // Deep Forest Green
     heatLevel: 'High Moisture Clay (88/100)',
     fertilityScore: 88,
     soilType: 'Deep Black Clay / Vertisol (Regur Soil)',
@@ -265,7 +266,7 @@ export default function IndiaAgriHeatMap({
     <div className="india-heatmap-wrapper" style={{
       background: '#ffffff',
       borderRadius: '16px',
-      border: '1px solid rgba(18, 53, 36, 0.1)',
+      border: '1px solid rgba(6, 78, 59, 0.10)',
       padding: '20px 24px',
       boxShadow: 'var(--shadow-sm)'
     }}>
@@ -278,7 +279,7 @@ export default function IndiaAgriHeatMap({
         gap: '12px',
         marginBottom: '16px',
         paddingBottom: '14px',
-        borderBottom: '1px solid rgba(18, 53, 36, 0.08)'
+        borderBottom: '1px solid rgba(6, 78, 59, 0.08)'
       }}>
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
@@ -300,7 +301,7 @@ export default function IndiaAgriHeatMap({
               </span>
             )}
           </div>
-          <h3 style={{ fontSize: '1.2rem', color: '#123524', fontWeight: 800, marginTop: '4px' }}>
+          <h3 style={{ fontSize: '1.2rem', color: '#064E3B', fontWeight: 800, marginTop: '4px' }}>
             Interactive India Regional Map
           </h3>
           <p style={{ fontSize: '0.8rem', color: '#576c60' }}>
@@ -310,7 +311,7 @@ export default function IndiaAgriHeatMap({
 
         {/* Selected Zone Quick Pill */}
         <div style={{
-          background: '#f4f8f5',
+          background: '#ECFDF5',
           border: '1px solid #bce1ce',
           borderRadius: '10px',
           padding: '6px 14px',
@@ -329,7 +330,7 @@ export default function IndiaAgriHeatMap({
             <div style={{ fontSize: '0.66rem', color: '#576c60', fontWeight: 700, textTransform: 'uppercase' }}>
               Selected Agro Zone
             </div>
-            <div style={{ fontSize: '0.84rem', fontWeight: 800, color: '#123524' }}>
+            <div style={{ fontSize: '0.84rem', fontWeight: 800, color: '#064E3B' }}>
               {activeZone.name}
             </div>
           </div>
@@ -339,7 +340,7 @@ export default function IndiaAgriHeatMap({
       {/* Rapido-Style Indian Pinpoint Search & State/City Dropdowns */}
       <div style={{
         background: '#f8faf8',
-        border: '1px solid rgba(18, 53, 36, 0.1)',
+        border: '1px solid rgba(6, 78, 59, 0.10)',
         borderRadius: '12px',
         padding: '12px 16px',
         marginBottom: '20px',
@@ -355,7 +356,7 @@ export default function IndiaAgriHeatMap({
             display: 'flex',
             alignItems: 'center',
             background: '#ffffff',
-            border: '1px solid rgba(18, 53, 36, 0.18)',
+            border: '1px solid rgba(6, 78, 59, 0.18)',
             borderRadius: '8px',
             padding: '6px 10px',
             gap: '8px'
@@ -376,7 +377,7 @@ export default function IndiaAgriHeatMap({
                 fontSize: '0.82rem',
                 width: '100%',
                 background: 'transparent',
-                color: '#123524'
+                color: '#064E3B'
               }}
             />
             {searchQuery && (
@@ -399,7 +400,7 @@ export default function IndiaAgriHeatMap({
               right: 0,
               marginTop: '4px',
               background: '#ffffff',
-              border: '1px solid rgba(18, 53, 36, 0.15)',
+              border: '1px solid rgba(6, 78, 59, 0.15)',
               borderRadius: '8px',
               boxShadow: '0 8px 24px rgba(0,0,0,0.12)',
               zIndex: 100,
@@ -424,7 +425,7 @@ export default function IndiaAgriHeatMap({
                   onMouseLeave={(e) => e.currentTarget.style.background = '#ffffff'}
                 >
                   <div>
-                    <strong style={{ color: '#123524' }}>{item.city}</strong>
+                    <strong style={{ color: '#064E3B' }}>{item.city}</strong>
                     <span style={{ color: '#576c60', marginLeft: '6px' }}>({item.state})</span>
                     <div style={{ fontSize: '0.7rem', color: '#10b981' }}>{item.mandiHub}</div>
                   </div>
@@ -444,10 +445,10 @@ export default function IndiaAgriHeatMap({
             style={{
               padding: '6px 12px',
               borderRadius: '8px',
-              border: '1px solid rgba(18, 53, 36, 0.18)',
+              border: '1px solid rgba(6, 78, 59, 0.18)',
               background: '#ffffff',
               fontSize: '0.8rem',
-              color: '#123524',
+              color: '#064E3B',
               fontWeight: 600,
               cursor: 'pointer'
             }}
@@ -467,10 +468,10 @@ export default function IndiaAgriHeatMap({
             style={{
               padding: '6px 12px',
               borderRadius: '8px',
-              border: '1px solid rgba(18, 53, 36, 0.18)',
+              border: '1px solid rgba(6, 78, 59, 0.18)',
               background: '#ffffff',
               fontSize: '0.8rem',
-              color: '#123524',
+              color: '#064E3B',
               fontWeight: 600,
               cursor: 'pointer'
             }}
@@ -492,7 +493,7 @@ export default function IndiaAgriHeatMap({
             display: 'flex',
             alignItems: 'center',
             gap: '6px',
-            background: '#123524',
+            background: '#064E3B',
             color: '#ffffff',
             border: 'none',
             borderRadius: '8px',
@@ -515,191 +516,39 @@ export default function IndiaAgriHeatMap({
         gap: '24px',
         alignItems: 'center'
       }}>
-        {/* SVG Interactive Map */}
+        {/* Interactive Pan-India Political & Agricultural Map */}
         <div style={{
           position: 'relative',
-          background: 'linear-gradient(180deg, #f8faf7 0%, #edf5f0 100%)',
+          background: '#ffffff',
           borderRadius: '14px',
-          border: '1px solid rgba(18, 53, 36, 0.08)',
-          padding: '16px',
-          display: 'flex',
-          justifyContent: 'center',
-          alignItems: 'center',
-          minHeight: '380px'
+          border: '1px solid rgba(6, 78, 59, 0.08)',
+          padding: '16px'
         }}>
-          <svg
-            viewBox="0 0 420 440"
-            style={{ width: '100%', maxHeight: '370px', overflow: 'visible' }}
-          >
-            {/* Ambient Background Grid */}
-            <defs>
-              <pattern id="gridPattern" width="20" height="20" patternUnits="userSpaceOnUse">
-                <circle cx="2" cy="2" r="1" fill="rgba(18, 53, 36, 0.06)" />
-              </pattern>
-            </defs>
-            <rect width="100%" height="100%" fill="url(#gridPattern)" rx="8" />
-
-            {/* India Boundary Outline Base */}
-            <path
-              d="M 125 50 
-                 Q 175 40 215 95 
-                 L 260 130 
-                 Q 330 140 370 170 
-                 L 360 230 
-                 Q 320 250 280 235 
-                 L 270 310 
-                 L 215 410 
-                 Q 175 430 155 370 
-                 L 130 260 
-                 Q 80 220 60 180 
-                 L 75 140 
-                 Q 110 90 125 50 Z"
-              fill="rgba(18, 53, 36, 0.04)"
-              stroke="rgba(18, 53, 36, 0.2)"
-              strokeWidth="1.5"
-              strokeDasharray="4 4"
-            />
-
-            {/* Interactive Agro-Climatic Belt Polygons */}
-            {AGRO_CLIMATIC_ZONES.map((zone) => {
-              const isSelected = activeZone.id === zone.id;
-              const isHovered = hoveredZone?.id === zone.id;
-
-              return (
-                <g key={zone.id}>
-                  <path
-                    d={zone.path}
-                    fill={zone.color}
-                    fillOpacity={isSelected ? 0.88 : isHovered ? 0.75 : 0.45}
-                    stroke={isSelected ? '#ffffff' : isHovered ? '#f59e0b' : 'rgba(255, 255, 255, 0.6)'}
-                    strokeWidth={isSelected ? 3 : isHovered ? 2.5 : 1.2}
-                    cursor="pointer"
-                    style={{
-                      transition: 'all 0.2s cubic-bezier(0.16, 1, 0.3, 1)',
-                      filter: isSelected ? 'drop-shadow(0 4px 10px rgba(0, 0, 0, 0.25))' : 'none'
-                    }}
-                    onMouseEnter={() => setHoveredZone(zone)}
-                    onMouseLeave={() => setHoveredZone(null)}
-                    onClick={() => {
-                      if (onSelectZone) onSelectZone(zone);
-                    }}
-                  />
-                </g>
-              );
-            })}
-
-            {/* Clearly Rendered Indian Agricultural Benchmark Cities */}
-            {DISPLAY_CITIES_ON_MAP.map((city) => {
-              const pt = latLonToMapCoords ? latLonToMapCoords(city.lat, city.lon) : { x: 155, y: 126 };
-              const isCurrent = location.city?.toLowerCase() === city.name.toLowerCase();
-              const isMeerut = city.name === 'Meerut';
-
-              return (
-                <g 
-                  key={city.name} 
-                  transform={`translate(${pt.x}, ${pt.y})`}
-                  cursor="pointer"
-                  onClick={() => {
-                    const found = INDIAN_CITIES_DATABASE.find(c => c.city.toLowerCase() === city.name.toLowerCase()) || {
-                      city: city.name,
-                      state: city.state,
-                      district: city.name,
-                      latitude: city.lat,
-                      longitude: city.lon
-                    };
-                    handleCityPick(found);
-                  }}
-                >
-                  {/* Outer pulse for Meerut or active selection */}
-                  {(isCurrent || isMeerut) && (
-                    <circle 
-                      r={isCurrent ? "9" : "7"} 
-                      fill={isCurrent ? "#dc2626" : "#f59e0b"} 
-                      fillOpacity={isCurrent ? 0.35 : 0.25} 
-                      className="animate-pulse" 
-                    />
-                  )}
-
-                  {/* City Node Marker */}
-                  <circle 
-                    r={isCurrent ? "4.5" : isMeerut ? "4.2" : "3"} 
-                    fill={isCurrent ? "#dc2626" : isMeerut ? "#f59e0b" : "#1f2937"} 
-                    stroke="#ffffff" 
-                    strokeWidth={isCurrent || isMeerut ? "1.6" : "1"} 
-                  />
-
-                  {/* High Contrast Legible City Label with Stroke Outline */}
-                  <text
-                    x={pt.x > 310 ? -6 : 6}
-                    y={pt.y < 70 ? 12 : -4}
-                    textAnchor={pt.x > 310 ? 'end' : 'start'}
-                    fontSize={isCurrent || isMeerut ? "8.5" : "7"}
-                    fontWeight={isCurrent || isMeerut ? "800" : "600"}
-                    fill={isCurrent ? "#dc2626" : isMeerut ? "#b45309" : "#1e293b"}
-                    style={{
-                      paintOrder: 'stroke',
-                      stroke: '#ffffff',
-                      strokeWidth: '2.5px',
-                      strokeLinejoin: 'round',
-                      userSelect: 'none'
-                    }}
-                  >
-                    {isMeerut ? `⭐ ${city.name}` : city.name}
-                  </text>
-                </g>
-              );
-            })}
-
-            {/* Glowing Live Pinpoint Indicator */}
-            <g transform={`translate(${currentPin.x}, ${currentPin.y})`}>
-              <circle r="14" fill="#ef4444" fillOpacity="0.2" className="animate-ping" />
-              <circle r="6" fill="#ef4444" stroke="#ffffff" strokeWidth="2" />
-              <circle r="2" fill="#ffffff" />
-            </g>
-          </svg>
-
-          {/* Quick Legend Overlay */}
-          <div style={{
-            position: 'absolute',
-            bottom: '10px',
-            left: '12px',
-            background: 'rgba(255, 255, 255, 0.92)',
-            backdropFilter: 'blur(4px)',
-            borderRadius: '8px',
-            padding: '6px 10px',
-            border: '1px solid rgba(18, 53, 36, 0.1)',
-            fontSize: '0.68rem',
-            color: '#123524',
-            display: 'flex',
-            alignItems: 'center',
-            gap: '8px'
-          }}>
-            <span style={{ fontWeight: 800 }}>Soil Heat Scale:</span>
-            <span style={{ display: 'flex', alignItems: 'center', gap: '3px' }}>
-              <span style={{ width: '8px', height: '8px', background: '#10b981', borderRadius: '2px' }} /> High
-            </span>
-            <span style={{ display: 'flex', alignItems: 'center', gap: '3px' }}>
-              <span style={{ width: '8px', height: '8px', background: '#f59e0b', borderRadius: '2px' }} /> Medium
-            </span>
-            <span style={{ display: 'flex', alignItems: 'center', gap: '3px' }}>
-              <span style={{ width: '8px', height: '8px', background: '#0284c7', borderRadius: '2px' }} /> Humid
-            </span>
-          </div>
+          <IndiaPoliticalMap
+            selectedState={selectedState}
+            currentCity={location.city}
+            currentState={location.state}
+            currentCoords={{ lat: location.latitude, lon: location.longitude }}
+            onSelectState={(st) => onStateSelect(st)}
+            onSelectCity={(c) => handleCityPick(c)}
+            viewMode="agro"
+            maxHeight="380px"
+          />
         </div>
 
         {/* Detailed Regional Agronomic Profile Card */}
         <div style={{
-          background: '#fcfdfc',
+          background: '#ECFDF5',
           borderRadius: '14px',
-          border: '1px solid rgba(18, 53, 36, 0.12)',
+          border: '1px solid rgba(6, 78, 59, 0.12)',
           padding: '20px'
         }}>
           {/* Card Header */}
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '14px' }}>
             <div>
               <span style={{
-                background: '#eef5f1',
-                color: '#123524',
+                background: 'rgba(16, 185, 129, 0.08)',
+                color: '#064E3B',
                 fontSize: '0.7rem',
                 fontWeight: 700,
                 padding: '2px 8px',
@@ -708,7 +557,7 @@ export default function IndiaAgriHeatMap({
               }}>
                 {displayedZone.badge}
               </span>
-              <h4 style={{ fontSize: '1.25rem', color: '#123524', fontWeight: 800, marginTop: '6px' }}>
+              <h4 style={{ fontSize: '1.25rem', color: '#064E3B', fontWeight: 800, marginTop: '6px' }}>
                 {displayedZone.name}
               </h4>
               <p style={{ fontSize: '0.78rem', color: '#576c60', marginTop: '2px' }}>
@@ -717,7 +566,7 @@ export default function IndiaAgriHeatMap({
             </div>
             
             <div style={{ textAlign: 'right' }}>
-              <div style={{ fontSize: '1.4rem', fontWeight: 800, color: '#123524' }}>
+              <div style={{ fontSize: '1.4rem', fontWeight: 800, color: '#064E3B' }}>
                 {displayedZone.fertilityScore}
                 <span style={{ fontSize: '0.75rem', color: '#688273' }}>/100</span>
               </div>
@@ -734,16 +583,16 @@ export default function IndiaAgriHeatMap({
             gap: '10px',
             marginBottom: '16px'
           }}>
-            <div style={{ background: '#ffffff', padding: '10px 12px', borderRadius: '8px', border: '1px solid rgba(18, 53, 36, 0.08)' }}>
+            <div style={{ background: '#ffffff', padding: '10px 12px', borderRadius: '8px', border: '1px solid rgba(6, 78, 59, 0.08)' }}>
               <span style={{ fontSize: '0.66rem', color: '#688273', fontWeight: 700, textTransform: 'uppercase' }}>
                 Soil Classification
               </span>
-              <div style={{ fontSize: '0.82rem', fontWeight: 700, color: '#123524', marginTop: '2px' }}>
+              <div style={{ fontSize: '0.82rem', fontWeight: 700, color: '#064E3B', marginTop: '2px' }}>
                 {displayedZone.soilType}
               </div>
             </div>
 
-            <div style={{ background: '#ffffff', padding: '10px 12px', borderRadius: '8px', border: '1px solid rgba(18, 53, 36, 0.08)' }}>
+            <div style={{ background: '#ffffff', padding: '10px 12px', borderRadius: '8px', border: '1px solid rgba(6, 78, 59, 0.08)' }}>
               <span style={{ fontSize: '0.66rem', color: '#688273', fontWeight: 700, textTransform: 'uppercase' }}>
                 Natural Soil pH Range
               </span>
@@ -752,20 +601,20 @@ export default function IndiaAgriHeatMap({
               </div>
             </div>
 
-            <div style={{ background: '#ffffff', padding: '10px 12px', borderRadius: '8px', border: '1px solid rgba(18, 53, 36, 0.08)' }}>
+            <div style={{ background: '#ffffff', padding: '10px 12px', borderRadius: '8px', border: '1px solid rgba(6, 78, 59, 0.08)' }}>
               <span style={{ fontSize: '0.66rem', color: '#688273', fontWeight: 700, textTransform: 'uppercase' }}>
                 Soil Organic Carbon
               </span>
-              <div style={{ fontSize: '0.82rem', fontWeight: 700, color: '#123524', marginTop: '2px' }}>
+              <div style={{ fontSize: '0.82rem', fontWeight: 700, color: '#064E3B', marginTop: '2px' }}>
                 {displayedZone.organicCarbon}
               </div>
             </div>
 
-            <div style={{ background: '#ffffff', padding: '10px 12px', borderRadius: '8px', border: '1px solid rgba(18, 53, 36, 0.08)' }}>
+            <div style={{ background: '#ffffff', padding: '10px 12px', borderRadius: '8px', border: '1px solid rgba(6, 78, 59, 0.08)' }}>
               <span style={{ fontSize: '0.66rem', color: '#688273', fontWeight: 700, textTransform: 'uppercase' }}>
                 Prevalent Climate
               </span>
-              <div style={{ fontSize: '0.82rem', fontWeight: 700, color: '#123524', marginTop: '2px' }}>
+              <div style={{ fontSize: '0.82rem', fontWeight: 700, color: '#064E3B', marginTop: '2px' }}>
                 {displayedZone.climate.split('/')[0]}
               </div>
             </div>
@@ -782,12 +631,12 @@ export default function IndiaAgriHeatMap({
                   key={idx}
                   style={{
                     background: '#ffffff',
-                    border: '1px solid rgba(18, 53, 36, 0.12)',
+                    border: '1px solid rgba(6, 78, 59, 0.12)',
                     borderRadius: '6px',
                     padding: '3px 8px',
                     fontSize: '0.76rem',
                     fontWeight: 600,
-                    color: '#123524'
+                    color: '#064E3B'
                   }}
                 >
                   🌾 {c}
@@ -813,7 +662,7 @@ export default function IndiaAgriHeatMap({
       <div style={{
         marginTop: '16px',
         paddingTop: '12px',
-        borderTop: '1px solid rgba(18, 53, 36, 0.08)',
+        borderTop: '1px solid rgba(6, 78, 59, 0.08)',
         display: 'flex',
         alignItems: 'center',
         gap: '8px',
@@ -831,9 +680,9 @@ export default function IndiaAgriHeatMap({
               type="button"
               onClick={() => onSelectZone(zone)}
               style={{
-                background: isSelected ? '#123524' : '#ffffff',
+                background: isSelected ? '#064E3B' : '#ffffff',
                 color: isSelected ? '#ffffff' : '#3d5246',
-                border: isSelected ? '1px solid #123524' : '1px solid rgba(18, 53, 36, 0.12)',
+                border: isSelected ? '1px solid #10B981' : '1px solid rgba(6, 78, 59, 0.12)',
                 borderRadius: '999px',
                 padding: '4px 12px',
                 fontSize: '0.74rem',
@@ -844,13 +693,13 @@ export default function IndiaAgriHeatMap({
               }}
               onMouseEnter={(e) => {
                 if (!isSelected) {
-                  e.currentTarget.style.borderColor = '#10b981';
-                  e.currentTarget.style.background = '#f0f8f3';
+                  e.currentTarget.style.borderColor = '#10B981';
+                  e.currentTarget.style.background = '#ECFDF5';
                 }
               }}
               onMouseLeave={(e) => {
                 if (!isSelected) {
-                  e.currentTarget.style.borderColor = 'rgba(18, 53, 36, 0.12)';
+                  e.currentTarget.style.borderColor = 'rgba(6, 78, 59, 0.12)';
                   e.currentTarget.style.background = '#ffffff';
                 }
               }}

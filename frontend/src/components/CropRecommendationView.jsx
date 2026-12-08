@@ -1,545 +1,759 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { 
   CheckCircle2, AlertCircle, Info, Compass,
-  HelpCircle, ChevronRight, BarChart2, ShieldAlert,
-  MapPin, Sliders, RefreshCw, Leaf, Droplets, Sun, Calendar, Plus
+  HelpCircle, ChevronRight, BarChart2, ShieldAlert, ShieldCheck,
+  MapPin, Sliders, RefreshCw, Leaf, Droplets, Sun, Calendar, Plus,
+  Search, Check, Zap, DollarSign, ArrowRight, ExternalLink
 } from 'lucide-react';
 import { api } from '../api';
-import { useLocation } from '../context/LocationContext';
+import { useLocation, INDIAN_CITIES_DATABASE } from '../context/LocationContext';
 import { useToast } from '../context/ToastContext';
-import CustomAgriLogo from './CustomAgriLogo';
+import { AGRO_CLIMATIC_ZONES, DISPLAY_CITIES_ON_MAP } from './IndiaAgriHeatMap';
+import IndiaPoliticalMap from './IndiaPoliticalMap';
 import WavyProgressLoader from './WavyProgressLoader';
-import IndiaAgriHeatMap, { AGRO_CLIMATIC_ZONES } from './IndiaAgriHeatMap';
+import { getCropAdvisoryForLocation, STATE_AGRI_PROFILES } from '../data/stateCropsDatabase';
 
 export default function CropRecommendationView() {
-  const { location, detectLocation, detecting } = useLocation();
+  const { 
+    location, 
+    detecting, 
+    detectLocation, 
+    setManualRegion,
+    statesList,
+    selectedState,
+    citiesInSelectedState,
+    handleStateChange,
+    handleCityChange,
+    searchIndianLocations,
+    latLonToMapCoords
+  } = useLocation();
+
   const { showToast } = useToast();
 
-  // Active Selected Agro-Climatic Zone
-  const [selectedZone, setSelectedZone] = useState(AGRO_CLIMATIC_ZONES[0]);
-  const [liveWeather, setLiveWeather] = useState(null);
-  const [weatherLoading, setWeatherLoading] = useState(false);
+  const [activeMode, setActiveMode] = useState('pinpoint'); // 'pinpoint' | 'belts'
+    const currentCity = location.city || 'Meerut';
+  const currentState = location.state || selectedState || 'Uttar Pradesh';
+  const currentMandi = location.mandiHub || `${currentCity} Terminal APMC Mandi`;
 
-  // Recommendation State
-  const [loading, setLoading] = useState(false);
-  const [result, setResult] = useState(null);
-  const [history, setHistory] = useState([]);
-  const [error, setError] = useState('');
+  // Dynamically resolve authentic ICAR agronomic advisory for the selected Indian state & city
+  const activeAdvisory = useMemo(() => {
+    return getCropAdvisoryForLocation(currentState, currentCity);
+  }, [currentState, currentCity]);
 
-  // Optional Advanced Soil Lab Override (Collapsed by default for farmers)
-  const [showAdvancedOverride, setShowAdvancedOverride] = useState(false);
-  const [customParams, setCustomParams] = useState({
-    nitrogen: 90,
-    phosphorus: 45,
-    potassium: 40,
-    ph: 7.2
-  });
+  // Authentic ICAR Top 5 crops for the specific region
+  const cropsList = useMemo(() => {
+    return activeAdvisory.topCrops || [];
+  }, [activeAdvisory]);
 
-  // 1. On Mount & Location change: Auto-detect matching agro zone & live weather
-  useEffect(() => {
-    loadHistory();
-    matchUserLocationToZone();
-  }, [location]);
-
-  const matchUserLocationToZone = () => {
-    if (!location) return;
-
-    const locState = (location.state || '').toLowerCase();
-    const locDistrict = (location.district || '').toLowerCase();
-
-    // Match closest zone based on state/district
-    let matched = AGRO_CLIMATIC_ZONES.find(z => 
-      z.states.some(st => locState.includes(st.toLowerCase()) || st.toLowerCase().includes(locState))
-    );
-
-    if (!matched) {
-      if (locState.includes('gujarat') && (locDistrict.includes('kutch') || locDistrict.includes('banas'))) {
-        matched = AGRO_CLIMATIC_ZONES.find(z => z.id === 'western-arid');
-      } else {
-        matched = AGRO_CLIMATIC_ZONES[1]; // Deccan Black Soil
-      }
+  const handleCityPick = (cityObj) => {
+    setManualRegion(cityObj);
+    if (cityObj.state && handleStateChange) {
+      handleStateChange(cityObj.state);
     }
+    setSearchQuery('');
+    setShowSearchDropdown(false);
+    showToast(`Updated location to ${cityObj.city}, ${cityObj.state}`, 'info');
+  };
 
-    if (matched) {
-      setSelectedZone(matched);
-      fetchLiveWeatherAndRecommend(matched, location.latitude, location.longitude, location.address);
+  const onStateSelect = (st) => {
+    handleStateChange(st);
+    const firstCity = INDIAN_CITIES_DATABASE.find(c => c.state?.toLowerCase() === st?.toLowerCase());
+    if (firstCity) {
+      setManualRegion(firstCity);
+      showToast(`Selected ${st} • Recommendations updated for ${firstCity.city}`, 'info');
+    } else {
+      setManualRegion({
+        state: st,
+        city: `${st} Hub`,
+        district: st,
+        mandiHub: `${st} Central APMC Yard`,
+        latitude: 22.0,
+        longitude: 78.0
+      });
+      showToast(`Selected ${st} • Regional agronomic advisory active`, 'info');
     }
   };
 
-  // Fetch Live Weather & Automatically Synthesize Recommendation without manual sliders
-  const fetchLiveWeatherAndRecommend = async (zone, lat, lon, locName) => {
-    setLoading(true);
-    setWeatherLoading(true);
-    setError('');
-
-    let currentTemp = zone.avgTemp;
-    let currentHum = zone.avgHumidity;
-    let currentRain = zone.avgRainfall;
-
-    try {
-      const weatherRes = await api.getWeather(lat || 22.5645, lon || 72.9289, locName || zone.name);
-      if (weatherRes) {
-        setLiveWeather(weatherRes);
-        if (weatherRes.temperature) currentTemp = weatherRes.temperature;
-        if (weatherRes.humidity) currentHum = weatherRes.humidity;
-      }
-    } catch {
-      // fallback to zone climatological averages
-    } finally {
-      setWeatherLoading(false);
-    }
-
-    // Call Random Forest Agronomic Recommendation Model
-    try {
-      const payload = {
-        nitrogen: customParams.nitrogen || zone.npk.n,
-        phosphorus: customParams.phosphorus || zone.npk.p,
-        potassium: customParams.potassium || zone.npk.k,
-        temperature: currentTemp,
-        humidity: currentHum,
-        ph: customParams.ph || zone.phValue,
-        rainfall: currentRain
-      };
-
-      const res = await api.getCropRecommendation(payload);
-      setResult(res);
-      loadHistory();
-      showToast(`Auto-computed crop recommendations for ${zone.shortName}!`, 'success');
-    } catch (err) {
-      setError(err.message || 'Failed to synthesize recommendation');
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const handleZoneSelect = (zone) => {
-    setSelectedZone(zone);
-    setCustomParams({
-      nitrogen: zone.npk.n,
-      phosphorus: zone.npk.p,
-      potassium: zone.npk.k,
-      ph: zone.phValue
-    });
-    fetchLiveWeatherAndRecommend(zone, location?.latitude, location?.longitude, `${zone.name}`);
-  };
-
-  const loadHistory = async () => {
-    try {
-      const data = await api.getRecommendationHistory();
-      setHistory(data || []);
-    } catch {
-      // ignore
+  const onCitySelect = (ct) => {
+    handleCityChange(ct);
+    const found = citiesInSelectedState.find(c => c.city === ct);
+    if (found) {
+      setManualRegion(found);
+      showToast(`Updated to ${found.city}, ${found.state}`, 'info');
     }
   };
 
   return (
-    <div className="animate-fade-in" style={{ padding: '16px 0 40px' }}>
-      {/* Title & Automated Telemetry Header Banner */}
+    <div className="animate-fade-in" style={{ padding: '12px 0 60px' }}>
+      
+      {/* 1. TOP HEADER BANNER (From Video) */}
       <div style={{
         background: '#ffffff',
-        border: '1px solid rgba(18, 53, 36, 0.1)',
-        borderRadius: 'var(--radius-lg)',
-        padding: '24px 28px',
+        border: '1.5px solid rgba(6, 78, 59, 0.12)',
+        borderRadius: '24px',
+        padding: '28px 32px',
         marginBottom: '24px',
+        boxShadow: '0 8px 24px rgba(6, 78, 59, 0.05)',
         display: 'flex',
         justifyContent: 'space-between',
         alignItems: 'center',
         flexWrap: 'wrap',
-        gap: '16px',
-        boxShadow: 'var(--shadow-sm)'
+        gap: '16px'
       }}>
         <div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-            <span className="badge badge-emerald">Zero-Manual-Input Intelligence</span>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', marginBottom: '10px' }}>
             <span style={{
-              background: '#fef3c7',
-              color: '#92400e',
-              border: '1px solid #fde68a',
+              background: '#064E3B',
+              color: '#ffffff',
+              fontSize: '0.72rem',
+              fontWeight: 800,
+              padding: '3px 10px',
+              borderRadius: '999px',
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '6px',
+              letterSpacing: '0.04em'
+            }}>
+              <ShieldCheck size={14} color="#10B981" />
+              <span>ZERO MANUAL SLIDERS • AUTOMATED AGRONOMY</span>
+            </span>
+
+            <span style={{
+              background: '#FEF3C7',
+              color: '#92400E',
+              border: '1px solid #FDE68A',
               fontSize: '0.72rem',
               fontWeight: 700,
-              padding: '2px 8px',
+              padding: '3px 10px',
               borderRadius: '999px'
             }}>
-              🇮🇳 India Agro-Climatic Model
-            </span>
-            <span style={{ fontSize: '0.78rem', color: '#576c60' }}>
-              ICAR Soil & Satellite Synced
+              🌾 Active Season: Rabi (रबी) (October - April (Cool Winter Sowing))
             </span>
           </div>
 
-          <h2 style={{ fontSize: '1.75rem', color: '#123524', fontWeight: 800, marginTop: '6px' }}>
-            Seasonal Crop Recommendation Engine
-          </h2>
-          <p style={{ color: '#45594e', fontSize: '0.9rem', maxWidth: '780px', marginTop: '3px' }}>
-            No manual soil formulas or technical numbers required. Agri-Wise automatically resolves your local soil classification, natural pH range, and live Open-Meteo weather via GPS or the Interactive Heat Map below.
+          <h1 style={{
+            fontSize: 'clamp(1.8rem, 3vw, 2.4rem)',
+            fontWeight: 900,
+            color: '#064E3B',
+            letterSpacing: '-0.02em',
+            margin: '0 0 6px'
+          }}>
+            Crop Recommendation
+          </h1>
+
+          <p style={{ fontSize: '0.90rem', color: '#4B5563', margin: 0 }}>
+            Recommended crops tailored to your soil terrain and live weather telemetry.
           </p>
         </div>
 
-        {/* GPS Auto-Detect Button */}
-        <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
-          <button
-            type="button"
-            className="btn-primary"
-            onClick={detectLocation}
-            disabled={detecting}
-            style={{ padding: '10px 18px' }}
-          >
-            <Compass size={16} className={detecting ? 'animate-spin' : ''} />
-            {detecting ? 'Detecting GPS...' : 'Auto-Detect My Farm GPS'}
-          </button>
-        </div>
+        {/* Sync GPS button on right */}
+        <button
+          type="button"
+          onClick={detectLocation}
+          disabled={detecting}
+          style={{
+            background: '#064E3B',
+            color: '#ffffff',
+            border: 'none',
+            borderRadius: '12px',
+            padding: '12px 22px',
+            fontSize: '0.88rem',
+            fontWeight: 800,
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '8px',
+            cursor: 'pointer',
+            boxShadow: '0 4px 14px rgba(6, 78, 59, 0.20)'
+          }}
+        >
+          <Compass size={16} color="#10B981" className={detecting ? 'animate-spin' : ''} />
+          <span>{detecting ? 'Syncing...' : `Sync GPS (${currentCity})`}</span>
+        </button>
       </div>
 
-      {/* 1. Interactive Heat Map of India (Replaces Slider Forms) */}
-      <div style={{ marginBottom: '28px' }}>
-        <IndiaAgriHeatMap
-          selectedZoneId={selectedZone.id}
-          onSelectZone={handleZoneSelect}
-          userLocationName={location?.address || `${selectedZone.name}`}
-        />
-      </div>
-
-      {/* 2. Loading State */}
-      {loading && (
-        <div style={{
-          background: '#ffffff',
-          borderRadius: '16px',
-          padding: '24px',
-          border: '1px solid rgba(18, 53, 36, 0.1)',
-          marginBottom: '24px',
-          textAlign: 'center'
-        }}>
-          <WavyProgressLoader 
-            text={`Synthesizing ICAR crop profiles for ${selectedZone.name} (pH ${selectedZone.phRange}, ${liveWeather?.temperature || selectedZone.avgTemp}°C)...`}
-          />
-        </div>
-      )}
-
-      {/* 3. Prediction Results & Recommended Seasonal Crops */}
-      {result && !loading && (
-        <div style={{ marginBottom: '32px' }}>
-          {/* Main Optimal Crop Hero Card */}
+      {/* 2. TWO-COLUMN SPLIT (MATCHING VIDEO EXACTLY) */}
+      <div style={{
+        display: 'grid',
+        gridTemplateColumns: 'minmax(340px, 420px) minmax(480px, 1fr)',
+        gap: '28px',
+        alignItems: 'start'
+      }}>
+        
+        {/* LEFT COLUMN: INTERACTIVE LOCATION & SOIL ATLAS */}
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
           <div style={{
-            background: 'linear-gradient(135deg, #ffffff 0%, #f4f9f5 100%)',
-            border: '2px solid #10b981',
-            borderRadius: '20px',
-            padding: '28px 32px',
-            boxShadow: '0 12px 32px rgba(16, 185, 129, 0.12)',
-            marginBottom: '24px',
-            position: 'relative',
-            overflow: 'hidden'
+            background: '#ffffff',
+            borderRadius: '24px',
+            border: '1.5px solid rgba(6, 78, 59, 0.12)',
+            padding: '24px',
+            boxShadow: '0 8px 24px rgba(6, 78, 59, 0.05)'
           }}>
-            {/* Top Bar with Match Score */}
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                <span style={{
-                  background: '#10b981',
-                  color: '#ffffff',
-                  fontSize: '0.74rem',
-                  fontWeight: 800,
-                  padding: '4px 12px',
-                  borderRadius: '999px',
-                  display: 'flex',
+            {/* Header */}
+            <div style={{ marginBottom: '16px' }}>
+              <div style={{ fontSize: '0.74rem', fontWeight: 800, color: '#10B981', letterSpacing: '0.12em', textTransform: 'uppercase', marginBottom: '4px' }}>
+                INTERACTIVE LOCATION &amp; SOIL ATLAS
+              </div>
+              <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#064E3B', margin: 0 }}>
+                Pan-India Map &amp; Pinpoint Selector
+              </h3>
+            </div>
+
+            {/* Mode Pills: Rapido Pinpoint vs Soil Belts */}
+            <div style={{ display: 'flex', gap: '8px', marginBottom: '16px' }}>
+              <button
+                type="button"
+                onClick={() => setActiveMode('pinpoint')}
+                style={{
+                  display: 'inline-flex',
                   alignItems: 'center',
-                  gap: '5px'
-                }}>
-                  <CheckCircle2 size={13} /> TOP RECOMMENDED CROP
-                </span>
-                <span style={{ fontSize: '0.8rem', color: '#123524', fontWeight: 600 }}>
-                  Agro-Zone: <strong>{selectedZone.name}</strong>
+                  gap: '6px',
+                  padding: '6px 14px',
+                  borderRadius: '8px',
+                  fontSize: '0.78rem',
+                  fontWeight: 700,
+                  cursor: 'pointer',
+                  border: activeMode === 'pinpoint' ? '1.5px solid #064E3B' : '1px solid #E5E7EB',
+                  background: activeMode === 'pinpoint' ? '#064E3B' : '#ffffff',
+                  color: activeMode === 'pinpoint' ? '#ffffff' : '#4B5563'
+                }}
+              >
+                <span>📍 Rapido Pinpoint</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setActiveMode('belts')}
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '6px',
+                  padding: '6px 14px',
+                  borderRadius: '8px',
+                  fontSize: '0.78rem',
+                  fontWeight: 700,
+                  cursor: 'pointer',
+                  border: activeMode === 'belts' ? '1.5px solid #064E3B' : '1px solid #E5E7EB',
+                  background: activeMode === 'belts' ? '#064E3B' : '#ffffff',
+                  color: activeMode === 'belts' ? '#ffffff' : '#4B5563'
+                }}
+              >
+                <span>🌾 Soil Belts</span>
+              </button>
+            </div>
+
+            {/* Live Search Bar */}
+            <div style={{ position: 'relative', marginBottom: '16px' }}>
+              <div style={{
+                display: 'flex',
+                alignItems: 'center',
+                background: '#ffffff',
+                border: '1.5px solid rgba(6, 78, 59, 0.18)',
+                borderRadius: '12px',
+                padding: '10px 14px',
+                gap: '10px'
+              }}>
+                <Search size={16} color="#6B7280" />
+                <input
+                  type="text"
+                  placeholder="Search any Indian village, city..."
+                  value={searchQuery}
+                  onChange={(e) => {
+                    setSearchQuery(e.target.value);
+                    setShowSearchDropdown(true);
+                  }}
+                  onFocus={() => setShowSearchDropdown(true)}
+                  style={{
+                    border: 'none',
+                    outline: 'none',
+                    fontSize: '0.84rem',
+                    width: '100%',
+                    background: 'transparent',
+                    color: '#064E3B'
+                  }}
+                />
+                <span style={{ fontSize: '0.70rem', color: '#6B7280', whiteSpace: 'nowrap' }}>
+                  🌐 Pan-India Search
                 </span>
               </div>
 
-              <div style={{
-                background: '#ffffff',
-                border: '1px solid #10b981',
-                padding: '6px 16px',
-                borderRadius: '12px',
-                display: 'flex',
-                alignItems: 'baseline',
-                gap: '4px'
-              }}>
-                <span style={{ fontSize: '1.4rem', fontWeight: 900, color: '#123524' }}>
-                  {Math.round(result.confidence * 100)}%
-                </span>
-                <span style={{ fontSize: '0.75rem', color: '#10b981', fontWeight: 700 }}>
-                  Suitability Match
-                </span>
+              {/* Autocomplete Popup */}
+              {showSearchDropdown && searchResults.length > 0 && (
+                <div style={{
+                  position: 'absolute',
+                  top: '100%',
+                  left: 0,
+                  right: 0,
+                  marginTop: '4px',
+                  background: '#ffffff',
+                  border: '1px solid rgba(6, 78, 59, 0.15)',
+                  borderRadius: '10px',
+                  boxShadow: '0 10px 28px rgba(0,0,0,0.14)',
+                  zIndex: 100,
+                  maxHeight: '220px',
+                  overflowY: 'auto'
+                }}>
+                  {searchResults.map((item, idx) => (
+                    <div
+                      key={idx}
+                      onClick={() => handleCityPick(item)}
+                      style={{
+                        padding: '10px 14px',
+                        borderBottom: '1px solid #F3F4F6',
+                        cursor: 'pointer',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'space-between',
+                        fontSize: '0.82rem'
+                      }}
+                      onMouseEnter={(e) => e.currentTarget.style.background = '#ECFDF5'}
+                      onMouseLeave={(e) => e.currentTarget.style.background = '#ffffff'}
+                    >
+                      <div>
+                        <strong style={{ color: '#064E3B' }}>{item.city}</strong>
+                        <span style={{ color: '#6B7280', marginLeft: '6px' }}>({item.state})</span>
+                        <div style={{ fontSize: '0.72rem', color: '#10B981' }}>{item.mandiHub}</div>
+                      </div>
+                      <MapPin size={14} color="#10B981" />
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            {/* Cascading 3 Selectors Box */}
+            <div style={{
+              background: '#F9FAFB',
+              border: '1px solid #E5E7EB',
+              borderRadius: '14px',
+              padding: '16px',
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '12px',
+              marginBottom: '18px'
+            }}>
+              {/* 1. State Selector */}
+              <div>
+                <label style={{ fontSize: '0.74rem', fontWeight: 800, color: '#064E3B', display: 'block', marginBottom: '4px' }}>
+                  🌱 1. SELECT STATE (31 STATES / UTS)
+                </label>
+                <select
+                  value={selectedState}
+                  onChange={(e) => onStateSelect(e.target.value)}
+                  style={{
+                    width: '100%',
+                    padding: '9px 12px',
+                    borderRadius: '8px',
+                    border: '1px solid rgba(6, 78, 59, 0.18)',
+                    background: '#ffffff',
+                    fontSize: '0.82rem',
+                    color: '#064E3B',
+                    fontWeight: 700,
+                    cursor: 'pointer'
+                  }}
+                >
+                  {statesList.map(st => (
+                    <option key={st} value={st}>{st}</option>
+                  ))}
+                </select>
+              </div>
+
+              {/* 2. City Selector */}
+              <div>
+                <label style={{ fontSize: '0.74rem', fontWeight: 800, color: '#064E3B', display: 'block', marginBottom: '4px' }}>
+                  📍 2. SELECT CITY / DISTRICT / MANDI
+                </label>
+                <select
+                  value={location.city || ''}
+                  onChange={(e) => onCitySelect(e.target.value)}
+                  style={{
+                    width: '100%',
+                    padding: '9px 12px',
+                    borderRadius: '8px',
+                    border: '1px solid rgba(6, 78, 59, 0.18)',
+                    background: '#ffffff',
+                    fontSize: '0.82rem',
+                    color: '#064E3B',
+                    fontWeight: 700,
+                    cursor: 'pointer'
+                  }}
+                >
+                  {citiesInSelectedState.map(c => (
+                    <option key={c.city} value={c.city}>
+                      {c.city} {c.city === 'Meerut' ? '⭐ (Default)' : ''}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              {/* 3. Locate Me GPS Button */}
+              <div>
+                <label style={{ fontSize: '0.74rem', fontWeight: 800, color: '#064E3B', display: 'block', marginBottom: '4px' }}>
+                  🧭 3. PINPOINT LIVE GPS
+                </label>
+                <button
+                  type="button"
+                  onClick={detectLocation}
+                  disabled={detecting}
+                  style={{
+                    width: '100%',
+                    padding: '11px',
+                    borderRadius: '8px',
+                    border: 'none',
+                    background: '#064E3B',
+                    color: '#ffffff',
+                    fontSize: '0.84rem',
+                    fontWeight: 800,
+                    cursor: 'pointer',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    gap: '8px',
+                    boxShadow: '0 2px 8px rgba(6, 78, 59, 0.2)'
+                  }}
+                >
+                  <Compass size={16} color="#10B981" className={detecting ? 'animate-spin' : ''} />
+                  <span>{detecting ? 'Locking GPS Coordinates...' : 'Locate Me (GPS)'}</span>
+                </button>
               </div>
             </div>
 
-            {/* Crop Headline */}
-            <div style={{ marginTop: '16px', display: 'flex', alignItems: 'center', gap: '16px', flexWrap: 'wrap' }}>
+            {/* Interactive Pan-India Political & Agricultural Map */}
+            <div style={{ marginBottom: '18px' }}>
+              <IndiaPoliticalMap
+                selectedState={selectedState}
+                currentCity={currentCity}
+                currentState={currentState}
+                currentCoords={{ lat: location.latitude, lon: location.longitude }}
+                onSelectState={(stateName) => {
+                  onStateSelect(stateName);
+                }}
+                onSelectCity={(cityObj) => {
+                  handleCityPick(cityObj);
+                }}
+                onMapClick={(geo) => {
+                  if (geo.nearestState) {
+                    onStateSelect(geo.nearestState);
+                  }
+                }}
+                viewMode={activeMode === 'belts' ? 'agro' : 'political'}
+                maxHeight="340px"
+              />
+            </div>
+
+            {/* Live GPS Lock Card */}
+            <div style={{
+              background: '#ffffff',
+              borderRadius: '16px',
+              border: '1.5px solid rgba(6, 78, 59, 0.12)',
+              padding: '16px',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '14px',
+              marginBottom: '16px'
+            }}>
               <div style={{
-                width: '56px',
-                height: '56px',
-                borderRadius: '16px',
-                background: '#123524',
-                color: '#ffffff',
+                width: '42px',
+                height: '42px',
+                borderRadius: '10px',
+                background: '#064E3B',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                boxShadow: '0 4px 14px rgba(18, 53, 36, 0.2)'
+                flexShrink: 0
               }}>
-                <Leaf size={28} color="#34d399" />
+                <MapPin size={20} color="#F59E0B" />
               </div>
 
               <div>
-                <h3 style={{ fontSize: '1.85rem', color: '#123524', fontWeight: 800, lineHeight: 1.1 }}>
-                  {result.recommended_crop}
-                </h3>
-                <p style={{ fontSize: '0.86rem', color: '#45594e', marginTop: '4px' }}>
-                  Optimal alignment with regional {selectedZone.soilType} and current temperature ({liveWeather?.temperature || selectedZone.avgTemp}°C).
-                </p>
+                <span style={{ fontSize: '0.68rem', fontWeight: 800, color: '#10B981', letterSpacing: '0.04em' }}>
+                  • LIVE GPS LOCK {location.latitude?.toFixed(4) || '28.6519'}° N, {location.longitude?.toFixed(4) || '77.2315'}° E
+                </span>
+                <div style={{ fontSize: '1.05rem', fontWeight: 800, color: '#064E3B', marginTop: '2px' }}>
+                  {currentCity}, {currentState}
+                </div>
+                <div style={{ fontSize: '0.72rem', color: '#6B7280', marginTop: '2px' }}>
+                  Mandi Hub: <strong>{currentMandi}</strong> • Soil: <strong>{activeAdvisory.soilType}</strong></div><div style={{ fontSize: '0.72rem', color: '#064E3B', fontWeight: 700, marginTop: '2px' }}>🌾 Agro Belt: {activeAdvisory.zoneName}
+                </div>
               </div>
             </div>
 
-            {/* Auto-Derived Telemetry Specs (No manual sliders!) */}
+            {/* Auto-Inferred Regional Soil Profile Box */}
             <div style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))',
-              gap: '12px',
-              marginTop: '20px',
-              padding: '16px',
-              background: '#ffffff',
-              borderRadius: '14px',
-              border: '1px solid rgba(18, 53, 36, 0.08)'
+              background: '#F9FAFB',
+              border: '1px solid #E5E7EB',
+              borderRadius: '16px',
+              padding: '16px'
             }}>
-              <div>
-                <span style={{ fontSize: '0.68rem', color: '#688273', fontWeight: 700, textTransform: 'uppercase' }}>
-                  Soil pH Range
-                </span>
-                <div style={{ fontSize: '0.92rem', fontWeight: 800, color: '#123524', marginTop: '2px' }}>
-                  pH {selectedZone.phRange}
+              <div style={{ fontSize: '0.78rem', fontWeight: 800, color: '#064E3B', marginBottom: '12px' }}>
+                Auto-Inferred Regional Soil Profile:
+              </div>
+
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px', marginBottom: '12px' }}>
+                <div>
+                  <div style={{ fontSize: '0.68rem', color: '#6B7280', textTransform: 'uppercase', fontWeight: 700 }}>
+                    SOIL TYPE
+                  </div>
+                  <div style={{ fontSize: '0.84rem', fontWeight: 800, color: '#064E3B', marginTop: '2px' }}>
+                    {activeAdvisory.soilType}
+                  </div>
+                </div>
+
+                <div>
+                  <div style={{ fontSize: '0.68rem', color: '#6B7280', textTransform: 'uppercase', fontWeight: 700 }}>
+                    NATURAL pH RANGE
+                  </div>
+                  <div style={{ fontSize: '0.88rem', fontWeight: 800, color: '#10B981', marginTop: '2px' }}>
+                    pH {activeAdvisory.phRange}
+                  </div>
+                </div>
+
+                <div>
+                  <div style={{ fontSize: '0.68rem', color: '#6B7280', textTransform: 'uppercase', fontWeight: 700 }}>
+                    FERTILITY INDEX
+                  </div>
+                  <div style={{ fontSize: '0.84rem', fontWeight: 800, color: '#064E3B', marginTop: '2px' }}>
+                    {activeAdvisory.fertilityRating}
+                  </div>
+                </div>
+
+                <div>
+                  <div style={{ fontSize: '0.68rem', color: '#6B7280', textTransform: 'uppercase', fontWeight: 700 }}>
+                    LIVE TEMPERATURE
+                  </div>
+                  <div style={{ fontSize: '0.88rem', fontWeight: 800, color: '#10B981', marginTop: '2px' }}>
+                    {activeAdvisory.temperature}
+                  </div>
                 </div>
               </div>
 
-              <div>
-                <span style={{ fontSize: '0.68rem', color: '#688273', fontWeight: 700, textTransform: 'uppercase' }}>
-                  Ambient Temperature
-                </span>
-                <div style={{ fontSize: '0.92rem', fontWeight: 800, color: '#123524', marginTop: '2px' }}>
-                  {liveWeather?.temperature || selectedZone.avgTemp}°C (Live Telemetry)
-                </div>
-              </div>
+              {/* Optional Soil Health Card override trigger */}
+              <button
+                type="button"
+                onClick={() => setShowAdvancedOverride(!showAdvancedOverride)}
+                style={{
+                  background: 'none',
+                  border: 'none',
+                  color: '#064E3B',
+                  fontSize: '0.74rem',
+                  fontWeight: 700,
+                  cursor: 'pointer',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '6px',
+                  padding: 0
+                }}
+              >
+                <span>⚙️ 🧪 Have a Soil Health Card? Enter exact values (Optional)</span>
+                <ChevronRight size={13} style={{ transform: showAdvancedOverride ? 'rotate(90deg)' : 'none', transition: 'transform 0.2s' }} />
+              </button>
 
-              <div>
-                <span style={{ fontSize: '0.68rem', color: '#688273', fontWeight: 700, textTransform: 'uppercase' }}>
-                  Relative Humidity
-                </span>
-                <div style={{ fontSize: '0.92rem', fontWeight: 800, color: '#123524', marginTop: '2px' }}>
-                  {liveWeather?.humidity || selectedZone.avgHumidity}%
-                </div>
-              </div>
-
-              <div>
-                <span style={{ fontSize: '0.68rem', color: '#688273', fontWeight: 700, textTransform: 'uppercase' }}>
-                  Water Regimen
-                </span>
-                <div style={{ fontSize: '0.92rem', fontWeight: 800, color: '#10b981', marginTop: '2px' }}>
-                  Drip or Canal Basin
-                </div>
-              </div>
-            </div>
-
-            {/* Agronomic Explanation */}
-            <div style={{ marginTop: '16px', padding: '14px', background: '#eef6f1', borderRadius: '10px', borderLeft: '4px solid #10b981' }}>
-              <p style={{ fontSize: '0.84rem', color: '#123524', lineHeight: 1.45 }}>
-                <strong>Agronomic Rationale:</strong> {result.explanation}
-              </p>
-            </div>
-          </div>
-
-          {/* Alternative Recommended Crops Grid */}
-          {result.alternative_crops && result.alternative_crops.length > 0 && (
-            <div>
-              <h4 style={{ fontSize: '1.15rem', color: '#123524', fontWeight: 800, marginBottom: '14px' }}>
-                Secondary High-Yield Crop Alternatives for this Belt
-              </h4>
-              <div style={{
-                display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
-                gap: '14px'
-              }}>
-                {result.alternative_crops.map((alt, idx) => (
-                  <div
-                    key={idx}
-                    className="glass-card"
-                    style={{
-                      padding: '18px 20px',
-                      border: '1px solid rgba(18, 53, 36, 0.1)',
-                      borderRadius: '14px',
-                      background: '#ffffff',
-                      display: 'flex',
-                      flexDirection: 'column',
-                      justifyContent: 'space-between',
-                      transition: 'all 0.2s ease'
-                    }}
-                  >
+              {/* Collapsible Lab Override */}
+              {showAdvancedOverride && (
+                <div style={{ marginTop: '14px', paddingTop: '12px', borderTop: '1px solid #E5E7EB' }}>
+                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
                     <div>
-                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                        <span style={{ fontSize: '0.72rem', color: '#576c60', fontWeight: 700, textTransform: 'uppercase' }}>
-                          Alternative {idx + 1}
-                        </span>
-                        <span style={{
-                          background: '#fef3c7',
-                          color: '#92400e',
-                          padding: '2px 8px',
-                          borderRadius: '999px',
-                          fontSize: '0.72rem',
-                          fontWeight: 800
-                        }}>
-                          {Math.round(alt.confidence * 100)}% Match
-                        </span>
-                      </div>
-
-                      <h5 style={{ fontSize: '1.18rem', color: '#123524', fontWeight: 800, marginTop: '8px' }}>
-                        {alt.crop}
-                      </h5>
-                      <p style={{ fontSize: '0.8rem', color: '#45594e', marginTop: '4px' }}>
-                        Resilient alternative suited to {selectedZone.soilType.split('(')[0]} with standard farm management.
-                      </p>
+                      <label style={{ fontSize: '0.70rem', color: '#6B7280', fontWeight: 700 }}>Nitrogen (N)</label>
+                      <input 
+                        type="number" 
+                        value={customParams.nitrogen} 
+                        onChange={e => setCustomParams({...customParams, nitrogen: Number(e.target.value)})}
+                        style={{ width: '100%', padding: '6px 8px', borderRadius: '6px', border: '1px solid #D1D5DB', fontSize: '0.78rem' }}
+                      />
                     </div>
-
-                    <div style={{
-                      marginTop: '14px',
-                      paddingTop: '10px',
-                      borderTop: '1px solid rgba(18, 53, 36, 0.08)',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'space-between',
-                      fontSize: '0.74rem',
-                      color: '#10b981',
-                      fontWeight: 700
-                    }}>
-                      <span>Verified ICAR Crop Profile</span>
-                      <ChevronRight size={13} />
+                    <div>
+                      <label style={{ fontSize: '0.70rem', color: '#6B7280', fontWeight: 700 }}>Phosphorus (P)</label>
+                      <input 
+                        type="number" 
+                        value={customParams.phosphorus} 
+                        onChange={e => setCustomParams({...customParams, phosphorus: Number(e.target.value)})}
+                        style={{ width: '100%', padding: '6px 8px', borderRadius: '6px', border: '1px solid #D1D5DB', fontSize: '0.78rem' }}
+                      />
+                    </div>
+                    <div>
+                      <label style={{ fontSize: '0.70rem', color: '#6B7280', fontWeight: 700 }}>Potassium (K)</label>
+                      <input 
+                        type="number" 
+                        value={customParams.potassium} 
+                        onChange={e => setCustomParams({...customParams, potassium: Number(e.target.value)})}
+                        style={{ width: '100%', padding: '6px 8px', borderRadius: '6px', border: '1px solid #D1D5DB', fontSize: '0.78rem' }}
+                      />
+                    </div>
+                    <div>
+                      <label style={{ fontSize: '0.70rem', color: '#6B7280', fontWeight: 700 }}>Soil pH</label>
+                      <input 
+                        type="number" 
+                        step="0.1"
+                        value={customParams.ph} 
+                        onChange={e => setCustomParams({...customParams, ph: Number(e.target.value)})}
+                        style={{ width: '100%', padding: '6px 8px', borderRadius: '6px', border: '1px solid #D1D5DB', fontSize: '0.78rem' }}
+                      />
                     </div>
                   </div>
-                ))}
-              </div>
+                </div>
+              )}
             </div>
-          )}
+          </div>
         </div>
-      )}
 
-      {/* 4. Collapsible Advanced Soil Lab Test Override (Optional for Agronomists only) */}
-      <div style={{
-        marginTop: '28px',
-        background: '#ffffff',
-        border: '1px solid rgba(18, 53, 36, 0.1)',
-        borderRadius: '14px',
-        padding: '16px 20px'
-      }}>
-        <div 
-          onClick={() => setShowAdvancedOverride(!showAdvancedOverride)}
-          style={{
+        {/* RIGHT COLUMN: AI RECOMMENDATIONS (TOP 5 SUITABLE CROPS) */}
+        <div>
+          {/* Top Forest Green Banner */}
+          <div style={{
+            background: '#064E3B',
+            borderRadius: '20px',
+            padding: '20px 28px',
+            color: '#ffffff',
             display: 'flex',
             justifyContent: 'space-between',
             alignItems: 'center',
-            cursor: 'pointer'
-          }}
-        >
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <Sliders size={16} color="#688273" />
-            <span style={{ fontSize: '0.86rem', fontWeight: 700, color: '#123524' }}>
-              Certified Soil Health Card Custom Lab Override (Optional for Agronomists)
-            </span>
-          </div>
-          <span style={{ fontSize: '0.78rem', color: '#10b981', fontWeight: 700 }}>
-            {showAdvancedOverride ? '▲ Hide Lab Inputs' : '▼ Expand Lab Override'}
-          </span>
-        </div>
-
-        {showAdvancedOverride && (
-          <div style={{ marginTop: '16px', paddingTop: '16px', borderTop: '1px solid rgba(18, 53, 36, 0.08)' }}>
-            <p style={{ fontSize: '0.8rem', color: '#576c60', marginBottom: '14px' }}>
-              Farmers do not need to alter these. If you have an official laboratory Soil Health Card issued by Krishi Vigyan Kendra (KVK), you can override default regional values here:
-            </p>
-
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '14px' }}>
-              <div>
-                <label style={{ fontSize: '0.74rem', fontWeight: 700, color: '#123524' }}>Nitrogen (N) kg/ha</label>
-                <input
-                  type="number"
-                  className="form-input"
-                  value={customParams.nitrogen}
-                  onChange={(e) => setCustomParams({ ...customParams, nitrogen: parseFloat(e.target.value) || 0 })}
-                  style={{ marginTop: '4px' }}
-                />
+            marginBottom: '20px',
+            boxShadow: '0 8px 24px rgba(6, 78, 59, 0.18)',
+            flexWrap: 'wrap',
+            gap: '12px'
+          }}>
+            <div>
+              <div style={{ fontSize: '0.72rem', fontWeight: 800, color: '#A7F3D0', letterSpacing: '0.08em', textTransform: 'uppercase' }}>
+                AI RECOMMENDATIONS GENERATED FOR:
               </div>
-
-              <div>
-                <label style={{ fontSize: '0.74rem', fontWeight: 700, color: '#123524' }}>Phosphorus (P) kg/ha</label>
-                <input
-                  type="number"
-                  className="form-input"
-                  value={customParams.phosphorus}
-                  onChange={(e) => setCustomParams({ ...customParams, phosphorus: parseFloat(e.target.value) || 0 })}
-                  style={{ marginTop: '4px' }}
-                />
-              </div>
-
-              <div>
-                <label style={{ fontSize: '0.74rem', fontWeight: 700, color: '#123524' }}>Potassium (K) kg/ha</label>
-                <input
-                  type="number"
-                  className="form-input"
-                  value={customParams.potassium}
-                  onChange={(e) => setCustomParams({ ...customParams, potassium: parseFloat(e.target.value) || 0 })}
-                  style={{ marginTop: '4px' }}
-                />
-              </div>
-
-              <div>
-                <label style={{ fontSize: '0.74rem', fontWeight: 700, color: '#123524' }}>Soil pH Level</label>
-                <input
-                  type="number"
-                  step="0.1"
-                  className="form-input"
-                  value={customParams.ph}
-                  onChange={(e) => setCustomParams({ ...customParams, ph: parseFloat(e.target.value) || 7.0 })}
-                  style={{ marginTop: '4px' }}
-                />
-              </div>
+              <h2 style={{ fontSize: '1.30rem', fontWeight: 800, color: '#ffffff', margin: '4px 0 0' }}>
+                {currentCity}, {currentState} ({activeAdvisory.zoneName})
+              </h2>
             </div>
 
-            <button
-              type="button"
-              className="btn-secondary"
-              onClick={() => fetchLiveWeatherAndRecommend(selectedZone, location?.latitude, location?.longitude, selectedZone.name)}
-              style={{ marginTop: '14px' }}
-            >
-              Re-Calculate Recommendation with Lab Values
-            </button>
+            <span style={{
+              fontSize: '0.74rem',
+              fontWeight: 800,
+              background: '#10B981',
+              color: '#064E3B',
+              padding: '6px 14px',
+              borderRadius: '999px',
+              letterSpacing: '0.04em'
+            }}>
+              Top 5 Suitable Crops
+            </span>
           </div>
-        )}
-      </div>
 
-      {/* 5. Past Recommendation History */}
-      {history.length > 0 && (
-        <div style={{
-          marginTop: '24px',
-          background: '#ffffff',
-          borderRadius: '16px',
-          padding: '20px 24px',
-          border: '1px solid rgba(18, 53, 36, 0.1)'
-        }}>
-          <h4 style={{ fontSize: '0.96rem', color: '#123524', fontWeight: 800, marginBottom: '12px' }}>
-            Recent Agro-Climatic Recommendation Logs
-          </h4>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', maxHeight: '180px', overflowY: 'auto' }}>
-            {history.slice(0, 5).map(h => (
-              <div key={h.id} style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.8rem', padding: '6px 0', borderBottom: '1px solid rgba(18, 53, 36, 0.06)' }}>
-                <span style={{ fontWeight: 700, color: '#123524' }}>🌾 {h.recommended_crop}</span>
-                <span style={{ color: '#688273' }}>
-                  {Math.round(h.confidence * 100)}% Suitability • {h.created_at ? h.created_at.split('T')[0] : 'Recent'}
-                </span>
+          {/* 5 Recommendation Cards Stack */}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
+            {cropsList.map((crop, idx) => (
+              <div 
+                key={idx}
+                style={{
+                  background: '#ffffff',
+                  borderRadius: '20px',
+                  border: '1.5px solid rgba(6, 78, 59, 0.12)',
+                  padding: '24px 28px',
+                  boxShadow: '0 6px 20px rgba(6, 78, 59, 0.04)',
+                  transition: 'all 0.2s ease',
+                  position: 'relative'
+                }}
+                onMouseOver={e => {
+                  e.currentTarget.style.borderColor = '#10B981';
+                  e.currentTarget.style.boxShadow = '0 10px 28px rgba(6, 78, 59, 0.08)';
+                }}
+                onMouseOut={e => {
+                  e.currentTarget.style.borderColor = 'rgba(6, 78, 59, 0.12)';
+                  e.currentTarget.style.boxShadow = '0 6px 20px rgba(6, 78, 59, 0.04)';
+                }}
+              >
+                {/* Header Row: Rank + Crop Name + Tag vs Price + Yield */}
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '14px', marginBottom: '14px' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
+                    {/* Rank Badge */}
+                    <div style={{
+                      width: '36px',
+                      height: '36px',
+                      borderRadius: '10px',
+                      background: '#064E3B',
+                      color: '#ffffff',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      fontWeight: 900,
+                      fontSize: '1rem'
+                    }}>
+                      {crop.rank}
+                    </div>
+
+                    <div>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+                        <h3 style={{ fontSize: '1.35rem', fontWeight: 800, color: '#064E3B', margin: 0 }}>
+                          {crop.name}
+                        </h3>
+                        <span style={{
+                          fontSize: '0.72rem',
+                          fontWeight: 700,
+                          background: crop.tagBg,
+                          color: crop.tagColor,
+                          padding: '3px 10px',
+                          borderRadius: '6px',
+                          border: '1px solid rgba(16, 185, 129, 0.25)'
+                        }}>
+                          {crop.tag}
+                        </span>
+                      </div>
+                      <div style={{ fontSize: '0.76rem', color: '#6B7280', marginTop: '2px' }}>
+                        {crop.season}
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Price & Estimated Yield (Right Aligned) */}
+                  <div style={{ textAlign: 'right' }}>
+                    <div style={{ fontSize: '1.15rem', fontWeight: 900, color: '#064E3B' }}>
+                      {crop.price}
+                    </div>
+                    <div style={{ fontSize: '0.76rem', fontWeight: 600, color: '#4B5563', marginTop: '2px' }}>
+                      {crop.yieldEst}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Agronomy Advisory Box */}
+                <div style={{
+                  background: '#F9FAFB',
+                  border: '1px solid rgba(6, 78, 59, 0.08)',
+                  borderRadius: '12px',
+                  padding: '12px 16px',
+                  display: 'flex',
+                  alignItems: 'flex-start',
+                  gap: '10px',
+                  marginBottom: '14px'
+                }}>
+                  <Leaf size={16} color="#10B981" style={{ flexShrink: 0, marginTop: '2px' }} />
+                  <p style={{ fontSize: '0.82rem', color: '#374151', lineHeight: 1.5, margin: 0 }}>
+                    {crop.advisory}
+                  </p>
+                </div>
+
+                {/* Specs / Requirements Row */}
+                <div style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '16px',
+                  flexWrap: 'wrap',
+                  fontSize: '0.76rem',
+                  color: '#4B5563',
+                  fontWeight: 600
+                }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                    <span>💧</span>
+                    <span>{crop.water}</span>
+                  </div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                    <span>🌱</span>
+                    <span>{crop.soil}</span>
+                  </div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                    <span>🧪</span>
+                    <span>{crop.ph}</span>
+                  </div>
+                </div>
               </div>
             ))}
           </div>
         </div>
-      )}
+      </div>
     </div>
   );
 }

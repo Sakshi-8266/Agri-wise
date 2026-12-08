@@ -4,6 +4,7 @@ import {
   ChevronDown, CloudRain, CheckCircle2, Sparkles, Building2
 } from 'lucide-react';
 import { useLocation, latLonToMapCoords, INDIAN_CITIES_DATABASE } from '../context/LocationContext';
+import IndiaPoliticalMap from './IndiaPoliticalMap';
 
 export default function LocationModal() {
   const { 
@@ -63,7 +64,7 @@ export default function LocationModal() {
     <div style={{
       position: 'fixed',
       inset: 0,
-      background: 'rgba(11, 28, 20, 0.72)',
+      background: 'rgba(6, 78, 59, 0.65)',
       backdropFilter: 'blur(8px)',
       display: 'flex',
       alignItems: 'center',
@@ -79,8 +80,8 @@ export default function LocationModal() {
           width: '100%',
           background: '#ffffff',
           borderRadius: '24px',
-          boxShadow: '0 25px 60px rgba(11, 28, 20, 0.35)',
-          border: '1px solid rgba(18, 53, 36, 0.12)',
+          boxShadow: '0 25px 60px rgba(6, 78, 59, 0.35)',
+          border: '1px solid rgba(6, 78, 59, 0.12)',
           maxHeight: '92vh',
           display: 'flex',
           flexDirection: 'column',
@@ -91,7 +92,7 @@ export default function LocationModal() {
         {/* Modal Header */}
         <div style={{
           padding: '20px 24px',
-          background: 'linear-gradient(135deg, #123524 0%, #1b4d36 100%)',
+          background: 'linear-gradient(135deg, #064E3B 0%, #046A4E 100%)',
           color: '#ffffff',
           display: 'flex',
           alignItems: 'center',
@@ -115,7 +116,7 @@ export default function LocationModal() {
               <h3 style={{ fontSize: '1.18rem', fontWeight: 800, margin: 0, color: '#ffffff' }}>
                 Indian Pinpoint Location & Telemetry Hub
               </h3>
-              <p style={{ fontSize: '0.74rem', color: '#b9dcc8', margin: '3px 0 0' }}>
+              <p style={{ fontSize: '0.74rem', color: '#F59E0B', margin: '3px 0 0' }}>
                 Rapido-style search, State & City dropdowns, or live GPS pinpointing across India
               </p>
             </div>
@@ -150,13 +151,13 @@ export default function LocationModal() {
               display: 'flex',
               alignItems: 'center',
               gap: '10px',
-              background: '#f8faf7',
-              border: '1.5px solid rgba(18, 53, 36, 0.2)',
+              background: '#ECFDF5',
+              border: '1.5px solid rgba(6, 78, 59, 0.18)',
               borderRadius: '14px',
               padding: '10px 16px',
-              boxShadow: '0 2px 8px rgba(18, 53, 36, 0.04)'
+              boxShadow: '0 2px 8px rgba(6, 78, 59, 0.04)'
             }}>
-              <Search size={18} color="#123524" />
+              <Search size={18} color="#064E3B" />
               <input 
                 type="text"
                 value={searchQuery}
@@ -173,13 +174,13 @@ export default function LocationModal() {
                   fontSize: '0.88rem',
                   fontWeight: 600,
                   width: '100%',
-                  color: '#123524'
+                  color: '#064E3B'
                 }}
               />
               {searchQuery && (
                 <X 
                   size={16} 
-                  color="#657e70" 
+                  color="#374151" 
                   style={{ cursor: 'pointer' }}
                   onClick={() => { setSearchQuery(''); setIsSearching(false); }} 
                 />
@@ -194,16 +195,16 @@ export default function LocationModal() {
                 left: 0,
                 right: 0,
                 background: '#ffffff',
-                border: '1px solid rgba(18, 53, 36, 0.15)',
+                border: '1px solid rgba(6, 78, 59, 0.15)',
                 borderRadius: '14px',
-                boxShadow: '0 16px 40px rgba(18, 53, 36, 0.16)',
+                boxShadow: '0 16px 40px rgba(6, 78, 59, 0.16)',
                 maxHeight: '260px',
                 overflowY: 'auto',
                 zIndex: 100,
                 padding: '6px'
               }}>
                 {searchResults.length === 0 ? (
-                  <div style={{ padding: '14px', textAlign: 'center', fontSize: '0.82rem', color: '#688273' }}>
+                  <div style={{ padding: '14px', textAlign: 'center', fontSize: '0.82rem', color: '#374151' }}>
                     No matching Indian agricultural cities found for "{searchQuery}". Try selecting from dropdowns below.
                   </div>
                 ) : (
@@ -220,21 +221,21 @@ export default function LocationModal() {
                         justifyContent: 'space-between',
                         transition: 'background 0.15s ease'
                       }}
-                      onMouseEnter={(e) => e.currentTarget.style.background = '#edf5f0'}
+                      onMouseEnter={(e) => e.currentTarget.style.background = 'rgba(16, 185, 129, 0.08)'}
                       onMouseLeave={(e) => e.currentTarget.style.background = 'transparent'}
                     >
                       <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                        <MapPin size={16} color="#10b981" />
+                        <MapPin size={16} color="#10B981" />
                         <div>
-                          <div style={{ fontSize: '0.88rem', fontWeight: 800, color: '#123524' }}>
+                          <div style={{ fontSize: '0.88rem', fontWeight: 800, color: '#064E3B' }}>
                             {item.city}, {item.state}
                           </div>
-                          <div style={{ fontSize: '0.72rem', color: '#576c60' }}>
+                          <div style={{ fontSize: '0.72rem', color: '#374151' }}>
                             {item.mandiHub} • {item.agroZone}
                           </div>
                         </div>
                       </div>
-                      <span style={{ fontSize: '0.7rem', color: '#10b981', fontWeight: 700 }}>
+                      <span style={{ fontSize: '0.7rem', color: '#10B981', fontWeight: 700 }}>
                         Select & Pin 📍
                       </span>
                     </div>
@@ -253,7 +254,7 @@ export default function LocationModal() {
           }}>
             {/* State Dropdown */}
             <div>
-              <label style={{ fontSize: '0.72rem', fontWeight: 800, color: '#123524', textTransform: 'uppercase', letterSpacing: '0.04em', display: 'block', marginBottom: '6px' }}>
+              <label style={{ fontSize: '0.72rem', fontWeight: 800, color: '#064E3B', textTransform: 'uppercase', letterSpacing: '0.04em', display: 'block', marginBottom: '6px' }}>
                 1. Select Indian State
               </label>
               <select
@@ -263,11 +264,11 @@ export default function LocationModal() {
                   width: '100%',
                   padding: '9px 12px',
                   borderRadius: '10px',
-                  border: '1.5px solid rgba(18, 53, 36, 0.18)',
+                  border: '1.5px solid rgba(6, 78, 59, 0.18)',
                   background: '#ffffff',
                   fontSize: '0.84rem',
                   fontWeight: 700,
-                  color: '#123524',
+                  color: '#064E3B',
                   outline: 'none',
                   cursor: 'pointer'
                 }}
@@ -280,7 +281,7 @@ export default function LocationModal() {
 
             {/* City Dropdown */}
             <div>
-              <label style={{ fontSize: '0.72rem', fontWeight: 800, color: '#123524', textTransform: 'uppercase', letterSpacing: '0.04em', display: 'block', marginBottom: '6px' }}>
+              <label style={{ fontSize: '0.72rem', fontWeight: 800, color: '#064E3B', textTransform: 'uppercase', letterSpacing: '0.04em', display: 'block', marginBottom: '6px' }}>
                 2. Select City / District
               </label>
               <select
@@ -290,11 +291,11 @@ export default function LocationModal() {
                   width: '100%',
                   padding: '9px 12px',
                   borderRadius: '10px',
-                  border: '1.5px solid rgba(18, 53, 36, 0.18)',
+                  border: '1.5px solid rgba(6, 78, 59, 0.18)',
                   background: '#ffffff',
                   fontSize: '0.84rem',
                   fontWeight: 700,
-                  color: '#123524',
+                  color: '#064E3B',
                   outline: 'none',
                   cursor: 'pointer'
                 }}
@@ -309,7 +310,7 @@ export default function LocationModal() {
 
             {/* Auto-Detect Live GPS Button */}
             <div>
-              <label style={{ fontSize: '0.72rem', fontWeight: 800, color: '#123524', textTransform: 'uppercase', letterSpacing: '0.04em', display: 'block', marginBottom: '6px' }}>
+              <label style={{ fontSize: '0.72rem', fontWeight: 800, color: '#064E3B', textTransform: 'uppercase', letterSpacing: '0.04em', display: 'block', marginBottom: '6px' }}>
                 3. Live GPS Auto-Fix
               </label>
               <button
@@ -321,7 +322,7 @@ export default function LocationModal() {
                   padding: '9px 14px',
                   borderRadius: '10px',
                   border: 'none',
-                  background: '#123524',
+                  background: '#064E3B',
                   color: '#ffffff',
                   fontSize: '0.82rem',
                   fontWeight: 700,
@@ -330,7 +331,7 @@ export default function LocationModal() {
                   alignItems: 'center',
                   justifyContent: 'center',
                   gap: '8px',
-                  boxShadow: '0 2px 8px rgba(18, 53, 36, 0.15)'
+                  boxShadow: '0 2px 8px rgba(30, 27, 24, 0.2)'
                 }}
               >
                 <Navigation size={14} className={detecting ? 'animate-spin' : ''} />
@@ -354,121 +355,57 @@ export default function LocationModal() {
 
           {/* 3. Interactive Map of India with Clear City Labels & Glowing Pinpoint */}
           <div style={{
-            background: 'linear-gradient(180deg, #f8faf7 0%, #edf5f0 100%)',
-            border: '1px solid rgba(18, 53, 36, 0.1)',
+            background: 'linear-gradient(180deg, #ECFDF5 0%, #D1FAE5 100%)',
+            border: '1px solid rgba(6, 78, 59, 0.10)',
             borderRadius: '16px',
             padding: '16px',
             position: 'relative'
           }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                <Compass size={16} color="#123524" />
-                <span style={{ fontSize: '0.82rem', fontWeight: 800, color: '#123524' }}>
+                <Compass size={16} color="#064E3B" />
+                <span style={{ fontSize: '0.82rem', fontWeight: 800, color: '#064E3B' }}>
                   Interactive India City Pinpoint Map
                 </span>
-                <span style={{ fontSize: '0.72rem', color: '#576c60' }}>
+                <span style={{ fontSize: '0.72rem', color: '#374151' }}>
                   (Tap any city to pin)
                 </span>
               </div>
               <div style={{
                 background: '#ffffff',
-                border: '1px solid rgba(18, 53, 36, 0.12)',
+                border: '1px solid rgba(6, 78, 59, 0.12)',
                 padding: '2px 8px',
                 borderRadius: '6px',
                 fontSize: '0.7rem',
                 fontWeight: 700,
-                color: '#10b981'
+                color: '#10B981'
               }}>
                 📍 Pinned: {location.city || location.district}, {location.state}
               </div>
             </div>
 
-            <div style={{ position: 'relative', width: '100%', height: '300px', display: 'flex', justifyContent: 'center' }}>
-              <svg
-                viewBox="0 0 420 440"
-                style={{ width: '100%', height: '100%', maxHeight: '300px' }}
-              >
-                {/* Background outline */}
-                <path
-                  d="M 125 50 Q 175 40 215 95 L 260 130 Q 330 140 370 170 L 360 230 Q 320 250 280 235 L 270 310 L 215 410 Q 175 430 155 370 L 130 260 Q 80 220 60 180 L 75 140 Q 110 90 125 50 Z"
-                  fill="#eaf2ec"
-                  stroke="#123524"
-                  strokeWidth="1.5"
-                  strokeOpacity="0.3"
-                />
-
-                {/* Major Indian Cities Plotted & Clearly Labeled */}
-                {DISPLAY_CITIES_ON_MAP.map((c) => {
-                  const pt = latLonToMapCoords(c.lat, c.lon);
-                  const isCurrentCity = (location.city === c.name) || (location.district === c.name);
-
-                  return (
-                    <g 
-                      key={c.name}
-                      onClick={() => {
-                        const fullCity = INDIAN_CITIES_DATABASE.find(x => x.city === c.name) || {
-                          city: c.name,
-                          state: c.state === 'UP' ? 'Uttar Pradesh' : c.state === 'GJ' ? 'Gujarat' : c.state === 'PB' ? 'Punjab' : c.state === 'MH' ? 'Maharashtra' : c.state,
-                          district: c.name,
-                          latitude: c.lat,
-                          longitude: c.lon,
-                          agroZone: 'Regional Agricultural Zone'
-                        };
-                        handleCityPick(fullCity);
-                      }}
-                      style={{ cursor: 'pointer' }}
-                    >
-                      <circle
-                        cx={pt.x}
-                        cy={pt.y}
-                        r={isCurrentCity ? 6 : (c.isSpecial ? 5 : 3.5)}
-                        fill={isCurrentCity ? '#f59e0b' : (c.isSpecial ? '#10b981' : '#123524')}
-                        stroke="#ffffff"
-                        strokeWidth={1.5}
-                      />
-                      <text
-                        x={pt.x + 6}
-                        y={pt.y + 3}
-                        fontSize={isCurrentCity ? '9px' : '7.5px'}
-                        fontWeight={isCurrentCity ? '900' : (c.isSpecial ? '800' : '600')}
-                        fill={isCurrentCity ? '#b45309' : (c.isSpecial ? '#065f46' : '#2d4738')}
-                        style={{ pointerEvents: 'none', userSelect: 'none' }}
-                      >
-                        {c.name}
-                      </text>
-                    </g>
-                  );
-                })}
-
-                {/* Active Rapido-Style Pinpoint Pulse Ring */}
-                <circle
-                  cx={currentPin.x}
-                  cy={currentPin.y}
-                  r="12"
-                  fill="none"
-                  stroke="#f59e0b"
-                  strokeWidth="2"
-                  opacity="0.8"
-                >
-                  <animate attributeName="r" values="6;16;6" dur="2s" repeatCount="indefinite" />
-                  <animate attributeName="opacity" values="1;0.2;1" dur="2s" repeatCount="indefinite" />
-                </circle>
-                <circle
-                  cx={currentPin.x}
-                  cy={currentPin.y}
-                  r="5"
-                  fill="#f59e0b"
-                  stroke="#ffffff"
-                  strokeWidth="2"
-                />
-              </svg>
+            <div style={{ width: '100%', padding: '4px' }}>
+              <IndiaPoliticalMap
+                selectedState={selectedState}
+                currentCity={location.city}
+                currentState={location.state}
+                currentCoords={{ lat: location.latitude, lon: location.longitude }}
+                onSelectState={(st) => handleStateChange(st)}
+                onSelectCity={(c) => handleCityPick(c)}
+                onMapClick={(geo) => {
+                  if (geo.nearestState) handleStateChange(geo.nearestState);
+                }}
+                viewMode="political"
+                maxHeight="280px"
+                showControls={false}
+              />
             </div>
           </div>
 
           {/* 4. Connected Farmer Location & Proactive Weather Preview Card */}
           <div style={{
             background: '#ffffff',
-            border: '1.5px solid #10b981',
+            border: '1.5px solid #10B981',
             borderRadius: '16px',
             padding: '16px 20px',
             display: 'flex',
@@ -480,8 +417,8 @@ export default function LocationModal() {
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <span style={{
-                  background: '#dcfce7',
-                  color: '#15803d',
+                  background: 'rgba(16, 185, 129, 0.12)',
+                  color: '#EF4444',
                   padding: '2px 8px',
                   borderRadius: '999px',
                   fontSize: '0.68rem',
@@ -489,14 +426,14 @@ export default function LocationModal() {
                 }}>
                   {location.isGps ? '● GPS PINNED' : '● ACTIVE TELEMETRY REGION'}
                 </span>
-                <span style={{ fontSize: '0.76rem', color: '#688273' }}>
+                <span style={{ fontSize: '0.76rem', color: '#374151' }}>
                   {location.latitude.toFixed(4)}° N, {location.longitude.toFixed(4)}° E
                 </span>
               </div>
-              <div style={{ fontSize: '1.2rem', fontWeight: 900, color: '#123524', marginTop: '4px' }}>
+              <div style={{ fontSize: '1.2rem', fontWeight: 900, color: '#064E3B', marginTop: '4px' }}>
                 {location.city || location.district}, {location.state}
               </div>
-              <div style={{ fontSize: '0.78rem', color: '#45594e', marginTop: '2px' }}>
+              <div style={{ fontSize: '0.78rem', color: '#374151', marginTop: '2px' }}>
                 Agro Zone: <strong>{location.agroZone}</strong> • Mandi: <strong>{location.mandiHub || 'APMC Yard'}</strong>
               </div>
             </div>
@@ -505,7 +442,7 @@ export default function LocationModal() {
               type="button"
               onClick={() => setShowLocationModal(false)}
               style={{
-                background: '#123524',
+                background: '#064E3B',
                 color: '#ffffff',
                 border: 'none',
                 padding: '10px 20px',
@@ -516,10 +453,10 @@ export default function LocationModal() {
                 display: 'flex',
                 alignItems: 'center',
                 gap: '8px',
-                boxShadow: '0 4px 14px rgba(18, 53, 36, 0.2)'
+                boxShadow: '0 4px 14px rgba(6, 78, 59, 0.25)'
               }}
             >
-              <CheckCircle2 size={16} color="#10b981" />
+              <CheckCircle2 size={16} color="#F59E0B" />
               Confirm & Set Location
             </button>
           </div>

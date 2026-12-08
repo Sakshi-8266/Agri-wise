@@ -92,7 +92,7 @@ export default function FarmerProfileModal({
       left: 0,
       right: 0,
       bottom: 0,
-      background: 'rgba(15, 33, 25, 0.65)',
+      background: 'rgba(6, 78, 59, 0.65)',
       backdropFilter: 'blur(5px)',
       display: 'flex',
       alignItems: 'center',
@@ -111,14 +111,14 @@ export default function FarmerProfileModal({
           maxHeight: '90vh',
           display: 'flex',
           flexDirection: 'column',
-          boxShadow: '0 24px 60px rgba(15, 33, 25, 0.25)',
+          boxShadow: '0 24px 60px rgba(6, 78, 59, 0.25)',
           overflow: 'hidden',
-          border: '1px solid rgba(27, 56, 43, 0.12)'
+          border: '1px solid rgba(6, 78, 59, 0.10)'
         }}
       >
         {/* Modal Header Banner */}
         <div style={{
-          background: 'linear-gradient(135deg, #163326 0%, #1e4d36 60%, #2a6144 100%)',
+          background: 'linear-gradient(135deg, #064E3B 0%, #046A4E 60%, #059669 100%)',
           color: '#ffffff',
           padding: '24px 28px 20px',
           position: 'relative',
@@ -156,7 +156,7 @@ export default function FarmerProfileModal({
               width: '68px',
               height: '68px',
               borderRadius: '16px',
-              background: 'linear-gradient(135deg, #2d6a4f 0%, #52b788 100%)',
+              background: 'linear-gradient(135deg, #10B981 0%, #F59E0B 100%)',
               color: '#ffffff',
               display: 'flex',
               alignItems: 'center',
@@ -173,15 +173,15 @@ export default function FarmerProfileModal({
                 position: 'absolute',
                 bottom: '-4px',
                 right: '-4px',
-                background: '#52b788',
+                background: '#10B981',
                 borderRadius: '50%',
                 width: '18px',
                 height: '18px',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                border: '2px solid #163326',
-                color: '#163326'
+                border: '2px solid #064E3B',
+                color: '#064E3B'
               }}>
                 <CheckCircle2 size={12} strokeWidth={3} />
               </span>
@@ -286,7 +286,7 @@ export default function FarmerProfileModal({
         {/* Tab Navigation Navigation */}
         <div style={{
           display: 'flex',
-          borderBottom: '1px solid rgba(27, 56, 43, 0.08)',
+          borderBottom: '1px solid rgba(6, 78, 59, 0.10)',
           background: '#fcfbf8',
           padding: '0 24px',
           overflowX: 'auto',
@@ -312,8 +312,8 @@ export default function FarmerProfileModal({
                   padding: '14px 14px',
                   background: 'transparent',
                   border: 'none',
-                  borderBottom: isActive ? '2.5px solid #163326' : '2.5px solid transparent',
-                  color: isActive ? '#163326' : '#687c70',
+                  borderBottom: isActive ? '2.5px solid #10B981' : '2.5px solid transparent',
+                  color: isActive ? '#064E3B' : '#374151',
                   fontWeight: isActive ? 700 : 500,
                   fontSize: '0.84rem',
                   cursor: 'pointer',
@@ -321,7 +321,7 @@ export default function FarmerProfileModal({
                   transition: 'all 0.15s ease'
                 }}
               >
-                <span style={{ color: isActive ? '#163326' : '#889e91' }}>{tab.icon}</span>
+                <span style={{ color: isActive ? '#10B981' : '#374151' }}>{tab.icon}</span>
                 {tab.label}
               </button>
             );
@@ -333,7 +333,7 @@ export default function FarmerProfileModal({
           flex: 1,
           overflowY: 'auto',
           padding: '24px 28px',
-          background: '#fbfaf6',
+          background: '#ECFDF5',
           display: 'flex',
           flexDirection: 'column',
           gap: '20px'
@@ -344,13 +344,13 @@ export default function FarmerProfileModal({
             <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
               <div style={{
                 background: '#ffffff',
-                border: '1px solid rgba(27, 56, 43, 0.08)',
+                border: '1px solid rgba(6, 78, 59, 0.10)',
                 borderRadius: '12px',
                 padding: '20px',
                 boxShadow: 'var(--shadow-sm)'
               }}>
-                <h4 style={{ margin: '0 0 16px', color: '#163326', fontSize: '1rem', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  <BadgeCheck size={18} color="#2d6a4f" />
+                <h4 style={{ margin: '0 0 16px', color: '#064E3B', fontSize: '1rem', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '8px' }}>
+                  <BadgeCheck size={18} color="#10B981" />
                   Kisan Personal & Registry Profile
                 </h4>
 
@@ -360,36 +360,36 @@ export default function FarmerProfileModal({
                   gap: '16px'
                 }}>
                   <div>
-                    <label style={{ fontSize: '0.7rem', color: '#718779', textTransform: 'uppercase', fontWeight: 700 }}>Full Legal Name</label>
-                    <div style={{ fontSize: '0.9rem', fontWeight: 600, color: '#163326', marginTop: '2px' }}>{profile.name || 'Ramesh Somabhai Patel'}</div>
+                    <label style={{ fontSize: '0.7rem', color: '#374151', textTransform: 'uppercase', fontWeight: 700 }}>Full Legal Name</label>
+                    <div style={{ fontSize: '0.9rem', fontWeight: 600, color: '#064E3B', marginTop: '2px' }}>{profile.name || 'Ramesh Somabhai Patel'}</div>
                   </div>
                   <div>
-                    <label style={{ fontSize: '0.7rem', color: '#718779', textTransform: 'uppercase', fontWeight: 700 }}>Farmer Category</label>
-                    <div style={{ fontSize: '0.9rem', fontWeight: 600, color: '#163326', marginTop: '2px' }}>{profile.landholding_category || 'Small & Medium Landholder (Progressive)'}</div>
+                    <label style={{ fontSize: '0.7rem', color: '#374151', textTransform: 'uppercase', fontWeight: 700 }}>Farmer Category</label>
+                    <div style={{ fontSize: '0.9rem', fontWeight: 600, color: '#064E3B', marginTop: '2px' }}>{profile.landholding_category || 'Small & Medium Landholder (Progressive)'}</div>
                   </div>
                   <div>
-                    <label style={{ fontSize: '0.7rem', color: '#718779', textTransform: 'uppercase', fontWeight: 700 }}>Registered Mobile</label>
-                    <div style={{ fontSize: '0.9rem', fontWeight: 600, color: '#163326', marginTop: '2px' }}>{profile.phone || '+91 98765 43211'} (WhatsApp Verified)</div>
+                    <label style={{ fontSize: '0.7rem', color: '#374151', textTransform: 'uppercase', fontWeight: 700 }}>Registered Mobile</label>
+                    <div style={{ fontSize: '0.9rem', fontWeight: 600, color: '#064E3B', marginTop: '2px' }}>{profile.phone || '+91 98765 43211'} (WhatsApp Verified)</div>
                   </div>
                   <div>
-                    <label style={{ fontSize: '0.7rem', color: '#718779', textTransform: 'uppercase', fontWeight: 700 }}>Official Email</label>
-                    <div style={{ fontSize: '0.9rem', fontWeight: 600, color: '#163326', marginTop: '2px' }}>{profile.email || 'farmer@agriwise.com'}</div>
+                    <label style={{ fontSize: '0.7rem', color: '#374151', textTransform: 'uppercase', fontWeight: 700 }}>Official Email</label>
+                    <div style={{ fontSize: '0.9rem', fontWeight: 600, color: '#064E3B', marginTop: '2px' }}>{profile.email || 'farmer@agriwise.com'}</div>
                   </div>
                   <div>
-                    <label style={{ fontSize: '0.7rem', color: '#718779', textTransform: 'uppercase', fontWeight: 700 }}>Agro-Climatic Zone</label>
-                    <div style={{ fontSize: '0.9rem', fontWeight: 600, color: '#163326', marginTop: '2px' }}>{profile.agro_zone || 'Western Plain Zone (Zone XIII)'}</div>
+                    <label style={{ fontSize: '0.7rem', color: '#374151', textTransform: 'uppercase', fontWeight: 700 }}>Agro-Climatic Zone</label>
+                    <div style={{ fontSize: '0.9rem', fontWeight: 600, color: '#064E3B', marginTop: '2px' }}>{profile.agro_zone || 'Western Plain Zone (Zone XIII)'}</div>
                   </div>
                   <div>
-                    <label style={{ fontSize: '0.7rem', color: '#718779', textTransform: 'uppercase', fontWeight: 700 }}>Farming Experience</label>
-                    <div style={{ fontSize: '0.9rem', fontWeight: 600, color: '#163326', marginTop: '2px' }}>{profile.farming_experience || '14+ Years (Inherited Agriculture)'}</div>
+                    <label style={{ fontSize: '0.7rem', color: '#374151', textTransform: 'uppercase', fontWeight: 700 }}>Farming Experience</label>
+                    <div style={{ fontSize: '0.9rem', fontWeight: 600, color: '#064E3B', marginTop: '2px' }}>{profile.farming_experience || '14+ Years (Inherited Agriculture)'}</div>
                   </div>
                   <div>
-                    <label style={{ fontSize: '0.7rem', color: '#718779', textTransform: 'uppercase', fontWeight: 700 }}>Advisory Language</label>
-                    <div style={{ fontSize: '0.9rem', fontWeight: 600, color: '#163326', marginTop: '2px' }}>{profile.preferred_language || 'Gujarati, Hindi, English'}</div>
+                    <label style={{ fontSize: '0.7rem', color: '#374151', textTransform: 'uppercase', fontWeight: 700 }}>Advisory Language</label>
+                    <div style={{ fontSize: '0.9rem', fontWeight: 600, color: '#064E3B', marginTop: '2px' }}>{profile.preferred_language || 'Gujarati, Hindi, English'}</div>
                   </div>
                   <div>
-                    <label style={{ fontSize: '0.7rem', color: '#718779', textTransform: 'uppercase', fontWeight: 700 }}>Account Status</label>
-                    <div style={{ fontSize: '0.9rem', fontWeight: 700, color: '#2d6a4f', marginTop: '2px' }}>
+                    <label style={{ fontSize: '0.7rem', color: '#374151', textTransform: 'uppercase', fontWeight: 700 }}>Account Status</label>
+                    <div style={{ fontSize: '0.9rem', fontWeight: 700, color: '#10B981', marginTop: '2px' }}>
                       ACTIVE • KYC COMPLETE
                     </div>
                   </div>
@@ -399,13 +399,13 @@ export default function FarmerProfileModal({
               {/* Statutory & Financial Credentials */}
               <div style={{
                 background: '#ffffff',
-                border: '1px solid rgba(27, 56, 43, 0.08)',
+                border: '1px solid rgba(6, 78, 59, 0.10)',
                 borderRadius: '12px',
                 padding: '20px',
                 boxShadow: 'var(--shadow-sm)'
               }}>
-                <h4 style={{ margin: '0 0 16px', color: '#163326', fontSize: '1rem', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  <ShieldCheck size={18} color="#2d6a4f" />
+                <h4 style={{ margin: '0 0 16px', color: '#064E3B', fontSize: '1rem', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '8px' }}>
+                  <ShieldCheck size={18} color="#10B981" />
                   Government KYC & Banking Verification
                 </h4>
 
@@ -414,28 +414,28 @@ export default function FarmerProfileModal({
                   gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
                   gap: '14px'
                 }}>
-                  <div style={{ padding: '12px', background: '#f4f8f5', borderRadius: '8px', border: '1px solid #d5e6db' }}>
-                    <div style={{ fontSize: '0.68rem', color: '#52796f', fontWeight: 700 }}>AADHAAR VERIFICATION</div>
-                    <div style={{ fontSize: '0.85rem', fontWeight: 700, color: '#163326', marginTop: '4px' }}>Linked & Biometrically Authenticated</div>
-                    <div style={{ fontSize: '0.74rem', color: '#2d6a4f', marginTop: '2px' }}>UIDAI Status: VALID (Masked: ****4211)</div>
+                  <div style={{ padding: '12px', background: '#ECFDF5', borderRadius: '8px', border: '1px solid rgba(6, 78, 59, 0.12)' }}>
+                    <div style={{ fontSize: '0.68rem', color: '#374151', fontWeight: 700 }}>AADHAAR VERIFICATION</div>
+                    <div style={{ fontSize: '0.85rem', fontWeight: 700, color: '#064E3B', marginTop: '4px' }}>Linked & Biometrically Authenticated</div>
+                    <div style={{ fontSize: '0.74rem', color: '#10B981', marginTop: '2px' }}>UIDAI Status: VALID (Masked: ****4211)</div>
                   </div>
 
-                  <div style={{ padding: '12px', background: '#f4f8f5', borderRadius: '8px', border: '1px solid #d5e6db' }}>
-                    <div style={{ fontSize: '0.68rem', color: '#52796f', fontWeight: 700 }}>KISAN CREDIT CARD (KCC)</div>
-                    <div style={{ fontSize: '0.85rem', fontWeight: 700, color: '#163326', marginTop: '4px' }}>SBI Anand Agri Branch</div>
-                    <div style={{ fontSize: '0.74rem', color: '#2d6a4f', marginTop: '2px' }}>Approved Limit: ₹3,50,000 (Active)</div>
+                  <div style={{ padding: '12px', background: '#ECFDF5', borderRadius: '8px', border: '1px solid rgba(6, 78, 59, 0.12)' }}>
+                    <div style={{ fontSize: '0.68rem', color: '#374151', fontWeight: 700 }}>KISAN CREDIT CARD (KCC)</div>
+                    <div style={{ fontSize: '0.85rem', fontWeight: 700, color: '#064E3B', marginTop: '4px' }}>SBI Anand Agri Branch</div>
+                    <div style={{ fontSize: '0.74rem', color: '#10B981', marginTop: '2px' }}>Approved Limit: ₹3,50,000 (Active)</div>
                   </div>
 
-                  <div style={{ padding: '12px', background: '#f4f8f5', borderRadius: '8px', border: '1px solid #d5e6db' }}>
-                    <div style={{ fontSize: '0.68rem', color: '#52796f', fontWeight: 700 }}>PM-KISAN BENEFICIARY ID</div>
-                    <div style={{ fontSize: '0.85rem', fontWeight: 700, color: '#163326', marginTop: '4px' }}>{profile.pm_kisan_id || 'PMK-GJ-98224'}</div>
-                    <div style={{ fontSize: '0.74rem', color: '#2d6a4f', marginTop: '2px' }}>Direct Benefit Transfer: Active</div>
+                  <div style={{ padding: '12px', background: '#ECFDF5', borderRadius: '8px', border: '1px solid rgba(6, 78, 59, 0.12)' }}>
+                    <div style={{ fontSize: '0.68rem', color: '#374151', fontWeight: 700 }}>PM-KISAN BENEFICIARY ID</div>
+                    <div style={{ fontSize: '0.85rem', fontWeight: 700, color: '#064E3B', marginTop: '4px' }}>{profile.pm_kisan_id || 'PMK-GJ-98224'}</div>
+                    <div style={{ fontSize: '0.74rem', color: '#10B981', marginTop: '2px' }}>Direct Benefit Transfer: Active</div>
                   </div>
 
-                  <div style={{ padding: '12px', background: '#f4f8f5', borderRadius: '8px', border: '1px solid #d5e6db' }}>
-                    <div style={{ fontSize: '0.68rem', color: '#52796f', fontWeight: 700 }}>e-NAM NATIONAL MANDI REG</div>
-                    <div style={{ fontSize: '0.85rem', fontWeight: 700, color: '#163326', marginTop: '4px' }}>{profile.enam_id || 'ENAM-GJ-0429'}</div>
-                    <div style={{ fontSize: '0.74rem', color: '#2d6a4f', marginTop: '2px' }}>Inter-State Trading Permitted</div>
+                  <div style={{ padding: '12px', background: '#ECFDF5', borderRadius: '8px', border: '1px solid rgba(6, 78, 59, 0.12)' }}>
+                    <div style={{ fontSize: '0.68rem', color: '#374151', fontWeight: 700 }}>e-NAM NATIONAL MANDI REG</div>
+                    <div style={{ fontSize: '0.85rem', fontWeight: 700, color: '#064E3B', marginTop: '4px' }}>{profile.enam_id || 'ENAM-GJ-0429'}</div>
+                    <div style={{ fontSize: '0.74rem', color: '#10B981', marginTop: '2px' }}>Inter-State Trading Permitted</div>
                   </div>
                 </div>
               </div>
@@ -446,14 +446,14 @@ export default function FarmerProfileModal({
           {activeSubTab === 'farms' && (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <h4 style={{ margin: 0, color: '#163326', fontSize: '1rem', fontWeight: 700 }}>
+                <h4 style={{ margin: 0, color: '#064E3B', fontSize: '1rem', fontWeight: 700 }}>
                   Registered Farm Holdings ({farms.length})
                 </h4>
                 {onNavigate && (
                   <button
                     onClick={() => { onClose(); onNavigate('farms'); }}
                     style={{
-                      background: '#163326',
+                      background: '#064E3B',
                       color: '#ffffff',
                       border: 'none',
                       padding: '6px 14px',
@@ -476,7 +476,7 @@ export default function FarmerProfileModal({
                   key={farm.id || idx}
                   style={{
                     background: '#ffffff',
-                    border: '1px solid rgba(27, 56, 43, 0.1)',
+                    border: '1px solid rgba(6, 78, 59, 0.10)',
                     borderRadius: '12px',
                     padding: '20px',
                     boxShadow: 'var(--shadow-sm)'
@@ -485,12 +485,12 @@ export default function FarmerProfileModal({
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '10px' }}>
                     <div>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                        <h5 style={{ margin: 0, fontSize: '1.05rem', color: '#163326', fontWeight: 700 }}>
+                        <h5 style={{ margin: 0, fontSize: '1.05rem', color: '#064E3B', fontWeight: 700 }}>
                           {farm.farm_name}
                         </h5>
                         <span style={{
-                          background: '#eef4f0',
-                          color: '#2d6a4f',
+                          background: 'rgba(16, 185, 129, 0.10)',
+                          color: '#10B981',
                           padding: '2px 8px',
                           borderRadius: '6px',
                           fontSize: '0.72rem',
@@ -499,15 +499,15 @@ export default function FarmerProfileModal({
                           Plot #{idx + 1}
                         </span>
                       </div>
-                      <p style={{ margin: '4px 0 0', fontSize: '0.82rem', color: '#687c70', display: 'flex', alignItems: 'center', gap: '4px' }}>
-                        <MapPin size={13} color="#2d6a4f" />
+                      <p style={{ margin: '4px 0 0', fontSize: '0.82rem', color: '#374151', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                        <MapPin size={13} color="#10B981" />
                         {farm.location}
                       </p>
                     </div>
 
                     <div style={{ textAlign: 'right' }}>
-                      <div style={{ fontSize: '1.25rem', fontWeight: 800, color: '#163326' }}>
-                        {farm.area} <span style={{ fontSize: '0.8rem', fontWeight: 600, color: '#687c70' }}>{farm.area_unit || 'Acres'}</span>
+                      <div style={{ fontSize: '1.25rem', fontWeight: 800, color: '#064E3B' }}>
+                        {farm.area} <span style={{ fontSize: '0.8rem', fontWeight: 600, color: '#374151' }}>{farm.area_unit || 'Acres'}</span>
                       </div>
                     </div>
                   </div>
@@ -518,26 +518,26 @@ export default function FarmerProfileModal({
                     gap: '12px',
                     marginTop: '16px',
                     padding: '12px',
-                    background: '#f8f9f6',
+                    background: '#ECFDF5',
                     borderRadius: '8px',
-                    border: '1px solid rgba(27, 56, 43, 0.05)'
+                    border: '1px solid rgba(6, 78, 59, 0.05)'
                   }}>
                     <div>
-                      <span style={{ fontSize: '0.68rem', color: '#718779', fontWeight: 700, textTransform: 'uppercase' }}>Soil Classification</span>
-                      <div style={{ fontSize: '0.84rem', fontWeight: 600, color: '#163326', marginTop: '2px' }}>{farm.soil_type || 'Loamy Alluvial'}</div>
+                      <span style={{ fontSize: '0.68rem', color: '#374151', fontWeight: 700, textTransform: 'uppercase' }}>Soil Classification</span>
+                      <div style={{ fontSize: '0.84rem', fontWeight: 600, color: '#064E3B', marginTop: '2px' }}>{farm.soil_type || 'Loamy Alluvial'}</div>
                     </div>
                     <div>
-                      <span style={{ fontSize: '0.68rem', color: '#718779', fontWeight: 700, textTransform: 'uppercase' }}>Irrigation Infrastructure</span>
-                      <div style={{ fontSize: '0.84rem', fontWeight: 600, color: '#163326', marginTop: '2px' }}>{farm.irrigation_type || 'Drip & Tube-well'}</div>
+                      <span style={{ fontSize: '0.68rem', color: '#374151', fontWeight: 700, textTransform: 'uppercase' }}>Irrigation Infrastructure</span>
+                      <div style={{ fontSize: '0.84rem', fontWeight: 600, color: '#064E3B', marginTop: '2px' }}>{farm.irrigation_type || 'Drip & Tube-well'}</div>
                     </div>
                     <div>
-                      <span style={{ fontSize: '0.68rem', color: '#718779', fontWeight: 700, textTransform: 'uppercase' }}>Water Resources</span>
-                      <div style={{ fontSize: '0.84rem', fontWeight: 600, color: '#163326', marginTop: '2px' }}>{farm.water_resources || 'Borewell + Canal'}</div>
+                      <span style={{ fontSize: '0.68rem', color: '#374151', fontWeight: 700, textTransform: 'uppercase' }}>Water Resources</span>
+                      <div style={{ fontSize: '0.84rem', fontWeight: 600, color: '#064E3B', marginTop: '2px' }}>{farm.water_resources || 'Borewell + Canal'}</div>
                     </div>
                   </div>
 
                   {farm.description && (
-                    <p style={{ margin: '12px 0 0', fontSize: '0.8rem', color: '#4d6154', fontStyle: 'italic' }}>
+                    <p style={{ margin: '12px 0 0', fontSize: '0.8rem', color: '#374151', fontStyle: 'italic' }}>
                       "{farm.description}"
                     </p>
                   )}
@@ -550,14 +550,14 @@ export default function FarmerProfileModal({
           {activeSubTab === 'crops' && (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <h4 style={{ margin: 0, color: '#163326', fontSize: '1rem', fontWeight: 700 }}>
+                <h4 style={{ margin: 0, color: '#064E3B', fontSize: '1rem', fontWeight: 700 }}>
                   Active Cultivated Crops ({crops.length})
                 </h4>
                 {onNavigate && (
                   <button
                     onClick={() => { onClose(); onNavigate('farms'); }}
                     style={{
-                      background: '#163326',
+                      background: '#064E3B',
                       color: '#ffffff',
                       border: 'none',
                       padding: '6px 14px',
@@ -580,7 +580,7 @@ export default function FarmerProfileModal({
                   key={crop.id || idx}
                   style={{
                     background: '#ffffff',
-                    border: '1px solid rgba(27, 56, 43, 0.1)',
+                    border: '1px solid rgba(6, 78, 59, 0.10)',
                     borderRadius: '12px',
                     padding: '20px',
                     boxShadow: 'var(--shadow-sm)'
@@ -593,20 +593,20 @@ export default function FarmerProfileModal({
                           width: '28px',
                           height: '28px',
                           borderRadius: '8px',
-                          background: '#eef4f0',
+                          background: 'rgba(16, 185, 129, 0.10)',
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'center',
-                          color: '#2d6a4f'
+                          color: '#10B981'
                         }}>
                           <Sprout size={16} />
                         </span>
-                        <h5 style={{ margin: 0, fontSize: '1.05rem', color: '#163326', fontWeight: 700 }}>
+                        <h5 style={{ margin: 0, fontSize: '1.05rem', color: '#064E3B', fontWeight: 700 }}>
                           {crop.crop_name}
                         </h5>
                         <span style={{
-                          background: '#e8f5e9',
-                          color: '#2e7d32',
+                          background: 'rgba(16, 185, 129, 0.12)',
+                          color: '#EF4444',
                           padding: '2px 8px',
                           borderRadius: '6px',
                           fontSize: '0.72rem',
@@ -615,7 +615,7 @@ export default function FarmerProfileModal({
                           {crop.season} Season
                         </span>
                       </div>
-                      <p style={{ margin: '4px 0 0 36px', fontSize: '0.8rem', color: '#687c70' }}>
+                      <p style={{ margin: '4px 0 0 36px', fontSize: '0.8rem', color: '#374151' }}>
                         Variety: <strong>{crop.crop_variety || 'High Yield'}</strong> • Holding: {crop.farm_name || 'Main Plot'}
                       </p>
                     </div>
@@ -623,8 +623,8 @@ export default function FarmerProfileModal({
                     <div style={{ textAlign: 'right' }}>
                       <span style={{
                         display: 'inline-block',
-                        background: '#d8f3dc',
-                        color: '#1b4332',
+                        background: 'rgba(16, 185, 129, 0.12)',
+                        color: '#064E3B',
                         padding: '4px 10px',
                         borderRadius: '999px',
                         fontSize: '0.75rem',
@@ -641,24 +641,24 @@ export default function FarmerProfileModal({
                     gap: '12px',
                     marginTop: '16px',
                     padding: '12px',
-                    background: '#f8f9f6',
+                    background: '#ECFDF5',
                     borderRadius: '8px'
                   }}>
                     <div>
-                      <span style={{ fontSize: '0.68rem', color: '#718779', fontWeight: 700, textTransform: 'uppercase' }}>Cultivated Area</span>
-                      <div style={{ fontSize: '0.86rem', fontWeight: 700, color: '#163326', marginTop: '2px' }}>{crop.cultivated_area || 8.0} Acres</div>
+                      <span style={{ fontSize: '0.68rem', color: '#374151', fontWeight: 700, textTransform: 'uppercase' }}>Cultivated Area</span>
+                      <div style={{ fontSize: '0.86rem', fontWeight: 700, color: '#064E3B', marginTop: '2px' }}>{crop.cultivated_area || 8.0} Acres</div>
                     </div>
                     <div>
-                      <span style={{ fontSize: '0.68rem', color: '#718779', fontWeight: 700, textTransform: 'uppercase' }}>Sowing Date</span>
-                      <div style={{ fontSize: '0.86rem', fontWeight: 600, color: '#163326', marginTop: '2px' }}>{crop.sowing_date || '2026-11-15'}</div>
+                      <span style={{ fontSize: '0.68rem', color: '#374151', fontWeight: 700, textTransform: 'uppercase' }}>Sowing Date</span>
+                      <div style={{ fontSize: '0.86rem', fontWeight: 600, color: '#064E3B', marginTop: '2px' }}>{crop.sowing_date || '2026-11-15'}</div>
                     </div>
                     <div>
-                      <span style={{ fontSize: '0.68rem', color: '#718779', fontWeight: 700, textTransform: 'uppercase' }}>Expected Harvest</span>
-                      <div style={{ fontSize: '0.86rem', fontWeight: 600, color: '#163326', marginTop: '2px' }}>{crop.expected_harvest_date || '2027-03-25'}</div>
+                      <span style={{ fontSize: '0.68rem', color: '#374151', fontWeight: 700, textTransform: 'uppercase' }}>Expected Harvest</span>
+                      <div style={{ fontSize: '0.86rem', fontWeight: 600, color: '#064E3B', marginTop: '2px' }}>{crop.expected_harvest_date || '2027-03-25'}</div>
                     </div>
                     <div>
-                      <span style={{ fontSize: '0.68rem', color: '#718779', fontWeight: 700, textTransform: 'uppercase' }}>Target Yield</span>
-                      <div style={{ fontSize: '0.86rem', fontWeight: 700, color: '#2d6a4f', marginTop: '2px' }}>{crop.harvest_quantity} {crop.quantity_unit}</div>
+                      <span style={{ fontSize: '0.68rem', color: '#374151', fontWeight: 700, textTransform: 'uppercase' }}>Target Yield</span>
+                      <div style={{ fontSize: '0.86rem', fontWeight: 700, color: '#10B981', marginTop: '2px' }}>{crop.harvest_quantity} {crop.quantity_unit}</div>
                     </div>
                   </div>
                 </div>
@@ -671,7 +671,7 @@ export default function FarmerProfileModal({
             <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
               <div style={{
                 background: '#ffffff',
-                border: '1px solid rgba(27, 56, 43, 0.1)',
+                border: '1px solid rgba(6, 78, 59, 0.10)',
                 borderRadius: '12px',
                 padding: '20px',
                 boxShadow: 'var(--shadow-sm)'
@@ -681,7 +681,7 @@ export default function FarmerProfileModal({
                     width: '44px',
                     height: '44px',
                     borderRadius: '12px',
-                    background: '#163326',
+                    background: '#064E3B',
                     color: '#ffffff',
                     display: 'flex',
                     alignItems: 'center',
@@ -690,10 +690,10 @@ export default function FarmerProfileModal({
                     <Building2 size={22} />
                   </div>
                   <div>
-                    <h4 style={{ margin: 0, color: '#163326', fontSize: '1.1rem', fontWeight: 800 }}>
+                    <h4 style={{ margin: 0, color: '#064E3B', fontSize: '1.1rem', fontWeight: 800 }}>
                       Kisan Kalyan Agritech Producer Co.
                     </h4>
-                    <span style={{ fontSize: '0.75rem', color: '#687c70' }}>
+                    <span style={{ fontSize: '0.75rem', color: '#374151' }}>
                       Registration: <strong>FPO-2026-IND-8841</strong> • Western Agro-Climatic Zone
                     </span>
                   </div>
@@ -704,29 +704,29 @@ export default function FarmerProfileModal({
                   gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
                   gap: '12px',
                   padding: '14px',
-                  background: '#f8f9f6',
+                  background: '#ECFDF5',
                   borderRadius: '10px',
                   marginBottom: '16px'
                 }}>
                   <div>
-                    <span style={{ fontSize: '0.68rem', color: '#718779', fontWeight: 700 }}>MEMBERSHIP STATUS</span>
-                    <div style={{ fontSize: '0.88rem', fontWeight: 700, color: '#2d6a4f', marginTop: '2px' }}>Active Voting Shareholder</div>
+                    <span style={{ fontSize: '0.68rem', color: '#374151', fontWeight: 700 }}>MEMBERSHIP STATUS</span>
+                    <div style={{ fontSize: '0.88rem', fontWeight: 700, color: '#10B981', marginTop: '2px' }}>Active Voting Shareholder</div>
                   </div>
                   <div>
-                    <span style={{ fontSize: '0.68rem', color: '#718779', fontWeight: 700 }}>SHARE CAPITAL ALLOTTED</span>
-                    <div style={{ fontSize: '0.88rem', fontWeight: 700, color: '#163326', marginTop: '2px' }}>50 Equity Shares (Class A)</div>
+                    <span style={{ fontSize: '0.68rem', color: '#374151', fontWeight: 700 }}>SHARE CAPITAL ALLOTTED</span>
+                    <div style={{ fontSize: '0.88rem', fontWeight: 700, color: '#064E3B', marginTop: '2px' }}>50 Equity Shares (Class A)</div>
                   </div>
                   <div>
-                    <span style={{ fontSize: '0.68rem', color: '#718779', fontWeight: 700 }}>COLD STORAGE ALLOCATION</span>
-                    <div style={{ fontSize: '0.88rem', fontWeight: 700, color: '#163326', marginTop: '2px' }}>Slot 14B (Solar Cold Store)</div>
+                    <span style={{ fontSize: '0.68rem', color: '#374151', fontWeight: 700 }}>COLD STORAGE ALLOCATION</span>
+                    <div style={{ fontSize: '0.88rem', fontWeight: 700, color: '#064E3B', marginTop: '2px' }}>Slot 14B (Solar Cold Store)</div>
                   </div>
                   <div>
-                    <span style={{ fontSize: '0.68rem', color: '#718779', fontWeight: 700 }}>BULK FERTILIZER SUBSIDY</span>
-                    <div style={{ fontSize: '0.88rem', fontWeight: 700, color: '#2d6a4f', marginTop: '2px' }}>12% Member Discount Active</div>
+                    <span style={{ fontSize: '0.68rem', color: '#374151', fontWeight: 700 }}>BULK FERTILIZER SUBSIDY</span>
+                    <div style={{ fontSize: '0.88rem', fontWeight: 700, color: '#10B981', marginTop: '2px' }}>12% Member Discount Active</div>
                   </div>
                 </div>
 
-                <p style={{ margin: 0, fontSize: '0.82rem', color: '#4a5e52', lineHeight: 1.5 }}>
+                <p style={{ margin: 0, fontSize: '0.82rem', color: '#374151', lineHeight: 1.5 }}>
                   The FPO provides member farmers with collective bargaining for procurement, shared machinery (rotavators, seed drills, multi-crop harvesters), quality testing labs, and direct B2B institutional buyer contracts with guaranteed floor prices.
                 </p>
               </div>
@@ -736,7 +736,7 @@ export default function FarmerProfileModal({
           {/* TAB 5: SCHEMES & BADGES */}
           {activeSubTab === 'schemes' && (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
-              <h4 style={{ margin: 0, color: '#163326', fontSize: '1rem', fontWeight: 700 }}>
+              <h4 style={{ margin: 0, color: '#064E3B', fontSize: '1rem', fontWeight: 700 }}>
                 Enrolled Agricultural Schemes & Certifications
               </h4>
 
@@ -781,7 +781,7 @@ export default function FarmerProfileModal({
                   key={idx}
                   style={{
                     background: '#ffffff',
-                    border: '1px solid rgba(27, 56, 43, 0.08)',
+                    border: '1px solid rgba(6, 78, 59, 0.10)',
                     borderRadius: '10px',
                     padding: '16px',
                     display: 'flex',
@@ -793,12 +793,12 @@ export default function FarmerProfileModal({
                 >
                   <div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                      <h5 style={{ margin: 0, fontSize: '0.92rem', color: '#163326', fontWeight: 700 }}>
+                      <h5 style={{ margin: 0, fontSize: '0.92rem', color: '#064E3B', fontWeight: 700 }}>
                         {scheme.title}
                       </h5>
                       <span style={{
-                        background: '#eef4f0',
-                        color: '#2d6a4f',
+                        background: 'rgba(16, 185, 129, 0.10)',
+                        color: '#10B981',
                         fontSize: '0.7rem',
                         fontWeight: 700,
                         padding: '2px 8px',
@@ -807,14 +807,14 @@ export default function FarmerProfileModal({
                         {scheme.badge}
                       </span>
                     </div>
-                    <p style={{ margin: '4px 0 0', fontSize: '0.78rem', color: '#687c70' }}>
+                    <p style={{ margin: '4px 0 0', fontSize: '0.78rem', color: '#374151' }}>
                       ID: <strong>{scheme.id}</strong> • {scheme.desc}
                     </p>
                   </div>
                   <div style={{
                     fontSize: '0.78rem',
                     fontWeight: 700,
-                    color: '#2d6a4f',
+                    color: '#10B981',
                     whiteSpace: 'nowrap'
                   }}>
                     {scheme.status}
@@ -829,7 +829,7 @@ export default function FarmerProfileModal({
             <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
               <div style={{
                 background: '#ffffff',
-                border: '1px solid rgba(27, 56, 43, 0.08)',
+                border: '1px solid rgba(6, 78, 59, 0.10)',
                 borderRadius: '12px',
                 padding: '24px',
                 boxShadow: 'var(--shadow-sm)'
@@ -840,31 +840,31 @@ export default function FarmerProfileModal({
                       width: '40px',
                       height: '40px',
                       borderRadius: '10px',
-                      background: '#eef4f0',
+                      background: 'rgba(16, 185, 129, 0.10)',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
-                      color: '#163326'
+                      color: '#064E3B'
                     }}>
                       <Languages size={22} />
                     </div>
                     <div>
-                      <h4 style={{ margin: 0, color: '#163326', fontSize: '1.05rem', fontWeight: 800 }}>
+                      <h4 style={{ margin: 0, color: '#064E3B', fontSize: '1.05rem', fontWeight: 800 }}>
                         {t('profile.languagePrefTitle', 'Select Your Preferred Regional Language')}
                       </h4>
-                      <p style={{ margin: '3px 0 0', fontSize: '0.78rem', color: '#657a6e' }}>
+                      <p style={{ margin: '3px 0 0', fontSize: '0.78rem', color: '#374151' }}>
                         {t('profile.languagePrefDesc', 'AgriWise adapts all advisory, weather, market reports, and AI assistance to your native language.')}
                       </p>
                     </div>
                   </div>
 
                   <div style={{
-                    background: '#edf5f0',
-                    border: '1px solid rgba(45, 106, 79, 0.2)',
+                    background: 'rgba(16, 185, 129, 0.08)',
+                    border: '1px solid rgba(217, 119, 6, 0.2)',
                     padding: '6px 14px',
                     borderRadius: '999px',
                     fontSize: '0.8rem',
-                    color: '#2d6a4f',
+                    color: '#10B981',
                     fontWeight: 700
                   }}>
                     Active: <strong>{currentLanguageObj.nativeName} ({currentLanguageObj.name})</strong>
@@ -873,7 +873,7 @@ export default function FarmerProfileModal({
 
                 {/* Farmer Greeting Banner */}
                 <div style={{
-                  background: 'linear-gradient(135deg, #163326 0%, #234938 100%)',
+                  background: 'linear-gradient(135deg, #064E3B 0%, #046A4E 100%)',
                   borderRadius: '12px',
                   padding: '16px 20px',
                   color: '#ffffff',
@@ -881,7 +881,7 @@ export default function FarmerProfileModal({
                   alignItems: 'center',
                   justifyContent: 'space-between',
                   marginBottom: '16px',
-                  boxShadow: '0 4px 14px rgba(22, 51, 38, 0.15)'
+                  boxShadow: '0 4px 14px rgba(6, 78, 59, 0.15)'
                 }}>
                   <div>
                     <div style={{ fontSize: '1.15rem', fontWeight: 800, letterSpacing: '-0.01em' }}>
@@ -910,7 +910,7 @@ export default function FarmerProfileModal({
                     background: '#edf7ed',
                     border: '1px solid #b7e4c7',
                     borderRadius: '8px',
-                    color: '#2d6a4f',
+                    color: '#10B981',
                     fontSize: '0.82rem',
                     fontWeight: 700,
                     display: 'flex',
@@ -931,14 +931,14 @@ export default function FarmerProfileModal({
         <div style={{
           padding: '16px 28px',
           background: '#ffffff',
-          borderTop: '1px solid rgba(27, 56, 43, 0.08)',
+          borderTop: '1px solid rgba(6, 78, 59, 0.10)',
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
           flexWrap: 'wrap',
           gap: '12px'
         }}>
-          <div style={{ fontSize: '0.76rem', color: '#718779' }}>
+          <div style={{ fontSize: '0.76rem', color: '#374151' }}>
             Agri-Wise Registered Farmer ID: <strong>{profile.farmer_id || 'KID-2026-GJ-0002'}</strong>
           </div>
 
@@ -948,8 +948,8 @@ export default function FarmerProfileModal({
                 onClick={() => { onClose(); onNavigate('listings'); }}
                 style={{
                   background: 'transparent',
-                  color: '#163326',
-                  border: '1px solid rgba(27, 56, 43, 0.2)',
+                  color: '#064E3B',
+                  border: '1px solid rgba(6, 78, 59, 0.18)',
                   padding: '8px 16px',
                   borderRadius: '8px',
                   fontSize: '0.82rem',
@@ -963,7 +963,7 @@ export default function FarmerProfileModal({
             <button
               onClick={onClose}
               style={{
-                background: '#163326',
+                background: '#064E3B',
                 color: '#ffffff',
                 border: 'none',
                 padding: '8px 20px',
@@ -971,7 +971,7 @@ export default function FarmerProfileModal({
                 fontSize: '0.82rem',
                 fontWeight: 700,
                 cursor: 'pointer',
-                boxShadow: '0 2px 8px rgba(22, 51, 38, 0.2)'
+                boxShadow: '0 2px 8px rgba(30, 27, 24, 0.2)'
               }}
             >
               Done

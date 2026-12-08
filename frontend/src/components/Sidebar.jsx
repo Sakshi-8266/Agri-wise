@@ -32,12 +32,12 @@ export default function Sidebar({
       top: 0,
       left: 0,
       bottom: 0,
-      background: '#ffffff',
-      borderRight: '1px solid rgba(18, 53, 36, 0.08)',
+      background: '#064E3B',
+      borderRight: '1px solid rgba(255, 255, 255, 0.08)',
       display: 'flex',
       flexDirection: 'column',
       zIndex: 100,
-      boxShadow: '2px 0 16px rgba(18, 53, 36, 0.03)',
+      boxShadow: '4px 0 20px rgba(0, 0, 0, 0.25)',
       overflow: 'hidden'
     }}>
       {/* Brand Header with Custom Agricultural AI Logo */}
@@ -49,11 +49,11 @@ export default function Sidebar({
           alignItems: 'center',
           gap: '12px',
           cursor: 'pointer',
-          borderBottom: '1px solid rgba(18, 53, 36, 0.06)',
+          borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
           flexShrink: 0
         }}
       >
-        <CustomAgriLogo size={36} variant="full" />
+        <CustomAgriLogo size={36} variant="full" inverted={true} />
       </div>
 
       {/* Navigation Sections Grouped Functionally */}
@@ -79,7 +79,7 @@ export default function Sidebar({
                 fontSize: '0.62rem',
                 fontWeight: 800,
                 letterSpacing: '0.12em',
-                color: '#6c8577',
+                color: '#A8A29E',
                 textTransform: 'uppercase',
                 padding: '6px 12px 4px',
                 display: 'flex',
@@ -89,7 +89,7 @@ export default function Sidebar({
                 <span>{group.group}</span>
                 <span style={{ 
                   height: '1px', 
-                  background: 'rgba(18, 53, 36, 0.08)', 
+                  background: 'rgba(255, 255, 255, 0.10)', 
                   flex: 1, 
                   marginLeft: '8px' 
                 }} />
@@ -111,32 +111,32 @@ export default function Sidebar({
                     padding: '9px 12px',
                     borderRadius: '9px',
                     border: 'none',
-                    borderLeft: isActive ? '3px solid #f59e0b' : '3px solid transparent',
-                    background: isActive ? '#123524' : 'transparent',
-                    color: isActive ? '#ffffff' : '#3d5246',
+                    borderLeft: isActive ? '3px solid #10B981' : '3px solid transparent',
+                    background: isActive ? 'rgba(16, 185, 129, 0.22)' : 'transparent',
+                    color: isActive ? '#FFFFFF' : '#D1FAE5',
                     fontSize: '0.83rem',
                     fontWeight: isActive ? 700 : 500,
                     textAlign: 'left',
                     cursor: 'pointer',
                     transition: 'all 0.16s ease',
-                    boxShadow: isActive ? '0 2px 8px rgba(18, 53, 36, 0.18)' : 'none',
+                    boxShadow: isActive ? '0 2px 10px rgba(0, 0, 0, 0.3)' : 'none',
                     flexShrink: 0
                   }}
                   onMouseEnter={(e) => {
                     if (!isActive) {
-                      e.currentTarget.style.background = '#edf5f0';
-                      e.currentTarget.style.color = '#123524';
+                      e.currentTarget.style.background = 'rgba(255, 255, 255, 0.08)';
+                      e.currentTarget.style.color = '#FFFFFF';
                     }
                   }}
                   onMouseLeave={(e) => {
                     if (!isActive) {
                       e.currentTarget.style.background = 'transparent';
-                      e.currentTarget.style.color = '#3d5246';
+                      e.currentTarget.style.color = '#D1FAE5';
                     }
                   }}
                 >
                   <span style={{
-                    color: isActive ? '#f59e0b' : '#6b8275',
+                    color: isActive ? '#A7F3D0' : '#6EE7B7',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
@@ -153,7 +153,7 @@ export default function Sidebar({
                     {tab.label}
                   </span>
                   {isActive && (
-                    <ChevronRight size={14} color="#f59e0b" style={{ opacity: 0.9 }} />
+                    <ChevronRight size={14} color="#A7F3D0" style={{ opacity: 0.95 }} />
                   )}
                 </button>
               );
@@ -165,12 +165,12 @@ export default function Sidebar({
       {/* Pinned Bottom Footer: Language Toggle + User Profile */}
       <div style={{
         flexShrink: 0,
-        borderTop: '1px solid rgba(18, 53, 36, 0.08)',
-        background: '#fafcf9'
+        borderTop: '1px solid rgba(255, 255, 255, 0.08)',
+        background: '#043D2E'
       }}>
         {/* Clean 2-Way Language Toggle (English & Hindi) */}
         <div style={{ padding: '10px 12px 6px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-          <span style={{ fontSize: '0.72rem', color: '#576c60', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+          <span style={{ fontSize: '0.72rem', color: '#A7F3D0', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
             {t('common.language', 'Language')}
           </span>
           <LanguageSelector variant="toggle" />
@@ -199,14 +199,14 @@ export default function Sidebar({
                 flex: 1
               }}
               title={onOpenProfile ? "Click to view full farmer profile details" : undefined}
-              onMouseEnter={(e) => { if (onOpenProfile) e.currentTarget.style.background = '#eef4f0'; }}
+              onMouseEnter={(e) => { if (onOpenProfile) e.currentTarget.style.background = 'rgba(255, 255, 255, 0.06)'; }}
               onMouseLeave={(e) => { if (onOpenProfile) e.currentTarget.style.background = 'transparent'; }}
             >
               <div style={{
                 width: '32px',
                 height: '32px',
                 borderRadius: '50%',
-                background: '#123524',
+                background: '#10B981',
                 color: '#ffffff',
                 display: 'flex',
                 alignItems: 'center',
@@ -214,7 +214,7 @@ export default function Sidebar({
                 fontSize: '0.82rem',
                 fontWeight: 700,
                 flexShrink: 0,
-                border: '1px solid #10b981'
+                border: '1px solid #F59E0B'
               }}>
                 {currentUser.name ? currentUser.name[0] : 'U'}
               </div>
@@ -222,7 +222,7 @@ export default function Sidebar({
                 <div style={{
                   fontSize: '0.8rem',
                   fontWeight: 700,
-                  color: '#123524',
+                  color: '#ECFDF5',
                   whiteSpace: 'nowrap',
                   overflow: 'hidden',
                   textOverflow: 'ellipsis'
@@ -231,7 +231,7 @@ export default function Sidebar({
                 </div>
                 <div style={{
                   fontSize: '0.66rem',
-                  color: '#10b981',
+                  color: '#F59E0B',
                   fontWeight: 800,
                   textTransform: 'uppercase',
                   letterSpacing: '0.04em'
@@ -241,7 +241,7 @@ export default function Sidebar({
               </div>
             </div>
           ) : (
-            <div style={{ fontSize: '0.76rem', color: '#718779', fontWeight: 600 }}>
+            <div style={{ fontSize: '0.76rem', color: '#A7F3D0', fontWeight: 600 }}>
               Guest Session
             </div>
           )}
@@ -253,7 +253,7 @@ export default function Sidebar({
               style={{
                 background: 'transparent',
                 border: 'none',
-                color: '#82968a',
+                color: '#A7F3D0',
                 cursor: 'pointer',
                 padding: '6px',
                 borderRadius: '6px',
@@ -264,11 +264,11 @@ export default function Sidebar({
                 flexShrink: 0
               }}
               onMouseEnter={(e) => {
-                e.currentTarget.style.color = '#a83838';
-                e.currentTarget.style.background = '#fdeded';
+                e.currentTarget.style.color = '#F87171';
+                e.currentTarget.style.background = 'rgba(239, 68, 68, 0.15)';
               }}
               onMouseLeave={(e) => {
-                e.currentTarget.style.color = '#82968a';
+                e.currentTarget.style.color = '#A7F3D0';
                 e.currentTarget.style.background = 'transparent';
               }}
             >

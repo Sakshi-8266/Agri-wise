@@ -13,9 +13,9 @@ services:
         value: sqlite:///./agriwise.db
       - key: ALLOWED_ORIGINS
         value: http://localhost:5173,https://*.vercel.app
-      - key: ELEVENLABS_API_KEY
+      - key: GEMINI_API_KEY
         sync: false
-      - key: ELEVENLABS_AGENT_ID
+      - key: SARVAM_API_KEY
         sync: false
-      - key: ELEVENLABS_VOICE_ID
-        value: 21m00Tcm4TlvDq8ikWAM
+      - key: SARVAM_VOICE_SPEAKER
+        value: shubh

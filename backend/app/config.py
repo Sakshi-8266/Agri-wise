@@ -63,10 +63,11 @@ class Settings(BaseModel):
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 60 * 24 * 7  # 7 days
     DATABASE_URL: str = get_database_url()
 
-    # ElevenLabs Conversational AI & Voice Agent Settings
-    ELEVENLABS_API_KEY: str = os.getenv("ELEVENLABS_API_KEY", "elevenlabs_agriwise_voice_agent_key_ready")
-    ELEVENLABS_AGENT_ID: str = os.getenv("ELEVENLABS_AGENT_ID", "agent_agriwise_rakshak_multilingual")
-    ELEVENLABS_VOICE_ID: str = os.getenv("ELEVENLABS_VOICE_ID", "21m00Tcm4TlvDq8ikWAM")  # Rachel / Multilingual v2
+    # Generative AI & Multilingual Voice Settings (Google Gemini & Sarvam AI)
+    GEMINI_API_KEY: str = os.getenv("GEMINI_API_KEY", "")
+    GEMINI_MODEL: str = os.getenv("GEMINI_MODEL", "gemini-2.0-flash")
+    SARVAM_API_KEY: str = os.getenv("SARVAM_API_KEY", "")
+    SARVAM_VOICE_SPEAKER: str = os.getenv("SARVAM_VOICE_SPEAKER", "shubh")
 
     ALLOWED_ORIGINS: list[str] = get_allowed_origins()
 

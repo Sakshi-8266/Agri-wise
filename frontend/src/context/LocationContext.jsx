@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useState, useEffect, useMemo } from 'react';
+import { latLonToPoliticalMapCoords } from '../data/indiaPoliticalMapData';
 
 /**
  * Comprehensive Pan-India Agricultural Cities & Mandi Hubs Database
@@ -81,7 +82,43 @@ export const INDIAN_CITIES_DATABASE = [
 
   // Odisha
   { city: 'Bhubaneswar', state: 'Odisha', district: 'Khurda', agroZone: 'East Coast Coastal Plain', latitude: 20.2961, longitude: 85.8245, mandiHub: 'Unit-1 Central Haat Market', majorCrops: ['Paddy', 'Pulses', 'Oilseeds', 'Vegetables'] },
-  { city: 'Sambalpur', state: 'Odisha', district: 'Sambalpur', agroZone: 'Western Undulating Agro-Zone', latitude: 21.4669, longitude: 83.9812, mandiHub: 'Khetrajpur RMC Mandi', majorCrops: ['Paddy (Hirakud Command)', 'Vegetables'] }
+  { city: 'Sambalpur', state: 'Odisha', district: 'Sambalpur', agroZone: 'Western Undulating Agro-Zone', latitude: 21.4669, longitude: 83.9812, mandiHub: 'Khetrajpur RMC Mandi', majorCrops: ['Paddy (Hirakud Command)', 'Vegetables'] },
+
+  // Delhi & NCR
+  { city: 'Delhi', state: 'Delhi', district: 'North Delhi', agroZone: 'Trans-Gangetic Plain', latitude: 28.6139, longitude: 77.2090, mandiHub: "Azadpur Terminal Mandi (Asia's Largest)", majorCrops: ['Wheat', 'Vegetables', 'Flowers', 'Mustard'] },
+
+  // Jammu & Kashmir & Ladakh
+  { city: 'Srinagar', state: 'Jammu & Kashmir', district: 'Srinagar', agroZone: 'Western Himalayan Temperate Zone', latitude: 34.0837, longitude: 74.7973, mandiHub: 'Parimpora Fruit & Grain Mandi Srinagar', majorCrops: ['Apple (Royal Delicious)', 'Walnut', 'Almond', 'Saffron'] },
+  { city: 'Jammu', state: 'Jammu & Kashmir', district: 'Jammu', agroZone: 'Sub-Himalayan Low Hills', latitude: 32.7266, longitude: 74.8570, mandiHub: 'Narwal Fruit & Grain Mandi Jammu', majorCrops: ['Basmati Rice (RS Pura)', 'Wheat', 'Maize'] },
+  { city: 'Leh', state: 'Ladakh', district: 'Leh', agroZone: 'Cold Arid High Altitude Desert', latitude: 34.1526, longitude: 77.5771, mandiHub: 'Leh Agriculture Produce Yard', majorCrops: ['Sea Buckthorn (Leh Berry)', 'Barley (Grim)', 'Apricot'] },
+
+  // Himachal Pradesh & Uttarakhand
+  { city: 'Shimla', state: 'Himachal Pradesh', district: 'Shimla', agroZone: 'Mid-Himalayan Wet Temperate Zone', latitude: 31.1048, longitude: 77.1734, mandiHub: 'Dhalli Fruit & Vegetable Mandi Shimla', majorCrops: ['Apple', 'Potato Seed', 'Barley', 'Cherry'] },
+  { city: 'Dehradun', state: 'Uttarakhand', district: 'Dehradun', agroZone: 'Sub-Himalayan Tarai-Bhabar Zone', latitude: 30.3165, longitude: 78.0322, mandiHub: 'Niranjanpur Mandi Dehradun', majorCrops: ['Dehraduni Basmati Rice', 'Litchi', 'Sugarcane', 'Maize'] },
+
+  // Central & Eastern Plateau (Chhattisgarh, Jharkhand)
+  { city: 'Raipur', state: 'Chhattisgarh', district: 'Raipur', agroZone: 'Chhattisgarh Plains (Rice Bowl)', latitude: 21.2514, longitude: 81.6296, mandiHub: 'Pandri Krishi Upaj Mandi Raipur', majorCrops: ['Paddy', 'Soybean', 'Maize', 'Gram'] },
+  { city: 'Ranchi', state: 'Jharkhand', district: 'Ranchi', agroZone: 'Central & North-Eastern Plateau', latitude: 23.3441, longitude: 85.3096, mandiHub: 'Pandra Krishi Bazar Ranchi', majorCrops: ['Paddy', 'Off-season Vegetables', 'Pulses', 'Mustard'] },
+
+  // Goa
+  { city: 'Panaji', state: 'Goa', district: 'North Goa', agroZone: 'West Coast Coastal Humid Belt', latitude: 15.4909, longitude: 73.8278, mandiHub: 'Panaji Municipal Wholesale Market', majorCrops: ['Cashew', 'Coconut', 'Arecanut', 'Paddy'] },
+
+  // Northeast States (Assam, Meghalaya, Tripura, Manipur, Mizoram, Nagaland, Arunachal, Sikkim)
+  { city: 'Guwahati', state: 'Assam', district: 'Kamrup Metro', agroZone: 'Lower Brahmaputra Valley Zone', latitude: 26.1445, longitude: 91.7362, mandiHub: 'Pamohi Agricultural Mandi Guwahati', majorCrops: ['Assam CTC Tea', 'Aman Rice', 'Jute', 'Ginger'] },
+  { city: 'Shillong', state: 'Meghalaya', district: 'East Khasi Hills', agroZone: 'Highland Sub-Tropical Belt', latitude: 25.5788, longitude: 91.8933, mandiHub: 'Iewduh (Bara Bazar) Shillong', majorCrops: ['Lakadong Turmeric', 'Ginger', 'Pineapple', 'Arecanut'] },
+  { city: 'Agartala', state: 'Tripura', district: 'West Tripura', agroZone: 'Humid Eastern Hill Agro-Zone', latitude: 23.8315, longitude: 91.2868, mandiHub: 'Battala Market Agartala', majorCrops: ['Natural Rubber', 'Paddy', 'Jute', 'Jackfruit'] },
+  { city: 'Imphal', state: 'Manipur', district: 'Imphal West', agroZone: 'Sub-Tropical Eastern Basin', latitude: 24.8170, longitude: 93.9368, mandiHub: 'Khwairamband Mandi Imphal', majorCrops: ['Chak-hao (Black Aromatic Rice)', 'Paddy', 'Maize'] },
+  { city: 'Aizawl', state: 'Mizoram', district: 'Aizawl', agroZone: 'Eastern Lushai Hills Zone', latitude: 23.7271, longitude: 92.7176, mandiHub: 'Bara Bazar Aizawl', majorCrops: ['Mizo Chilli (Bird Eye)', 'Ginger', 'Turmeric', 'Passion Fruit'] },
+  { city: 'Kohima', state: 'Nagaland', district: 'Kohima', agroZone: 'Sub-Humid Eastern Hill Zone', latitude: 25.6751, longitude: 94.1086, mandiHub: 'Kohima Central Market', majorCrops: ['Naga King Chilli (Bhut Jolokia)', 'Cardamom', 'Paddy', 'Maize'] },
+  { city: 'Itanagar', state: 'Arunachal Pradesh', district: 'Papum Pare', agroZone: 'Eastern Himalayan Montane Belt', latitude: 27.0844, longitude: 93.6053, mandiHub: 'Naharlagun APMC Market', majorCrops: ['Organic Kiwi', 'Mandarin Orange', 'Large Cardamom', 'Ginger'] },
+  { city: 'Gangtok', state: 'Sikkim', district: 'East Sikkim', agroZone: '100% Certified Organic Himalayan Zone', latitude: 27.3389, longitude: 88.6065, mandiHub: 'Lall Market Gangtok', majorCrops: ['Large Cardamom', 'Ginger', 'Sikkim Mandarin', 'Buckwheat'] },
+
+  // Union Territories
+  { city: 'Chandigarh', state: 'Chandigarh', district: 'Chandigarh', agroZone: 'Trans-Gangetic Plain', latitude: 30.7333, longitude: 76.7794, mandiHub: 'Sector 26 Grain & Vegetable Market', majorCrops: ['Wheat', 'Basmati Paddy', 'Horticulture'] },
+  { city: 'Puducherry', state: 'Puducherry', district: 'Puducherry', agroZone: 'East Coast Coastal Alluvium', latitude: 11.9416, longitude: 79.8083, mandiHub: 'Puducherry Uzhavar Sandhai', majorCrops: ['Paddy', 'Sugarcane', 'Coconut', 'Groundnut'] },
+  { city: 'Port Blair', state: 'Andaman & Nicobar', district: 'South Andaman', agroZone: 'Island Tropical Rainforest Belt', latitude: 11.6234, longitude: 92.7265, mandiHub: 'Aberdeen Bazaar Wholesale Yard', majorCrops: ['Coconut', 'Arecanut', 'Black Pepper', 'Nutmeg'] },
+  { city: 'Kavaratti', state: 'Lakshadweep', district: 'Lakshadweep', agroZone: 'Coral Atoll Coastal Zone', latitude: 10.5667, longitude: 72.6417, mandiHub: 'Kavaratti Produce Depot', majorCrops: ['Coconut', 'Copra', 'Fish Meal'] },
+  { city: 'Daman', state: 'Dadra and Nagar Haveli and Daman and Diu', district: 'Daman', agroZone: 'West Coast Coastal Alluvium', latitude: 20.3974, longitude: 72.8328, mandiHub: 'Daman APMC Market Yard', majorCrops: ['Paddy', 'Ragi', 'Mango', 'Chikoo'] }
 ];
 
 export const INDIAN_AGRI_REGIONS = INDIAN_CITIES_DATABASE;
@@ -90,23 +127,10 @@ export const INDIAN_AGRI_REGIONS = INDIAN_CITIES_DATABASE;
 export const INDIAN_STATES = Array.from(new Set(INDIAN_CITIES_DATABASE.map(c => c.state))).sort();
 
 /**
- * Projects real GPS coordinates (Latitude/Longitude) onto the SVG India Map ViewBox (0 0 420 440)
+ * Projects real GPS coordinates (Latitude/Longitude) onto the SVG India Map ViewBox
  */
 export function latLonToMapCoords(lat, lon) {
-  // Bounding box for India
-  const minLat = 8.0;
-  const maxLat = 36.0;
-  const minLon = 68.0;
-  const maxLon = 97.0;
-
-  const clampLat = Math.max(minLat, Math.min(maxLat, lat));
-  const clampLon = Math.max(minLon, Math.min(maxLon, lon));
-
-  // Map to SVG coordinates: width 420, height 440
-  const x = Math.round(((clampLon - minLon) / (maxLon - minLon)) * 320 + 48);
-  const y = Math.round(((maxLat - clampLat) / (maxLat - minLat)) * 360 + 36);
-
-  return { x, y };
+  return latLonToPoliticalMapCoords(lat, lon);
 }
 
 const LocationContext = createContext();

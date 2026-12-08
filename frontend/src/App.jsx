@@ -16,7 +16,6 @@ import BuyerOrdersView from './components/BuyerOrdersView';
 import FpoDashboard from './components/FpoDashboard';
 import AdminDashboard from './components/AdminDashboard';
 import DeliveryDashboard from './components/DeliveryDashboard';
-import RecommendationsView from './components/RecommendationsView';
 import CreateProductView from './components/CreateProductView';
 import AuthModal from './components/AuthModal';
 import ErrorBoundary from './components/ErrorBoundary';
@@ -52,11 +51,13 @@ export default function App() {
     }
   }, [theme]);
 
-  // Open auth modal if activeTab is 'login'
+  // Open auth modal if activeTab is 'login', or redirect deprecated tab
   useEffect(() => {
     if (activeTab === 'login') {
       setShowAuthModal(true);
       setActiveTab(currentUser ? 'overview' : 'landing');
+    } else if (activeTab === 'recommendations') {
+      setActiveTab('overview');
     }
   }, [activeTab, currentUser]);
 
@@ -112,7 +113,6 @@ export default function App() {
         {
           group: t('nav.groupDecision', 'Decision Intelligence'),
           items: [
-            { id: 'recommendations', label: t('nav.recommendations', 'Smart Recommendations'), icon: <Sparkles size={16} /> },
             { id: 'crops-recommend', label: t('nav.cropsRecommend', 'Crop Advisory'), icon: <Sprout size={16} /> },
             { id: 'disease', label: t('nav.disease', 'Disease Scanner'), icon: <Camera size={16} /> },
             { id: 'weather', label: t('nav.weather', 'Weather & Soil'), icon: <CloudSun size={16} /> },
@@ -190,7 +190,7 @@ export default function App() {
   return (
     <ToastProvider>
       {isLanding ? (
-        <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', background: '#f8faf7' }}>
+        <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', background: '#ECFDF5' }}>
           {/* Landing Top Navbar */}
           <Navbar 
             isLanding={true}
@@ -214,16 +214,16 @@ export default function App() {
 
           {/* Platform Footer */}
           <footer style={{
-            borderTop: '1px solid rgba(18, 53, 36, 0.08)',
+            borderTop: '1px solid rgba(6, 78, 59, 0.10)',
             padding: '24px',
             textAlign: 'center',
             fontSize: '0.8rem',
-            color: '#657e70',
+            color: '#374151',
             background: '#ffffff'
           }}>
             <div style={{ maxWidth: '1200px', margin: '0 auto', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px' }}>
               <div>
-                <strong style={{ color: '#123524' }}>agriwise FIELD DESK</strong> • Smart Agriculture, Farm Records & Market Intelligence
+                <strong style={{ color: '#064E3B' }}>agriwise FIELD DESK</strong> • Smart Agriculture, Farm Records & Market Intelligence
               </div>
               <div>
                 Enterprise Agricultural Intelligence Platform
@@ -233,7 +233,7 @@ export default function App() {
         </div>
       ) : (
         /* Logged-in App Layout: Dedicated Sidebar Navigation on the Left */
-        <div style={{ display: 'flex', minHeight: '100vh', width: '100%', maxWidth: '100vw', overflowX: 'hidden', background: '#f8faf7' }}>
+        <div style={{ display: 'flex', minHeight: '100vh', width: '100%', maxWidth: '100vw', overflowX: 'hidden', background: '#ECFDF5' }}>
           {/* Sidebar Navigation */}
           <Sidebar 
             currentUser={currentUser}
@@ -272,9 +272,8 @@ export default function App() {
             <main style={{ flex: 1, padding: '20px 24px 60px', width: '100%', maxWidth: '1440px', boxSizing: 'border-box', margin: '0 auto' }}>
               <ErrorBoundary>
                 {activeTab === 'overview' && <FarmerDashboard onNavigate={setActiveTab} />}
-                {activeTab === 'recommendations' && <RecommendationsView onNavigate={setActiveTab} />}
-                {activeTab === 'farms' && <FarmManagement />}
                 {activeTab === 'crops-recommend' && <CropRecommendationView />}
+                {activeTab === 'farms' && <FarmManagement />}
                 {activeTab === 'disease' && <DiseaseScannerView />}
                 {activeTab === 'weather' && <WeatherCenterView />}
                 {activeTab === 'assistant' && <AgronomyAssistantView />}
@@ -293,20 +292,20 @@ export default function App() {
             </main>
 
             <footer style={{
-              borderTop: '1px solid rgba(18, 53, 36, 0.08)',
+              borderTop: '1px solid rgba(6, 78, 59, 0.10)',
               padding: '16px 32px',
               fontSize: '0.78rem',
-              color: '#657e70',
+              color: '#374151',
               background: '#ffffff',
               display: 'flex',
               justifyContent: 'space-between',
               alignItems: 'center'
             }}>
               <div>
-                <strong style={{ color: '#123524' }}>agriwise FIELD DESK</strong> • Real-time Agronomy & Telemetry Network
+                <strong style={{ color: '#064E3B' }}>agriwise FIELD DESK</strong> • Real-time Agronomy & Telemetry Network
               </div>
-              <div style={{ color: '#7e9688' }}>
-                Role: <strong>{currentRole}</strong> • Session Active
+              <div style={{ color: '#78716C' }}>
+                Role: <strong style={{ color: '#10B981' }}>{currentRole}</strong> • Session Active
               </div>
             </footer>
           </div>

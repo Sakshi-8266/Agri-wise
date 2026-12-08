@@ -1,12 +1,12 @@
 import json
 from typing import Optional
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, UploadFile, File, Form
 from sqlalchemy.orm import Session
 from ..database import get_db
 from ..models import ChatConversation, ChatMessage, User
 from ..schemas import ChatQueryRequest, ChatQueryResponse
 from ..services.rag_assistant import rag_service
-from ..services.elevenlabs_service import elevenlabs_service
+from ..services.voice_service import voice_service
 from ..auth import get_current_user, get_optional_current_user
 
 router = APIRouter(prefix="/assistant", tags=["AI Farmer Assistant (RAG)"])
@@ -53,9 +53,33 @@ def chat_with_assistant(
         crops = db.query(CropRecord).filter(CropRecord.farm_id.in_(farm_ids)).all() if farm_ids else []
         crop_names = [f"{c.crop_name} (Variety: {c.crop_variety or 'Standard'}, Stage: {c.growth_stage}, Season: {c.season})" for c in crops]
         farmer_context = f"Farmer: {current_user.name}. Farms: {'; '.join(farm_names)}. Active Crops: {'; '.join(crop_names)}."
+    elif req.active_crops:
+        farmer_context = f"Active Crops: {', '.join(req.active_crops)}."
 
-    # RAG Search and generate with farmer context
-    rag_result = rag_service.search_and_generate(req.message, farmer_context=farmer_context)
+    # Build recent conversation history for follow-up context
+    conv_history = list(req.history or [])
+    if conv and not conv_history:
+        recent_msgs = db.query(ChatMessage).filter(
+            ChatMessage.conversation_id == conv.id
+        ).order_by(ChatMessage.created_at.desc()).limit(6).all()
+        conv_history = [
+            {"sender_role": m.sender_role, "content": m.content}
+            for m in reversed(recent_msgs)
+            if m.content != req.message
+        ]
+
+    # RAG Search and generate with full farmer, location, language & history context
+    rag_result = rag_service.search_and_generate(
+        req.message,
+        farmer_context=farmer_context,
+        location_name=req.location,
+        latitude=req.latitude,
+        longitude=req.longitude,
+        language=req.language,
+        history=conv_history,
+        llm_provider=req.llm_provider,
+        llm_api_key=req.llm_api_key,
+    )
 
     # Save assistant message with sources if conversation exists
     if conv:
@@ -74,6 +98,11 @@ def chat_with_assistant(
         "sources": rag_result["sources"],
         "disclaimer": rag_result["disclaimer"]
     }
+
+@router.get("/status")
+def get_assistant_status():
+    """Returns whether a live Generative LLM (Gemini/Groq/OpenAI/OpenRouter/Ollama) is active."""
+    return rag_service.get_llm_status()
 
 @router.get("/conversations")
 def get_user_conversations(current_user: User = Depends(get_current_user), db: Session = Depends(get_db)):
@@ -134,45 +163,59 @@ def clear_all_user_conversations(
         db.commit()
     return {"success": True}
 
-# --- ElevenLabs Conversational Voice Agent Endpoints ---
+# --- Gemini & Sarvam AI Multilingual Voice Assistant Endpoints ---
 
-@router.get("/elevenlabs/config")
-def get_elevenlabs_config():
-    """Returns safe connection state and setup instructions for ElevenLabs Voice Agent."""
-    return elevenlabs_service.get_config()
+@router.get("/voice/config")
+def get_voice_config():
+    """Returns safe readiness status for Gemini AI and Sarvam AI Voice services."""
+    return voice_service.get_config()
 
-@router.get("/elevenlabs/signed-url")
-def get_elevenlabs_signed_url(agent_id: Optional[str] = None):
-    """
-    Secure backend integration using ElevenLabs API and Agent ID through environment variables.
-    Never exposes API keys on the frontend.
-    """
-    return elevenlabs_service.get_signed_url(agent_id=agent_id)
 
-@router.get("/elevenlabs/context")
-def get_elevenlabs_farmer_context(
+@router.get("/voice/context")
+def get_voice_farmer_context(
     location: Optional[str] = "Meerut, Uttar Pradesh",
     lat: Optional[float] = None,
     lon: Optional[float] = None,
     current_user: Optional[User] = Depends(get_optional_current_user),
     db: Session = Depends(get_db)
 ):
-    """
-    Integrates live Agriwise weather, standing crops, and agricultural telemetry into
-    personalized conversational context for ElevenLabs Voice Agent.
-    """
-    return elevenlabs_service.get_farmer_context(
+    """Synchronizes live weather, standing crops, and farm telemetry for Voice Copilot."""
+    return voice_service.get_farmer_context(
         db=db, user=current_user, location_name=location, lat=lat, lon=lon
     )
 
-@router.post("/elevenlabs/tts")
-def synthesize_elevenlabs_speech(payload: dict):
-    """
-    Provides natural, human-like voice responses in Hindi and English using ElevenLabs TTS.
-    """
+
+@router.post("/voice/tts")
+def synthesize_voice_speech(payload: dict):
+    """Synthesizes natural Indian speech using Sarvam AI Bulbul TTS."""
     text = payload.get("text", "")
-    voice_id = payload.get("voice_id")
+    language = payload.get("language", "hi")
+    speaker = payload.get("speaker")
+    sarvam_api_key = payload.get("sarvam_api_key")
     if not text:
         return {"success": False, "error": "No text provided"}
-    return elevenlabs_service.text_to_speech(text=text, voice_id=voice_id)
+    return voice_service.text_to_speech(
+        text=text, language=language, speaker=speaker, sarvam_api_key=sarvam_api_key
+    )
+
+
+@router.post("/voice/stt")
+async def transcribe_voice_audio(
+    file: UploadFile = File(...),
+    language: str = Form("hi"),
+    sarvam_api_key: Optional[str] = Form(None),
+    gemini_api_key: Optional[str] = Form(None),
+):
+    """Transcribes farmer voice audio via Sarvam AI Saarika STT or Google Gemini Audio."""
+    audio_bytes = await file.read()
+    if not audio_bytes:
+        return {"success": False, "error": "Empty audio file"}
+    return voice_service.speech_to_text(
+        audio_bytes=audio_bytes,
+        filename=file.filename or "recording.webm",
+        content_type=file.content_type or "audio/webm",
+        language=language,
+        sarvam_api_key=sarvam_api_key,
+        gemini_api_key=gemini_api_key,
+    )
 

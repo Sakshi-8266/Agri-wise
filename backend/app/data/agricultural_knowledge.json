@@ -1,51 +1,202 @@
 [
   {
     "id": 1,
-    "title": "Irrigation and Water Management for Wheat and Cereals",
-    "category": "Irrigation",
-    "source": "ICAR Handbook of Agronomy & Water Management Guidelines",
-    "content": "Wheat requires 4 to 6 critical irrigations depending on soil moisture. The Crown Root Initiation (CRI) stage, approximately 20-25 days after sowing, is the most crucial irrigation window; skipping this can reduce grain yield by up to 35%. Subsequent irrigations should align with Tillering (40-45 DAS), Late Jointing (65-70 DAS), Flowering (85-90 DAS), and Milking/Dough stage (105-115 DAS). Avoid water stagnation to protect against root rot."
+    "title": "Wheat Agronomy, Irrigation & Fertilizer Schedule (ICAR)",
+    "category": "Cereal Crops",
+    "source": "ICAR-IIWBR Karnal & PAU Wheat Package of Practices",
+    "keywords": ["wheat", "sharbati", "gehu", "गेहूं", "urea", "cri", "tillering", "yellow rust", "rust", "rabi", "npk", "irrigations"],
+    "content": "Wheat (HD-3226, HD-2967, DBW-187, DBW-303) thrives in alluvial and medium black soils (pH 6.5-7.8). Standard NPK is 120:60:40 kg/ha (approx. 50 kg Urea, 55 kg DAP, 27 kg MOP per acre). Apply full P and K + 50% N as basal at sowing, and split remaining Urea at Crown Root Initiation (CRI, 20-25 DAS) and active tillering (40-45 DAS). 4-6 critical irrigations are required: CRI (21 DAS - skipping cuts yield 35%), Tillering (40-45 DAS), Late Jointing (65-70 DAS), Flowering (85-90 DAS), and Milking/Dough stage (105-115 DAS). For Zinc deficiency, spray 0.5% Zinc Sulphate + 2.5% Urea. For Yellow/Stripe Rust, spray Propiconazole 25% EC @ 1 ml/L."
   },
   {
     "id": 2,
-    "title": "Soil Nutrient Management (N-P-K & Micronutrients)",
-    "category": "Soil Management",
-    "source": "National Agricultural Soil Testing and Fertigation Protocol",
-    "content": "Balanced fertilizer application follows the 4R principle: Right source, Right rate, Right time, and Right place. General cereal NPK recommendation is 120:60:40 kg/ha. Nitrogen should be split into 3 doses: 50% basal at sowing, 25% at first vegetative irrigation, and 25% at pre-flowering stage. Phosphorus and Potassium should be applied 100% basal at sowing. For alkaline soils (pH > 7.8), supplement Zinc Sulphate @ 25 kg/ha to eliminate chlorosis and stunting."
+    "title": "Rice / Paddy Cultivation, Water Management & Blast/BLB Control",
+    "category": "Cereal Crops",
+    "source": "ICAR-NRRI Cuttack & IARI Basmati Advisory",
+    "keywords": ["rice", "paddy", "basmati", "dhan", "chawal", "धान", "चावल", "blast", "blb", "brown spot", "kharif", "transplanting"],
+    "content": "Paddy (Pusa Basmati 1121, 1509, PR-126, MTU-1010, Swarna) prefers clay to clay-loam soils (pH 5.5-7.0). Recommended NPK is 120:60:60 kg/ha for high-yielding varieties and 90:30:30 kg/ha for Basmati (excess nitrogen causes lodging and blast). Split Nitrogen into 3 equal doses: basal, 21 DAT (active tillering), and 42 DAT (panicle initiation). Maintain 2-3 cm standing water up to tillering and 5 cm during panicle initiation; drain water 10 days before harvest. Apply Zinc Sulphate @ 25 kg/ha for Khaira disease. For Rice Blast, spray Tricyclazole 75% WP @ 0.6 g/L; for Bacterial Leaf Blight (BLB), spray Streptocycline @ 1.5 g + Copper Oxychloride @ 25 g per 10 L water."
   },
   {
     "id": 3,
-    "title": "Integrated Pest Management (IPM) in Tomato and Solanaceous Crops",
-    "category": "Pest & Disease",
-    "source": "Horticultural Extension Service IPM Manual",
-    "content": "Integrated Pest Management combines biological, cultural, and targeted chemical approaches. Install yellow sticky traps (15 per acre) for whiteflies and aphids, and blue traps for thrips. For Tomato Fruit Borer (Helicoverpa armigera), install pheromone traps @ 5 per acre and spray Bacillus thuringiensis (Bt) @ 2g/L or Spinosad 45% SC @ 0.3ml/L during early larval instar stages. Maintain marigold as a border trap crop to attract borers away from tomato fruit."
+    "title": "Tomato Cultivation, NPK Fertigation, Blight & Borer IPM",
+    "category": "Vegetables",
+    "source": "ICAR-IIHR Bengaluru Horticultural Extension Manual",
+    "keywords": ["tomato", "tamatar", "टमाटर", "early blight", "late blight", "blossom", "fruit borer", "whitefly", "leaf curl", "झुलसा"],
+    "content": "Tomato (Arka Rakshak, Himsona, Abhinav, Pusa Ruby) grows best in well-drained sandy loam to clay loam (pH 6.0-7.0). Recommended NPK is 120:80:80 kg/ha (approx. 50:32:32 kg/acre) plus 10 tons/acre well-rotted FYM or 2 tons vermicompost. Apply Boron (Borax 10 kg/ha) and Calcium Nitrate to prevent fruit cracking and Blossom End Rot. Provide bamboo/wire trellising at 30 DAT. For Early/Late Blight, spray Mancozeb 75% WP @ 2.5 g/L or Metalaxyl+Mancozeb @ 2.5 g/L, or Trichoderma viride @ 5 g/L organically. For Fruit Borer (Helicoverpa), install 5 pheromone traps/acre and spray Spinosad 45% SC @ 0.3 ml/L or Neem oil (10,000 ppm) @ 2.5 ml/L. Use yellow sticky traps (15/acre) against whiteflies transmitting Yellow Leaf Curl Virus."
   },
   {
     "id": 4,
-    "title": "Organic Farming and Vermicomposting Protocols",
-    "category": "Organic Practices",
-    "source": "Organic Farming Council Advisory",
-    "content": "Vermicompost provides slow-release micronutrients, enhances beneficial soil mycorrhizae, and improves moisture retention by 20-30%. Recommended application is 2 to 3 tons per acre incorporated during secondary land preparation. Supplement with Jeevamrutha or Panchagavya (3% spray) every 15 days to stimulate rhizosphere microbial activity and systemic acquired resistance against foliar pathogens."
+    "title": "Potato Cultivation, Earthing Up & Late Blight Management",
+    "category": "Vegetables",
+    "source": "ICAR-CPRI Shimla Potato Production Guidelines",
+    "keywords": ["potato", "aloo", "आलू", "kufri", "late blight", "early blight", "earthing", "tuber"],
+    "content": "Potato (Kufri Pukhraj, Kufri Jyoti, Kufri Bahar, Chipsona-1) needs loose, well-aerated sandy loam (pH 5.5-6.8). Seed rate is 10-12 quintals/acre (cut tubers treated with Mancozeb @ 2.5 g/L). Recommended NPK is 150:80:100 kg/ha; apply full P and K + 50% N at planting, and top-dress remaining 50% N at 25-30 DAS just before earthing up (prevents tuber greening). Maintain light, frequent irrigation every 7-10 days without waterlogging. For Late Blight (Phytophthora infestans) during foggy, humid winter weather, spray Mancozeb @ 2.5 g/L preventively or Cymoxanil 8% + Mancozeb 64% WP @ 2 g/L curatively."
   },
   {
     "id": 5,
-    "title": "Post-Harvest Storage and Moisture Standards for Grains and Pulses",
-    "category": "Post-Harvest & Storage",
-    "source": "Food Corporation & Central Warehousing Standards",
-    "content": "Grain moisture must be dried down to 10-12% before bagging to prevent fungal mycotoxins (Aspergillus flavus / aflatoxins) and grain borer infestations. Use hermetic storage bags (Purdue Improved Crop Storage bags) for pulses to prevent bruchid beetles without chemical fumigation. Store bags on wooden pallets at least 50 cm away from warehouse walls to prevent moisture seepage."
+    "title": "Onion & Garlic Cultivation, Sulphur Nutrition & Purple Blotch Control",
+    "category": "Vegetables",
+    "source": "ICAR-DOGR Pune Onion & Garlic Advisory",
+    "keywords": ["onion", "pyaj", "pyaaz", "प्याज", "garlic", "lehsun", "लहसुन", "thrips", "purple blotch", "bulb", "sulphur"],
+    "content": "Onion (Bhima Shakti, Bhima Super, N-53, Agrifound Light Red) thrives in fertile loamy soils (pH 6.0-7.5). Recommended NPK is 100:50:50 kg/ha plus Elemental Sulphur @ 25-30 kg/ha (critical for pungency, bulb firmness, and storage life). Stop nitrogen application 45 days after transplanting to prevent thick necks and bolting. Stop irrigation 12-15 days before harvesting when 50% tops fall over (neck fall). For Thrips, install blue sticky traps and spray Fipronil 5% SC @ 1.5 ml/L or Neem oil. For Purple Blotch & Stemphylium blight, spray Mancozeb @ 2.5 g/L or Tebuconazole @ 1 ml/L."
   },
   {
     "id": 6,
-    "title": "Weather Adaptation and Frost/Heat Shock Management",
-    "category": "Weather Advisory",
-    "source": "Agro-Meteorological Advisory Bulletin",
-    "content": "When sudden ground frost is forecast (temperatures falling below 4°C with clear skies), conduct light evening irrigation across farm blocks. The higher specific heat capacity of water buffers soil temperature, reducing frost freeze damage to tender buds. During extreme summer heatwaves (>40°C), apply light foliar sprays of 1% Potassium Nitrate (KNO3) to preserve cell turgidity and delay leaf scorch."
+    "title": "Cotton Agronomy, Bollworm IPM & Leaf Curl Management",
+    "category": "Cash Crops",
+    "source": "ICAR-CICR Nagpur Cotton Advisory",
+    "keywords": ["cotton", "kapas", "कपास", "bt cotton", "bollworm", "pink bollworm", "whitefly", "leaf curl", "black soil"],
+    "content": "Cotton (Bt hybrids / Desi) excels in deep Black Cotton Soil (Vertisols, pH 6.5-8.2). Recommended NPK for irrigated Bt cotton is 120:60:60 kg/ha (50% N + full P&K basal, 25% N at square formation 40 DAS, 25% N at flowering 65 DAS). Spray 2% DAP + 1% Magnesium Sulphate at flowering/boll development to prevent reddening of leaves and boll shedding. Install pheromone traps @ 5/acre for Pink Bollworm monitoring; if >8 moths/trap for 3 nights, spray Emamectin Benzoate 5% SG @ 0.4 g/L or Profenofos @ 2 ml/L. Control sucking pests (whitefly/jassids) with Neem oil 1500 ppm @ 3 ml/L or Flonicamid 50% WG @ 0.3 g/L."
   },
   {
     "id": 7,
-    "title": "Crop Rotation Strategies for Legumes and Soil Health",
+    "title": "Sugarcane Trench Planting, Trash Mulching & Red Rot Control",
+    "category": "Cash Crops",
+    "source": "ICAR-IISR Lucknow Sugarcane Guidelines",
+    "keywords": ["sugarcane", "ganna", "गन्ना", "co-0238", "red rot", "trash mulching", "top borer"],
+    "content": "Sugarcane (Co-0238, Co-15023, Co-86032) requires deep fertile loam (pH 6.5-7.8) and high organic matter. Recommended NPK is 150-200:60:60 kg/ha. Use paired-row or 4-foot trench planting to save water and prevent lodging; treat 2-budded setts with Carbendazim 50% WP @ 1 g/L or Trichoderma. Practice trash mulching in inter-rows to conserve 35% soil moisture and suppress weeds. For Red Rot (reddish internal cane pith with alcoholic odor), rogue out affected clumps immediately, drain excess water, avoid ratoon crop in affected fields, and drench with Trichoderma harzianum."
+  },
+  {
+    "id": 8,
+    "title": "Maize / Corn Production, Fall Armyworm Control & Silking Irrigation",
+    "category": "Cereal Crops",
+    "source": "ICAR-IIMR Ludhiana Maize Package",
+    "keywords": ["maize", "corn", "makka", "मक्का", "fall armyworm", "tasseling", "silking", "kharif"],
+    "content": "Maize (DHM-117, PMH-1, HQPM-1) prefers well-drained sandy loam to clay loam (pH 5.8-7.5) and is highly sensitive to waterlogging. Recommended NPK is 120:60:40 kg/ha; apply Nitrogen in 3 splits (basal, knee-high stage 30 DAS, and tasseling 50 DAS). Critical irrigation stages are knee-high, tasseling, silking, and grain-filling. For Fall Armyworm (ragged holes in whorl with sawdust-like frass), apply sand+lime mixture in whorls early, or spray Emamectin Benzoate 5% SG @ 0.4 g/L or Spinetoram 11.7% SC @ 0.5 ml/L directly into the whorl."
+  },
+  {
+    "id": 9,
+    "title": "Mustard & Oilseeds (Soybean, Groundnut) Cultivation & Sulphur Role",
+    "category": "Oilseeds",
+    "source": "ICAR-DRMR Bharatpur & ICAR-IISR Indore",
+    "keywords": ["mustard", "sarson", "सरसों", "soybean", "सोयाबीन", "groundnut", "peanut", "मूंगफली", "aphid", "chepa", "sulphur", "gypsum"],
+    "content": "Mustard (Pusa Bold, Giriraj, RH-749) needs 80:40:40 kg/ha NPK + 40 kg/ha Sulphur (using SSP instead of DAP boosts oil content by 3-4%). Irrigate at branching (30-35 DAS) and pod-filling (60-65 DAS). For Mustard Aphid (Chepa/Mahu), spray Imidacloprid 17.8% SL @ 0.4 ml/L or Neem oil if >20 aphids/plant. For Soybean (JS-9560, JS-335), inoculate seeds with Bradyrhizobium japonicum and apply 20:60:40 NPK + 20 kg Sulphur/ha. For Groundnut (K-6, TG-37A), apply Gypsum @ 400 kg/ha at pegging stage (40-45 DAS) along root zone for full pod filling."
+  },
+  {
+    "id": 10,
+    "title": "Pulses (Chickpea/Chana, Pigeonpea/Tur, Moong) & Wilt Protection",
+    "category": "Pulses",
+    "source": "ICAR-IIPR Kanpur Pulse Research Manual",
+    "keywords": ["chickpea", "chana", "चना", "pigeonpea", "tur", "arhar", "अरहर", "moong", "mungbean", "urad", "lentil", "pulses", "wilt", "pod borer"],
+    "content": "Pulses fix 40-80 kg atmospheric N/ha via Rhizobium symbiosis; treat seeds with Rhizobium + Trichoderma viride @ 5 g/kg before sowing. Basal fertilizer is 20:40:20 kg/ha NPK + 20 kg Sulphur/ha. In Chickpea (JG-11, Vishal), perform apical nipping at 30-35 DAS for profuse pod branching and give one protective irrigation at pre-flowering (avoid water at flowering). For Pod Borer (Helicoverpa), install 5 pheromone traps + T-shaped bird perches/acre and spray HaNPV or Emamectin Benzoate @ 0.4 g/L."
+  },
+  {
+    "id": 11,
+    "title": "Chilli, Brinjal & Cucurbits IPM (Leaf Curl, Thrips, Fruit Fly)",
+    "category": "Vegetables",
+    "source": "ICAR Vegetable IPM Advisory",
+    "keywords": ["chilli", "mirch", "मिर्च", "brinjal", "eggplant", "बैंगन", "okra", "bhindi", "भिंडी", "thrips", "mites", "leaf curl", "fruit fly"],
+    "content": "Chilli Leaf Curl (Murda/Churda) is caused by thrips (upward curling), mites (downward curling), and Whitefly-transmitted virus. Install yellow & blue sticky traps (15/acre). Spray Spinosad @ 0.3 ml/L or Imidacloprid @ 0.4 ml/L for thrips/whitefly, and Wettable Sulphur @ 2.5 g/L or Spiromesifen @ 1 ml/L for mites; alternate with Neem oil (10,000 ppm). For Brinjal Shoot & Fruit Borer, prune wilted shoots, install pheromone traps (8/acre), and spray Chlorantraniliprole 18.5% SC @ 0.3 ml/L. For cucurbits (cucumber, bitter gourd, bottle gourd) fruit fly, use Cue-lure traps @ 6/acre."
+  },
+  {
+    "id": 12,
+    "title": "Orchard & Fruit Crops (Mango, Banana, Apple, Pomegranate, Citrus)",
+    "category": "Horticulture",
+    "source": "ICAR-CISH Lucknow & NRC Banana",
+    "keywords": ["mango", "aam", "आम", "banana", "kela", "केला", "apple", "seb", "सेब", "pomegranate", "anar", "orange", "citrus", "fruit"],
+    "content": "Mango: Control Mango Hopper & Powdery Mildew during panicle emergence with Imidacloprid @ 0.3 ml/L + Wettable Sulphur @ 2 g/L; spray Potassium Nitrate 1% for better fruit set. Banana (Grand Naine / Nendran): Drip fertigation with 200:60:300 g NPK/plant/cycle gives heavy bunches; prop stems with bamboo poles and spray Carbendazim/Azoxystrobin for Sigatoka leaf spot. Apple (Royal Delicious, Gala): Winter pruning in Jan-Feb; spray Captan or Mancozeb at pink-bud and petal-fall stages against Apple Scab. Pomegranate: Avoid bacterial blight by pruning diseased twigs, Bordeaux paste application, and drip irrigation."
+  },
+  {
+    "id": 13,
+    "title": "Soil Nutrient Management, Soil pH Correction & Soil Health Card",
+    "category": "Soil Management",
+    "source": "National Soil Testing & 4R Nutrient Stewardship Protocol",
+    "keywords": ["soil", "mitti", "मिट्टी", "ph", "alkaline", "acidic", "saline", "gypsum", "lime", "npk", "vermicompost", "organic carbon"],
+    "content": "Ideal soil pH for most crops is 6.5-7.5. For Alkaline/Sodic soils (pH > 8.2, Usar/Kallar), apply Gypsum based on Soil Health Card Gypsum Requirement (typically 2-4 tons/ha), leach with good quality water, and incorporate Dhaincha (Sesbania) green manure. For Acidic soils (pH < 5.5), apply Agricultural Lime/Dolomite @ 300-500 kg/ha in furrows. To boost depleted Organic Carbon (<0.5%), incorporate 2-3 tons/acre vermicompost or 8-10 tons FYM plus crop residue mulching instead of burning stubble."
+  },
+  {
+    "id": 14,
+    "title": "Drip Irrigation, Sprinkler & Micro-Irrigation Subsidy Guidelines",
+    "category": "Irrigation",
+    "source": "PMKSY Per Drop More Crop Technical Manual",
+    "keywords": ["drip", "sprinkler", "irrigation", "water", "moisture", "sinchai", "सिंचाई", "pmksy", "fertigation"],
+    "content": "Drip irrigation saves 40-60% water, cuts weed growth by 50%, and increases yield by 25-40% through precise root-zone fertigation (using water-soluble fertilizers like 19:19:19, 13:0:45, 0:52:34). Clean drippers periodically by flushing laterals and acid/chlorine treatment. Sprinkler systems suit wheat, mustard, groundnut, cumin, and pulses in sandy/undulating soils. Under PMKSY (Per Drop More Crop), small and marginal farmers receive 55% subsidy and other farmers 45% subsidy (up to 75-90% in select states) on micro-irrigation installation."
+  },
+  {
+    "id": 15,
+    "title": "Organic & Natural Farming (Jeevamrutha, Vermicompost, Bio-Pesticides)",
+    "category": "Organic Practices",
+    "source": "National Centre for Organic and Natural Farming (NCONF)",
+    "keywords": ["organic", "natural", "jaivik", "जैविक", "jeevamrutha", "beejamrutha", "vermicompost", "neem", "trichoderma", "panchagavya", "compost"],
+    "content": "Jeevamrutha Recipe (for 1 acre): Mix 10 kg fresh desi cow dung, 10 L cow urine, 2 kg jaggery, 2 kg pulse flour (besan), and 1 handful virgin bund soil in 200 L water; stir twice daily in shade for 48-72 hours and apply with irrigation water every 15 days. Beejamrutha is used for seed treatment against soil-borne pathogens. For natural pest defense, prepare Neemastra/Brahmastra/Agniastra or spray Neem Seed Kernel Extract (NSKE 5%) and Trichoderma viride (2 kg enriched in 100 kg compost)."
+  },
+  {
+    "id": 16,
+    "title": "Weed Management & Safe Herbicide Usage Across Crops",
     "category": "Agronomy",
-    "source": "Sustainable Cropping Systems Research",
-    "content": "Rotating cereal crops (Wheat, Paddy, Maize) with leguminous pulses (Chickpea, Moong, Pigeonpea) fixes between 40 to 80 kg of atmospheric Nitrogen per hectare through Rhizobium symbiosis. It also breaks weed and pathogen cycles specific to monocultures. Deep-rooted legumes break compact hardpans and improve soil organic carbon."
+    "source": "ICAR Directorate of Weed Research, Jabalpur",
+    "keywords": ["weed", "herbicide", "kharpatwar", "खरपतवार", "grass", "phalaris", "pendimethalin", "glyphosate", "weeding"],
+    "content": "Critical crop-weed competition period is the first 20-45 days after sowing. In Wheat, use Sulfosulfuron or Clodinafop + Metsulfuron at 30-35 DAS after first irrigation for Phalaris minor (Gulli danda) and broadleaf weeds (Bathua). In Paddy, apply Pretilachlor within 3 days of transplanting or Bispyribac-sodium 10% SC @ 100 ml/acre at 15-25 DAT. In Soybean/Cotton/Pulses/Vegetables, use Pendimethalin 30% EC @ 1 L/acre as pre-emergence within 48 hours of sowing on moist soil, followed by one hand-weeding/interculture at 25-30 DAS."
+  },
+  {
+    "id": 17,
+    "title": "Government Farmer Schemes: PM-KISAN, PMFBY, KCC, e-NAM & PM-KUSUM",
+    "category": "Government Schemes",
+    "source": "Ministry of Agriculture & Farmers Welfare, Govt. of India",
+    "keywords": ["scheme", "yojana", "subsidy", "loan", "insurance", "pm kisan", "pm-kisan", "pmfby", "fasal bima", "kcc", "kisan credit", "kusum", "e-nam", "msp"],
+    "content": "Key Farmer Welfare Schemes: 1) PM-KISAN: ₹6,000/year direct bank transfer in three ₹2,000 installments to landholding farmer families (check status/e-KYC at pmkisan.gov.in). 2) PMFBY (Pradhan Mantri Fasal Bima Yojana): Crop insurance against drought, flood, hailstorm, and unseasonal rain at flat farmer premiums of 2% (Kharif), 1.5% (Rabi), and 5% (Horticultural/Commercial crops); report localized crop damage within 72 hours. 3) Kisan Credit Card (KCC): Short-term crop loans up to ₹3 lakh at 7% interest, effectively 4% with 3% prompt repayment subvention. 4) PM-KUSUM: 60% subsidy (30% Central + 30% State) + 30% loan for standalone solar water pumps (up to 7.5 HP). 5) Soil Health Card & e-NAM unified national mandi portal."
+  },
+  {
+    "id": 18,
+    "title": "Post-Harvest Grain Drying, Storage & Mandi Grading Standards",
+    "category": "Post-Harvest & Storage",
+    "source": "Central Warehousing & Agmarknet Grading Manual",
+    "keywords": ["harvest", "storage", "moisture", "grain", "bhandaran", "grading", "katai", "aflatoxin", "bruchid", "cold storage"],
+    "content": "Harvest cereals at physiological maturity (grain moisture 18-20%) and sun-dry to 10-12% safe moisture before storage to prevent Aspergillus aflatoxins and weevils. Use hermetic double-layer PICS bags for pulses (chana, moong, tur) to suffocate bruchid beetles without phosphine tablets. Stack bags on wooden dunnage/pallets 50 cm away from walls. Clean, size-grade, and sort vegetables by color/firmness before mandi dispatch to fetch 15-25% higher auction bids."
+  },
+  {
+    "id": 19,
+    "title": "Weather Shock Protection: Unseasonal Rain, Frost, Heatwave & Hailstorm",
+    "category": "Weather Advisory",
+    "source": "IMD Gramin Krishi Mausam Sewa (GKMS)",
+    "keywords": ["weather", "rain", "frost", "heatwave", "hailstorm", "cold", "storm", "mausam", "barish", "pala", "loo"],
+    "content": "Before forecast rain/storms: halt nitrogen top-dressing and chemical spraying (prevents leaching/wash-off), open drainage furrows in low-lying plots, stake tall crops (tomato, banana, sugarcane), and cover harvested piles with waterproof tarpaulin. During ground frost warnings (<4°C): give light evening irrigation (water's high heat capacity protects roots/buds), generate mild smoke on upwind field edges, or spray 0.1% Sulphuric acid/Thiourea as recommended. During heatwaves (>40°C): irrigate early morning/late evening, mulch soil surface, and spray 1% Potassium Nitrate (KNO3) or Kaolin clay."
+  },
+  {
+    "id": 20,
+    "title": "Polyhouse, Protected Cultivation & High-Value Vegetable Nursery",
+    "category": "Protected Cultivation",
+    "source": "National Horticulture Board (NHB) Protected Farming Guide",
+    "keywords": ["polyhouse", "greenhouse", "shade net", "nursery", "capsicum", "cucumber", "seedling", "cocopeat", "drip"],
+    "content": "Protected cultivation (naturally ventilated polyhouses and shade-net houses) gives 3-5x yield for Coloured Capsicum, Seedless Cucumber, Cherry Tomato, and Gerbera/Rose. NHB and MIDH offer up to 50% subsidy on polyhouse construction. Grow seedlings in 98-cell pro-trays using sterilized cocopeat + vermiculite + perlite (3:1:1) inside 40-mesh insect-proof net nurseries to produce virus-free transplants."
+  },
+  {
+    "id": 21,
+    "title": "Cumin (Jeera), Coriander, Turmeric & Ginger Spice Cultivation",
+    "category": "Spices",
+    "source": "ICAR-NRCSS Ajmer & ICAR-IISR Kozhikode",
+    "keywords": ["cumin", "jeera", "जीरा", "coriander", "dhaniya", "धनिया", "turmeric", "haldi", "हल्दी", "ginger", "adrak", "अदरक", "spice"],
+    "content": "Cumin (GC-4, RZ-209) excels in arid sandy loam (Rajasthan/Gujarat) during Rabi; avoid excess irrigation and frost, treat seed with Trichoderma viride @ 10 g/kg for Fusarium wilt, and spray Mancozeb for blight during cloudy weather. Turmeric (Lakadong, Salem, Prathibha) and Ginger need raised beds, 50% partial shade or paddy straw mulching, and rhizome treatment with Metalaxyl+Mancozeb + Streptocycline to prevent soft rhizome rot."
+  },
+  {
+    "id": 22,
+    "title": "Mushroom Cultivation (Oyster & Button Mushroom) Agribusiness Guide",
+    "category": "Allied Agriculture",
+    "source": "ICAR-DMR Solan Mushroom Farming Manual",
+    "keywords": ["mushroom", "oyster", "button", "dhingri", "मशरूम", "spawn", "compost"],
+    "content": "Oyster Mushroom (Dhingri) is ideal for beginners requiring minimal investment at 20-30°C and 75-85% humidity: chop clean paddy/wheat straw, pasteurize in hot water (80°C for 1 hr) or Carbendazim+Formalin, cool to 65% moisture, mix 3% spawn in perforated polybags, incubate in dark for 15 days, then slit bags for cropping (1 kg dry straw yields 0.8-1 kg fresh mushrooms in 45 days). Button Mushroom requires 14-18°C fruiting temperature and pasteurized wheat-straw compost."
+  },
+  {
+    "id": 23,
+    "title": "Seed Treatment Protocol & Germination Best Practices",
+    "category": "Agronomy",
+    "source": "ICAR Seed Science & Technology Guidelines",
+    "keywords": ["seed", "beej", "बीज", "seed treatment", "germination", "rhizobium", "trichoderma", "carbendazim"],
+    "content": "Follow the FIR sequence for seed treatment before sowing: F (Fungicide - Carbendazim 2 g/kg or Trichoderma viride 5-10 g/kg to stop damping-off/wilt), I (Insecticide - Imidacloprid 70 WS @ 5 g/kg or Thiamethoxam for sucking pests/termites), and R (Rhizobium / Azotobacter / PSB biofertilizer @ 10 g/kg, applied last and dried in shade for 30 mins before sowing). Never mix chemical bactericides directly with live Rhizobium."
+  },
+  {
+    "id": 24,
+    "title": "Crop Rotation & Intercropping for Higher Income and Soil Health",
+    "category": "Agronomy",
+    "source": "ICAR-IIFSR Modipuram Farming Systems Manual",
+    "keywords": ["rotation", "intercrop", "mixed farming", "sahfasli", "legume", "profit", "income"],
+    "content": "Avoid continuous Rice-Wheat monoculture which depletes groundwater and builds Phalaris minor resistance. Insert short-duration summer Moong/Urad (60 days) after wheat harvest to add 40-50 kg N/ha and ₹25,000-35,000 extra profit/acre. Proven high-income intercrops: Sugarcane + Potato/Onion/Mustard (autumn), Cotton + Greengram/Soybean, Maize + Cowpea, and Wheat + Mustard (9:1 row ratio)."
+  },
+  {
+    "id": 25,
+    "title": "Dairy, Green Fodder & Integrated Farming System (IFS)",
+    "category": "Allied Agriculture",
+    "source": "ICAR-NDRI Karnal Livestock & Fodder Advisory",
+    "keywords": ["dairy", "cow", "buffalo", "milk", "fodder", "berseem", "napier", "silage", "livestock", "पशु"],
+    "content": "Integrated Farming (crops + dairy + vermicompost) doubles farm resilience. Grow high-protein Berseem or Oats in Rabi and Hybrid Napier (CO-4 / CO-5) + Sorghum/Maize silage year-round to reduce dairy feed costs by 35%. Supplement dairy cattle with 50 g/day mineral mixture, clean drinking water, and convert dung slurry into vermicompost or biogas to cut chemical fertilizer bills by half."
   }
 ]

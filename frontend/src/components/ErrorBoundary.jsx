@@ -61,7 +61,7 @@ export default class ErrorBoundary extends React.Component {
               alignItems: 'center',
               gap: '8px',
               padding: '10px 20px',
-              background: '#163326',
+              background: '#064E3B',
               color: '#ffffff',
               border: 'none',
               borderRadius: '8px',

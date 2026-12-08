@@ -168,42 +168,42 @@ export default function RecommendationsView({ onNavigate }) {
               gap: '14px',
               marginTop: '18px'
             }}>
-              <div style={{ background: '#ffffff', borderRadius: '12px', padding: '14px', border: '1px solid #fecaca' }}>
+              <div style={{ background: '#ffffff', borderRadius: '12px', padding: '14px', border: '1px solid rgba(6, 78, 59, 0.12)' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px' }}>
-                  <ShieldCheck size={18} color="#dc2626" />
-                  <strong style={{ fontSize: '0.88rem', color: '#163326' }}>Pause Fertilizer & Urea Spray</strong>
+                  <ShieldCheck size={18} color="#EF4444" />
+                  <strong style={{ fontSize: '0.88rem', color: '#064E3B' }}>Pause Fertilizer & Urea Spray</strong>
                 </div>
-                <p style={{ fontSize: '0.82rem', color: '#576c60', margin: 0, lineHeight: 1.45 }}>
+                <p style={{ fontSize: '0.82rem', color: '#374151', margin: 0, lineHeight: 1.45 }}>
                   Halt any planned broadcast of urea or top-dressing fertilizers. High rainfall will cause chemical run-off and root leaching.
                 </p>
               </div>
 
-              <div style={{ background: '#ffffff', borderRadius: '12px', padding: '14px', border: '1px solid #fecaca' }}>
+              <div style={{ background: '#ffffff', borderRadius: '12px', padding: '14px', border: '1px solid rgba(6, 78, 59, 0.12)' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px' }}>
-                  <Droplets size={18} color="#dc2626" />
-                  <strong style={{ fontSize: '0.88rem', color: '#163326' }}>Clear Drainage & Furrows</strong>
+                  <Droplets size={18} color="#EF4444" />
+                  <strong style={{ fontSize: '0.88rem', color: '#064E3B' }}>Clear Drainage & Furrows</strong>
                 </div>
-                <p style={{ fontSize: '0.82rem', color: '#576c60', margin: 0, lineHeight: 1.45 }}>
+                <p style={{ fontSize: '0.82rem', color: '#374151', margin: 0, lineHeight: 1.45 }}>
                   Inspect plot drainage trenches immediately. Ensure field discharge gates are unblocked to prevent standing water in low-lying plots.
                 </p>
               </div>
 
-              <div style={{ background: '#ffffff', borderRadius: '12px', padding: '14px', border: '1px solid #fecaca' }}>
+              <div style={{ background: '#ffffff', borderRadius: '12px', padding: '14px', border: '1px solid rgba(6, 78, 59, 0.12)' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px' }}>
-                  <Sprout size={18} color="#dc2626" />
-                  <strong style={{ fontSize: '0.88rem', color: '#163326' }}>Tomato Trellising & Early Picking</strong>
+                  <Sprout size={18} color="#EF4444" />
+                  <strong style={{ fontSize: '0.88rem', color: '#064E3B' }}>Tomato Trellising & Early Picking</strong>
                 </div>
-                <p style={{ fontSize: '0.82rem', color: '#576c60', margin: 0, lineHeight: 1.45 }}>
+                <p style={{ fontSize: '0.82rem', color: '#374151', margin: 0, lineHeight: 1.45 }}>
                   Support tomato plants with bamboo staking. Harvest all mature-green and pink-ripe tomatoes 24 hours prior to downpour.
                 </p>
               </div>
 
-              <div style={{ background: '#ffffff', borderRadius: '12px', padding: '14px', border: '1px solid #fecaca' }}>
+              <div style={{ background: '#ffffff', borderRadius: '12px', padding: '14px', border: '1px solid rgba(6, 78, 59, 0.12)' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px' }}>
-                  <AlertTriangle size={18} color="#dc2626" />
-                  <strong style={{ fontSize: '0.88rem', color: '#163326' }}>Post-Rain Fungal Defense</strong>
+                  <AlertTriangle size={18} color="#EF4444" />
+                  <strong style={{ fontSize: '0.88rem', color: '#064E3B' }}>Post-Rain Fungal Defense</strong>
                 </div>
-                <p style={{ fontSize: '0.82rem', color: '#576c60', margin: 0, lineHeight: 1.45 }}>
+                <p style={{ fontSize: '0.82rem', color: '#374151', margin: 0, lineHeight: 1.45 }}>
                   High humidity (85%+) following rainfall creates yellow rust conditions in wheat. Keep prophylactic copper oxychloride ready.
                 </p>
               </div>
@@ -340,7 +340,7 @@ export default function RecommendationsView({ onNavigate }) {
 
       {/* Bottom Navigation & Call to Actions */}
       <div style={{
-        background: 'linear-gradient(135deg, #123524 0%, #1e4a34 100%)',
+        background: 'linear-gradient(135deg, #064E3B 0%, #046A4E 100%)',
         borderRadius: '20px',
         padding: '24px 30px',
         color: '#ffffff',

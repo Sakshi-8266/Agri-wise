@@ -8,7 +8,7 @@ import React from 'react';
 export default function WavyProgressLoader({ 
   text = 'Processing agronomic telemetry...', 
   compact = false,
-  color = '#10b981',
+  color = '#10B981',
   accentColor = '#f59e0b'
 }) {
   return (
@@ -21,13 +21,13 @@ export default function WavyProgressLoader({
           marginBottom: '8px',
           fontSize: '0.82rem',
           fontWeight: 600,
-          color: '#16382a'
+          color: '#064E3B'
         }}>
           <span style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
             <span className="wavy-pulsing-dot" />
             {text}
           </span>
-          <span style={{ fontSize: '0.72rem', color: '#688273', fontFamily: 'var(--font-mono)' }}>
+          <span style={{ fontSize: '0.72rem', color: '#374151', fontFamily: 'var(--font-mono)' }}>
             LIVE SYNC
           </span>
         </div>
@@ -40,7 +40,7 @@ export default function WavyProgressLoader({
           position: 'relative',
           width: '100%',
           height: compact ? '4px' : '6px',
-          background: 'rgba(22, 56, 42, 0.08)',
+          background: 'rgba(6, 78, 59, 0.10)',
           borderRadius: '999px',
           overflow: 'hidden'
         }}
@@ -75,7 +75,7 @@ export default function WavyProgressLoader({
             width: '60%',
             background: `linear-gradient(90deg, 
               transparent 0%, 
-              #34d399 50%, 
+              #F59E0B 50%, 
               transparent 100%
             )`
           }}

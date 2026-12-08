@@ -60,19 +60,19 @@ export function ToastProvider({ children }) {
                 alignItems: 'center',
                 gap: '12px',
                 padding: '12px 18px',
-                background: '#123524',
-                color: '#ffffff',
+                background: '#064E3B',
+                color: '#ECFDF5',
                 borderRadius: '14px',
-                boxShadow: '0 12px 36px rgba(18, 53, 36, 0.28), 0 2px 8px rgba(0, 0, 0, 0.1)',
+                boxShadow: '0 12px 36px rgba(6, 78, 59, 0.35), 0 2px 8px rgba(0, 0, 0, 0.1)',
                 border: `1px solid ${
-                  isSuccess ? '#10b981' : isWarning ? '#f59e0b' : isError ? '#ef4444' : 'rgba(255, 255, 255, 0.18)'
+                  isSuccess ? '#10B981' : isWarning ? '#f59e0b' : isError ? '#ef4444' : 'rgba(255, 255, 255, 0.18)'
                 }`,
                 backdropFilter: 'blur(10px)'
               }}
             >
               {/* Type Accent Icon */}
               <div style={{ flexShrink: 0, display: 'flex', alignItems: 'center' }}>
-                {isSuccess && <CheckCircle2 size={19} color="#34d399" />}
+                {isSuccess && <CheckCircle2 size={19} color="#F59E0B" />}
                 {isWarning && <AlertTriangle size={19} color="#fbbf24" />}
                 {isError && <AlertCircle size={19} color="#f87171" />}
                 {!isSuccess && !isWarning && !isError && <Info size={19} color="#60a5fa" />}
@@ -84,7 +84,7 @@ export function ToastProvider({ children }) {
                 fontSize: '0.86rem',
                 fontWeight: 600,
                 lineHeight: 1.35,
-                color: '#f8faf7'
+                color: '#ECFDF5'
               }}>
                 {toast.message}
               </div>

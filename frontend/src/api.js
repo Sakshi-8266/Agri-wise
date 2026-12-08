@@ -1,3 +1,5 @@
+import { generateOfflineAgronomyReply } from './data/localAgronomyFallback';
+
 const RAW_BASE = (import.meta.env.VITE_API_BASE_URL || import.meta.env.VITE_API_URL || '').trim();
 const API_BASE = RAW_BASE ? `${RAW_BASE.replace(/\/+$/, '')}/api/v1` : '/api/v1';
 
@@ -197,7 +199,40 @@ export const api = {
   getDiseaseHistory: () => api.request('/disease/history'),
 
   // RAG Assistant
-  chatAssistant: (message, conversation_id) => api.request('/assistant/chat', { method: 'POST', body: JSON.stringify({ message, conversation_id }) }),
+  getAssistantStatus: () => api.request('/assistant/status'),
+  async chatAssistant(message, conversation_id, context = {}) {
+    let savedLlm = {};
+    try {
+      const raw = sessionStorage.getItem('agriwise_llm_config');
+      if (raw) savedLlm = JSON.parse(raw);
+    } catch {
+      savedLlm = {};
+    }
+
+    try {
+      return await api.request('/assistant/chat', {
+        method: 'POST',
+        body: JSON.stringify({
+          message,
+          conversation_id,
+          location: context.location,
+          latitude: context.latitude,
+          longitude: context.longitude,
+          language: context.language,
+          active_crops: context.active_crops,
+          history: context.history,
+          llm_provider: context.llm_provider || savedLlm.provider || undefined,
+          llm_api_key: context.llm_api_key || savedLlm.apiKey || undefined,
+        }),
+      });
+    } catch (err) {
+      const msg = (err?.message || '').toLowerCase();
+      if (msg.includes('unreachable') || msg.includes('failed to fetch') || msg.includes('network') || msg.includes('502') || msg.includes('504')) {
+        return generateOfflineAgronomyReply(message, context);
+      }
+      throw err;
+    }
+  },
   getConversations: () => api.request('/assistant/conversations'),
   getConversationMessages: (id) => api.request(`/assistant/conversations/${id}`),
   deleteConversation: (id) => api.request(`/assistant/conversations/${id}`, { method: 'DELETE' }),
@@ -261,24 +296,33 @@ export const api = {
   getDeliveryCheckpoints: (id) => api.request(`/delivery/orders/${id}/checkpoints`),
   getDeliveryTelemetry: () => api.request('/delivery/telemetry/overview'),
 
-  // ElevenLabs Conversational Voice Assistant
-  getElevenLabsConfig: () => api.request('/assistant/elevenlabs/config'),
-  getElevenLabsSignedUrl: (agentId) => {
-    const qs = agentId ? `?agent_id=${encodeURIComponent(agentId)}` : '';
-    return api.request(`/assistant/elevenlabs/signed-url${qs}`);
-  },
-  getElevenLabsFarmerContext: (location, lat, lon) => {
+  // Gemini & Sarvam AI Multilingual Voice Assistant
+  getVoiceConfig: () => api.request('/assistant/voice/config'),
+  getVoiceFarmerContext: (location, lat, lon) => {
     const params = new URLSearchParams();
     if (location) params.append('location', location);
     if (lat) params.append('lat', lat);
     if (lon) params.append('lon', lon);
     const qs = params.toString();
-    return api.request(`/assistant/elevenlabs/context${qs ? '?' + qs : ''}`);
+    return api.request(`/assistant/voice/context${qs ? '?' + qs : ''}`);
   },
-  synthesizeElevenLabsSpeech: (text, voiceId) => 
-    api.request('/assistant/elevenlabs/tts', {
+  synthesizeVoiceSpeech: (text, options = {}) =>
+    api.request('/assistant/voice/tts', {
       method: 'POST',
-      body: JSON.stringify({ text, voice_id: voiceId })
+      body: JSON.stringify({
+        text,
+        language: options.language || 'hi',
+        speaker: options.speaker,
+        sarvam_api_key: options.sarvam_api_key,
+      }),
     }),
+  transcribeVoiceAudio: (audioBlob, language = 'hi', keys = {}, filename = 'recording.wav') => {
+    const fd = new FormData();
+    fd.append('file', audioBlob, filename);
+    fd.append('language', language);
+    if (keys.sarvam_api_key) fd.append('sarvam_api_key', keys.sarvam_api_key);
+    if (keys.gemini_api_key) fd.append('gemini_api_key', keys.gemini_api_key);
+    return api.request('/assistant/voice/stt', { method: 'POST', body: fd });
+  },
 };
 

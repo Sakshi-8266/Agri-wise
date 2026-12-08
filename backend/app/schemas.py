@@ -170,6 +170,14 @@ class WeatherResponse(BaseModel):
 class ChatQueryRequest(BaseModel):
     message: str
     conversation_id: Optional[int] = None
+    location: Optional[str] = None
+    latitude: Optional[float] = None
+    longitude: Optional[float] = None
+    language: Optional[str] = None
+    active_crops: Optional[List[str]] = None
+    history: Optional[List[Dict[str, Any]]] = None
+    llm_provider: Optional[str] = None
+    llm_api_key: Optional[str] = None
 
 class ChatSource(BaseModel):
     title: str

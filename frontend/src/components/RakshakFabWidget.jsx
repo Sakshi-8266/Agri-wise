@@ -1,21 +1,30 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { 
-  X, Minimize2, Maximize2, Send, Bot, User, 
-  Sparkles, RefreshCw, Layers, ShieldCheck, ChevronDown, 
-  MapPin, AlertCircle, Leaf, MessageSquare, Mic, MicOff, Volume2, VolumeX, RotateCcw,
-  Play, Square
+import {
+  X, Minimize2, Maximize2, Send, Sparkles, ShieldCheck,
+  MessageSquare, Mic, MicOff, RotateCcw, Play, Square,
+  User, Copy, Check, Trash2
 } from 'lucide-react';
 import { api } from '../api';
 import { useLanguage } from '../i18n/LanguageContext';
+import { useLocation } from '../context/LocationContext';
 import CustomAgriLogo from './CustomAgriLogo';
+import AiMessageContent from './AiMessageContent';
 import WavyProgressLoader from './WavyProgressLoader';
-import ElevenLabsVoiceAssistant from './ElevenLabsVoiceAssistant';
+import VoiceAssistant from './VoiceAssistant';
+import {
+  unlockAudioOutput,
+  getSharedAudioElement,
+  startMicRecorder,
+  speakWithBrowserChunks,
+  stopBrowserSpeech,
+} from '../utils/audioRecorder';
 
 export default function RakshakFabWidget() {
   const { t, currentLanguageObj, greeting } = useLanguage();
+  const { location } = useLocation();
   const [isOpen, setIsOpen] = useState(false);
   const [isMinimized, setIsMinimized] = useState(false);
-  const [activeMode, setActiveMode] = useState('voice'); // 'voice' (ElevenLabs) | 'chat' (RAG)
+  const [activeMode, setActiveMode] = useState('chat'); // 'chat' | 'voice'
   const [messages, setMessages] = useState([]);
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
@@ -23,42 +32,26 @@ export default function RakshakFabWidget() {
   const [lastQuery, setLastQuery] = useState('');
   const [activeConversationId, setActiveConversationId] = useState(null);
   const [farmerData, setFarmerData] = useState({ name: 'Ramesh Patel', farm: null, crops: [] });
+  const [copiedIdx, setCopiedIdx] = useState(null);
   const messagesEndRef = useRef(null);
 
-  // Multilingual Speech Recognition & Synthesis
   const [isListening, setIsListening] = useState(false);
   const [speakingIdx, setSpeakingIdx] = useState(null);
   const recognitionRef = useRef(null);
+  const micRecorderRef = useRef(null);
 
   const SPEECH_LANG_MAP = {
-    hi: 'hi-IN',
-    gu: 'gu-IN',
-    pa: 'pa-IN',
-    mr: 'mr-IN',
-    te: 'te-IN',
-    ta: 'ta-IN',
-    bn: 'bn-IN',
-    kn: 'kn-IN',
-    ml: 'ml-IN',
-    or: 'or-IN',
-    en: 'en-IN'
+    hi: 'hi-IN', gu: 'gu-IN', pa: 'pa-IN', mr: 'mr-IN',
+    te: 'te-IN', ta: 'ta-IN', bn: 'bn-IN', kn: 'kn-IN',
+    ml: 'ml-IN', or: 'or-IN', en: 'en-IN'
   };
-
   const currentSpeechLang = SPEECH_LANG_MAP[currentLanguageObj?.code] || 'hi-IN';
 
-  const toggleSpeechRecognition = () => {
-    if (isListening) {
-      if (recognitionRef.current) {
-        recognitionRef.current.stop();
-      }
-      setIsListening(false);
-      return;
-    }
-
+  const startBrowserSpeechDictation = () => {
     const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!SpeechRecognition) {
-      alert('Speech recognition is not supported in this browser. Please use Google Chrome or Edge.');
-      return;
+      setErrorState('Microphone speech capture is not supported in this browser.');
+      return false;
     }
 
     try {
@@ -67,59 +60,136 @@ export default function RakshakFabWidget() {
       recognition.interimResults = true;
       recognition.continuous = false;
 
-      recognition.onstart = () => {
-        setIsListening(true);
-      };
-
+      recognition.onstart = () => setIsListening(true);
       recognition.onresult = (event) => {
         let transcript = '';
         for (let i = event.resultIndex; i < event.results.length; i++) {
           transcript += event.results[i][0].transcript;
         }
-        if (transcript) {
-          setInput(transcript);
-        }
+        if (transcript) setInput(transcript);
       };
-
-      recognition.onerror = (event) => {
-        console.warn('Speech recognition error:', event.error);
-        setIsListening(false);
-      };
-
-      recognition.onend = () => {
-        setIsListening(false);
-      };
+      recognition.onerror = () => setIsListening(false);
+      recognition.onend = () => setIsListening(false);
 
       recognitionRef.current = recognition;
       recognition.start();
-    } catch (err) {
-      console.error(err);
+      return true;
+    } catch {
       setIsListening(false);
+      return false;
     }
   };
 
-  const handleSpeakMessage = (text, idx) => {
-    if (!('speechSynthesis' in window)) return;
+  const finishMicDictation = async () => {
+    const rec = micRecorderRef.current;
+    micRecorderRef.current = null;
+    setIsListening(false);
+    if (!rec) return;
+    try {
+      const { blob, filename } = await rec.stop();
+      if (!blob) return;
+      const sttRes = await api.transcribeVoiceAudio(
+        blob,
+        currentLanguageObj?.code || 'hi',
+        { sarvam_api_key: sessionStorage.getItem('agriwise_sarvam_key') || undefined },
+        filename
+      );
+      if (sttRes?.success && sttRes.transcript) {
+        setInput(sttRes.transcript);
+      } else if (sttRes?.requires_setup || sttRes?.network_error) {
+        const started = startBrowserSpeechDictation();
+        if (started) {
+          setErrorState(
+            sttRes?.network_error
+              ? 'Sarvam voice server unreachable (network/DNS issue). Listening via browser mic...'
+              : 'Server voice key not active (restart backend or set SARVAM_API_KEY). Listening via browser mic...'
+          );
+        } else {
+          setErrorState(sttRes?.error || 'SARVAM_API_KEY is not active on the backend server. Restart the backend or configure your key in Voice Settings.');
+        }
+      } else {
+        setErrorState(sttRes?.error || 'Could not capture clear speech.');
+      }
+    } catch (err) {
+      setErrorState(err?.message || 'Voice transcription error.');
+    }
+  };
+
+  const toggleSpeechRecognition = async () => {
+    if (isListening) {
+      if (micRecorderRef.current) {
+        await finishMicDictation();
+        return;
+      }
+      if (recognitionRef.current) recognitionRef.current.stop();
+      setIsListening(false);
+      return;
+    }
+
+    try {
+      const recHandle = await startMicRecorder({
+        onAutoSilence: () => {
+          if (micRecorderRef.current) finishMicDictation();
+        },
+        autoSilenceMs: 1600,
+      });
+      micRecorderRef.current = recHandle;
+      setIsListening(true);
+      return;
+    } catch {
+      // Fallback to browser SpeechRecognition
+    }
+
+    startBrowserSpeechDictation();
+  };
+
+  const handleSpeakMessage = async (text, idx) => {
+    unlockAudioOutput();
     if (speakingIdx === idx) {
-      window.speechSynthesis.cancel();
+      stopBrowserSpeech();
+      try { getSharedAudioElement().pause(); } catch {}
       setSpeakingIdx(null);
       return;
     }
-    window.speechSynthesis.cancel();
-    const cleanText = text.replace(/[*#_`]/g, '').trim();
-    const utterance = new SpeechSynthesisUtterance(cleanText);
-    utterance.lang = currentSpeechLang;
-    utterance.rate = 0.95;
-    utterance.onend = () => setSpeakingIdx(null);
-    utterance.onerror = () => setSpeakingIdx(null);
+    stopBrowserSpeech();
+    try { getSharedAudioElement().pause(); } catch {}
     setSpeakingIdx(idx);
-    window.speechSynthesis.speak(utterance);
+
+    try {
+      const ttsRes = await api.synthesizeVoiceSpeech(text, {
+        language: currentLanguageObj?.code || 'hi',
+        speaker: sessionStorage.getItem('agriwise_sarvam_speaker') || 'shubh',
+        sarvam_api_key: sessionStorage.getItem('agriwise_sarvam_key') || undefined,
+      });
+      if (ttsRes?.success && ttsRes?.audio_base64) {
+        const audio = getSharedAudioElement();
+        audio.src = ttsRes.audio_base64;
+        audio.onended = () => setSpeakingIdx(null);
+        audio.onerror = () => setSpeakingIdx(null);
+        await audio.play();
+        return;
+      }
+    } catch {
+      // fall through to browser speech
+    }
+
+    speakWithBrowserChunks(text, {
+      onEnd: () => setSpeakingIdx(null),
+      onError: () => setSpeakingIdx(null),
+    });
   };
 
-  // Load farmer dossier once on mount to personalize greeting
+  const handleCopyMessage = (text, idx) => {
+    if (!navigator.clipboard) return;
+    navigator.clipboard.writeText(text).then(() => {
+      setCopiedIdx(idx);
+      setTimeout(() => setCopiedIdx(null), 1500);
+    }).catch(() => {});
+  };
+
   useEffect(() => {
     loadDossier();
-  }, []);
+  }, [location?.city, location?.state]);
 
   const loadDossier = async () => {
     try {
@@ -138,28 +208,17 @@ export default function RakshakFabWidget() {
       const cleanName = rawName.replace(/\(.*?\)/g, '').trim();
       const farmObj = farms && farms.length > 0 ? farms[0] : null;
 
-      setFarmerData({
-        name: cleanName,
-        farm: farmObj,
-        crops: allCrops,
-        profile: prof
-      });
+      setFarmerData({ name: cleanName, farm: farmObj, crops: allCrops, profile: prof });
 
-      // Construct Initial Dossier Welcome
+      const activeCity = location?.city || 'Meerut';
+      const activeState = location?.state || 'Uttar Pradesh';
+      const activeLocLabel = `${activeCity}, ${activeState}`;
       const greetWord = greeting || 'Namaste';
-      const farmName = farmObj?.farm_name || 'Anand Agro Farm';
-      const farmArea = farmObj ? `${farmObj.area} ${farmObj.area_unit}` : '18.5 Acres';
-      const location = farmObj?.location || (prof ? `${prof.district}, ${prof.state}` : 'Anand, Gujarat');
-
-      let cropSummary = 'Sharbati Wheat (HD-3226) & Hybrid Tomato';
-      if (allCrops && allCrops.length > 0) {
-        cropSummary = allCrops.map(c => `${c.crop_name} (${c.growth_stage || 'Active'})`).join(', ');
-      }
 
       setMessages([
         {
           sender_role: 'assistant',
-          content: `${greetWord} ${cleanName} ji! 🙏\n\nI am your persistent **Rakshak AI** copilot. I am synced with **${farmName}** (${farmArea}, ${location}) and your standing crops: **${cropSummary}**.\n\nYou can consult me anytime across any page for fertilizer plans, spray timings, market price forecasts, or disease remedies!`,
+          content: `${greetWord} **${cleanName}** ji! I am **Rakshak AI**, synced for **${activeLocLabel}**.\n\nAsk me anything about **any crop**, fertilizer NPK schedules, pest & disease remedies, live weather forecasts, or mandi prices.`,
           timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
         }
       ]);
@@ -176,9 +235,7 @@ export default function RakshakFabWidget() {
   };
 
   const handleRetry = () => {
-    if (lastQuery) {
-      handleSendMessage(lastQuery);
-    }
+    if (lastQuery) handleSendMessage(lastQuery);
   };
 
   useEffect(() => {
@@ -187,9 +244,18 @@ export default function RakshakFabWidget() {
     }
   }, [messages, isOpen, isMinimized, loading]);
 
+  useEffect(() => {
+    return () => {
+      if (micRecorderRef.current) micRecorderRef.current.cancel();
+      if (recognitionRef.current) {
+        try { recognitionRef.current.abort(); } catch {}
+      }
+    };
+  }, []);
+
   const handleSendMessage = async (textToSend) => {
-    const query = textToSend || input;
-    if (!query.trim()) return;
+    const query = (textToSend || input).trim();
+    if (!query || loading) return;
 
     setLastQuery(query);
     setErrorState(null);
@@ -200,10 +266,26 @@ export default function RakshakFabWidget() {
     setLoading(true);
 
     try {
-      const res = await api.chatAssistant(query, activeConversationId);
+      const activeLocLabel = location?.city ? `${location.city}, ${location.state}` : 'Meerut, Uttar Pradesh';
+      const activeCrops = (farmerData.crops || []).map(c => c.crop_name).filter(Boolean);
+      const historySlice = messages.slice(-6).map(m => ({
+        sender_role: m.sender_role,
+        content: m.content
+      }));
+
+      const res = await api.chatAssistant(query, activeConversationId, {
+        location: activeLocLabel,
+        latitude: location?.latitude,
+        longitude: location?.longitude,
+        language: currentLanguageObj?.code || 'en',
+        active_crops: activeCrops,
+        history: historySlice
+      });
+
       if (res.conversation_id) {
         setActiveConversationId(res.conversation_id);
       }
+
       setMessages(prev => [...prev, {
         sender_role: 'assistant',
         content: res.response || res.reply || 'Analysis completed for your query.',
@@ -212,162 +294,170 @@ export default function RakshakFabWidget() {
       }]);
     } catch (err) {
       setErrorState(err.message || 'Error communicating with agricultural knowledge engine.');
-      setMessages(prev => [...prev, {
-        sender_role: 'assistant',
-        content: 'I encountered a temporary communication hitch. Please verify your query or try again in a moment.',
-        timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-      }]);
     } finally {
       setLoading(false);
     }
   };
 
   const sampleQuestions = [
-    'What is the recommended fertilizer schedule for wheat right now?',
-    'Should I irrigate today based on the weather forecast?',
-    'What are the current mandi rates for Sharbati Wheat in Anand?'
+    'NPK fertilizer for Tomato?',
+    `Weather forecast in ${location?.city || 'Meerut'}?`,
+    'Best winter (Rabi) crops?',
+    'Onion mandi price forecast?'
   ];
 
   return (
-    <div style={{ position: 'fixed', bottom: '26px', right: '26px', zIndex: 1200 }}>
-      {/* Floating Action Button (FAB) when collapsed - Prominent High-Contrast AI Copilot */}
+    <div style={{ position: 'fixed', bottom: '24px', right: '24px', zIndex: 1200 }}>
+      {/* Floating Launcher Button */}
       {!isOpen && (
         <button
           type="button"
           onClick={() => { setIsOpen(true); setIsMinimized(false); }}
           className="rakshak-fab-button"
-          title="Rakshak AI Copilot • Multilingual Voice & Crop Intelligence"
+          title="Rakshak AI Copilot"
           style={{
-            width: '60px',
-            height: '60px',
+            width: '56px',
+            height: '56px',
             borderRadius: '50%',
-            background: 'linear-gradient(135deg, #092619 0%, #164e34 100%)',
-            color: '#ffffff',
-            border: '2.5px solid #f59e0b',
-            boxShadow: '0 8px 28px rgba(18, 53, 36, 0.45), 0 0 22px rgba(245, 158, 11, 0.35)',
+            background: 'linear-gradient(135deg, #064E3B 0%, #046A4E 100%)',
+            color: '#FFFFFF',
+            border: '2px solid #10B981',
+            boxShadow: '0 10px 28px rgba(6, 78, 59, 0.38)',
             cursor: 'pointer',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
             position: 'relative',
-            transition: 'all 0.25s cubic-bezier(0.16, 1, 0.3, 1)',
+            transition: 'all 0.22s cubic-bezier(0.16, 1, 0.3, 1)',
             padding: 0
           }}
           onMouseEnter={(e) => {
-            e.currentTarget.style.transform = 'scale(1.12) translateY(-2px)';
-            e.currentTarget.style.borderColor = '#fbbf24';
-            e.currentTarget.style.boxShadow = '0 12px 36px rgba(18, 53, 36, 0.55), 0 0 28px rgba(245, 158, 11, 0.5)';
+            e.currentTarget.style.transform = 'scale(1.08) translateY(-2px)';
+            e.currentTarget.style.boxShadow = '0 14px 32px rgba(6, 78, 59, 0.45), 0 0 18px rgba(16, 185, 129, 0.35)';
           }}
           onMouseLeave={(e) => {
             e.currentTarget.style.transform = 'scale(1) translateY(0)';
-            e.currentTarget.style.borderColor = '#f59e0b';
-            e.currentTarget.style.boxShadow = '0 8px 28px rgba(18, 53, 36, 0.45), 0 0 22px rgba(245, 158, 11, 0.35)';
+            e.currentTarget.style.boxShadow = '0 10px 28px rgba(6, 78, 59, 0.38)';
           }}
         >
-          {/* Prominent Custom Agricultural AI Logo */}
-          <CustomAgriLogo size={30} variant="icon" />
-          
-          {/* Prominent High-Contrast AI Badge */}
-          <span 
-            style={{
-              position: 'absolute',
-              top: '-4px',
-              right: '-4px',
-              background: '#f59e0b',
-              color: '#092619',
-              fontSize: '0.62rem',
-              fontWeight: 900,
-              padding: '1px 5px',
-              borderRadius: '999px',
-              border: '2px solid #092619',
-              boxShadow: '0 2px 6px rgba(0,0,0,0.3)',
-              letterSpacing: '0.04em',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '3px'
-            }} 
-          >
-            <span style={{ width: '5px', height: '5px', borderRadius: '50%', background: '#10b981', display: 'inline-block' }} />
+          <CustomAgriLogo size={28} variant="icon" />
+          <span style={{
+            position: 'absolute',
+            top: '-3px',
+            right: '-3px',
+            background: '#10B981',
+            color: '#FFFFFF',
+            fontSize: '0.58rem',
+            fontWeight: 900,
+            padding: '1px 5px',
+            borderRadius: '999px',
+            border: '2px solid #FFFFFF',
+            letterSpacing: '0.04em'
+          }}>
             AI
           </span>
         </button>
       )}
 
-      {/* Floating Chat Drawer Window */}
+      {/* Floating Copilot Window */}
       {isOpen && (
-        <div 
+        <div
           className="rakshak-modal-window animate-scale-in"
           style={{
-            width: isMinimized ? '300px' : '410px',
-            maxWidth: 'calc(100vw - 32px)',
-            height: isMinimized ? '52px' : '590px',
-            maxHeight: 'calc(100vh - 80px)',
-            background: '#ffffff',
-            borderRadius: '18px',
-            border: '1px solid rgba(27, 56, 43, 0.14)',
-            boxShadow: '0 16px 44px rgba(18, 53, 36, 0.25), 0 4px 14px rgba(0, 0, 0, 0.08)',
+            width: isMinimized ? '300px' : '405px',
+            maxWidth: 'calc(100vw - 28px)',
+            height: isMinimized ? '56px' : '585px',
+            maxHeight: 'calc(100vh - 76px)',
+            background: '#FFFFFF',
+            borderRadius: '20px',
+            border: '1px solid rgba(6, 78, 59, 0.14)',
+            boxShadow: '0 20px 50px rgba(6, 78, 59, 0.24), 0 4px 16px rgba(0, 0, 0, 0.08)',
             display: 'flex',
             flexDirection: 'column',
             overflow: 'hidden',
             transition: 'all 0.22s cubic-bezier(0.16, 1, 0.3, 1)'
           }}
         >
-          {/* Header Bar */}
+          {/* Unified Deep Forest Header */}
           <div style={{
-            background: 'linear-gradient(135deg, #0f291e 0%, #16382a 100%)',
-            padding: '12px 16px',
-            color: '#ffffff',
+            background: 'linear-gradient(135deg, #064E3B 0%, #046A4E 100%)',
+            padding: '12px 14px',
+            color: '#FFFFFF',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
-            flexShrink: 0,
-            borderBottom: '1px solid rgba(255, 255, 255, 0.1)'
+            flexShrink: 0
           }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-              <CustomAgriLogo size={30} variant="icon" />
-              <div>
-                <div style={{ 
-                  fontSize: '0.92rem', 
-                  fontWeight: 800, 
-                  color: '#ffffff',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '6px'
-                }}>
-                  Rakshak AI
-                  <span style={{ 
-                    fontSize: '0.64rem', 
-                    background: 'rgba(245, 158, 11, 0.25)', 
-                    color: '#fef3c7', 
-                    padding: '1px 6px', 
-                    borderRadius: '4px',
-                    fontWeight: 700 
-                  }}>
-                    PROACTIVE
-                  </span>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', minWidth: 0 }}>
+              <div style={{
+                width: '34px',
+                height: '34px',
+                borderRadius: '10px',
+                background: 'rgba(255, 255, 255, 0.10)',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                flexShrink: 0
+              }}>
+                <CustomAgriLogo size={22} variant="icon" />
+              </div>
+              <div style={{ minWidth: 0 }}>
+                <div style={{ fontSize: '0.92rem', fontWeight: 800, color: '#FFFFFF', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                  <span>Rakshak AI</span>
+                  <span style={{
+                    width: '7px',
+                    height: '7px',
+                    borderRadius: '50%',
+                    background: '#10B981',
+                    display: 'inline-block'
+                  }} />
                 </div>
                 {!isMinimized && (
-                  <div style={{ fontSize: '0.68rem', color: '#88b89e' }}>
-                    Synced: {farmerData.name} • Anand, Gujarat
+                  <div style={{
+                    fontSize: '0.68rem',
+                    color: '#A7F3D0',
+                    whiteSpace: 'nowrap',
+                    overflow: 'hidden',
+                    textOverflow: 'ellipsis'
+                  }}>
+                    {farmerData.name} • {location?.city || 'Meerut'}, {location?.state || 'Uttar Pradesh'}
                   </div>
                 )}
               </div>
             </div>
 
-            {/* Window Controls */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '2px' }}>
+              {activeMode === 'chat' && !isMinimized && (
+                <button
+                  type="button"
+                  onClick={handleClearChat}
+                  title="New chat"
+                  style={{
+                    background: 'transparent',
+                    border: 'none',
+                    color: 'rgba(255, 255, 255, 0.78)',
+                    cursor: 'pointer',
+                    padding: '6px',
+                    borderRadius: '8px',
+                    display: 'flex'
+                  }}
+                >
+                  <Trash2 size={15} />
+                </button>
+              )}
               <button
                 type="button"
                 onClick={() => setIsMinimized(!isMinimized)}
+                title={isMinimized ? 'Expand' : 'Minimize'}
                 style={{
                   background: 'transparent',
                   border: 'none',
-                  color: 'rgba(255, 255, 255, 0.75)',
+                  color: 'rgba(255, 255, 255, 0.78)',
                   cursor: 'pointer',
                   padding: '6px',
-                  borderRadius: '6px'
+                  borderRadius: '8px',
+                  display: 'flex'
                 }}
-                title={isMinimized ? 'Expand' : 'Minimize'}
               >
                 {isMinimized ? <Maximize2 size={15} /> : <Minimize2 size={15} />}
               </button>
@@ -378,483 +468,390 @@ export default function RakshakFabWidget() {
                   setSpeakingIdx(null);
                   setIsOpen(false);
                 }}
+                title="Close"
                 style={{
                   background: 'transparent',
                   border: 'none',
-                  color: 'rgba(255, 255, 255, 0.75)',
+                  color: 'rgba(255, 255, 255, 0.78)',
                   cursor: 'pointer',
                   padding: '6px',
-                  borderRadius: '6px'
+                  borderRadius: '8px',
+                  display: 'flex'
                 }}
-                title="Close Widget"
               >
                 <X size={16} />
               </button>
             </div>
           </div>
 
-          {/* Body Section (Hidden when minimized) */}
           {!isMinimized && (
             <>
-              {/* Mode Switcher Bar */}
+              {/* Compact Segmented Mode Bar */}
               <div style={{
                 display: 'flex',
-                background: '#eef5f1',
-                borderBottom: '1px solid rgba(27, 56, 43, 0.1)',
-                padding: '4px 8px',
+                background: '#F3F7F5',
+                borderBottom: '1px solid rgba(6, 78, 59, 0.08)',
+                padding: '6px 10px',
                 gap: '6px',
+                alignItems: 'center',
                 flexShrink: 0
               }}>
-                <button
-                  type="button"
-                  onClick={() => setActiveMode('voice')}
-                  style={{
-                    flex: 1,
-                    padding: '6px 10px',
-                    borderRadius: '8px',
-                    border: 'none',
-                    background: activeMode === 'voice' ? '#123524' : 'transparent',
-                    color: activeMode === 'voice' ? '#ffffff' : '#33503f',
-                    fontSize: '0.76rem',
-                    fontWeight: activeMode === 'voice' ? 800 : 600,
-                    cursor: 'pointer',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    gap: '6px',
-                    transition: 'all 0.15s ease'
-                  }}
-                >
-                  <Sparkles size={14} color={activeMode === 'voice' ? '#f59e0b' : '#10b981'} />
-                  ElevenLabs Voice Agent
-                </button>
                 <button
                   type="button"
                   onClick={() => setActiveMode('chat')}
                   style={{
                     flex: 1,
                     padding: '6px 10px',
-                    borderRadius: '8px',
+                    borderRadius: '9px',
                     border: 'none',
-                    background: activeMode === 'chat' ? '#123524' : 'transparent',
-                    color: activeMode === 'chat' ? '#ffffff' : '#33503f',
+                    background: activeMode === 'chat' ? '#FFFFFF' : 'transparent',
+                    color: activeMode === 'chat' ? '#064E3B' : '#4B5563',
                     fontSize: '0.76rem',
-                    fontWeight: activeMode === 'chat' ? 800 : 600,
+                    fontWeight: 700,
                     cursor: 'pointer',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
                     gap: '6px',
+                    boxShadow: activeMode === 'chat' ? '0 1px 4px rgba(6, 78, 59, 0.10)' : 'none',
                     transition: 'all 0.15s ease'
                   }}
                 >
-                  <MessageSquare size={14} />
-                  Kisan Agri Chat
+                  <MessageSquare size={13} color={activeMode === 'chat' ? '#10B981' : '#6B7280'} />
+                  <span>Chat Advisor</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setActiveMode('voice')}
+                  style={{
+                    flex: 1,
+                    padding: '6px 10px',
+                    borderRadius: '9px',
+                    border: 'none',
+                    background: activeMode === 'voice' ? '#FFFFFF' : 'transparent',
+                    color: activeMode === 'voice' ? '#064E3B' : '#4B5563',
+                    fontSize: '0.76rem',
+                    fontWeight: 700,
+                    cursor: 'pointer',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    gap: '6px',
+                    boxShadow: activeMode === 'voice' ? '0 1px 4px rgba(6, 78, 59, 0.10)' : 'none',
+                    transition: 'all 0.15s ease'
+                  }}
+                >
+                  <Sparkles size={13} color={activeMode === 'voice' ? '#F59E0B' : '#6B7280'} />
+                  <span>Voice Copilot</span>
                 </button>
               </div>
 
               {activeMode === 'voice' ? (
                 <div style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column' }}>
-                  <ElevenLabsVoiceAssistant variant="compact" onClose={() => {
-                    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-                    setSpeakingIdx(null);
-                    setIsOpen(false);
-                  }} />
+                  <VoiceAssistant
+                    variant="compact"
+                    onClose={() => {
+                      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+                      setSpeakingIdx(null);
+                      setIsOpen(false);
+                    }}
+                  />
                 </div>
               ) : (
                 <>
-                  {/* Context Strip with Clear Chat & Stop Voice */}
+                  {/* Messages Area */}
                   <div style={{
-                    background: '#f4f8f5',
-                    padding: '6px 14px',
-                    borderBottom: '1px solid rgba(27, 56, 43, 0.08)',
+                    flex: 1,
+                    padding: '14px',
+                    overflowY: 'auto',
                     display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
-                    fontSize: '0.72rem',
-                    color: '#2d5740',
-                    fontWeight: 600
+                    flexDirection: 'column',
+                    gap: '12px',
+                    background: '#F8FBF9'
                   }}>
-                    <span style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-                      <ShieldCheck size={13} color="#10b981" />
-                      ICAR Knowledge Core Active
-                    </span>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                      {speakingIdx !== null && (
+                    {messages.map((m, idx) => {
+                      const isUser = m.sender_role === 'user';
+                      return (
+                        <div
+                          key={idx}
+                          style={{
+                            display: 'flex',
+                            gap: '8px',
+                            maxWidth: '92%',
+                            alignSelf: isUser ? 'flex-end' : 'flex-start',
+                            flexDirection: isUser ? 'row-reverse' : 'row'
+                          }}
+                        >
+                          <div style={{
+                            width: '26px',
+                            height: '26px',
+                            borderRadius: '8px',
+                            background: isUser ? '#10B981' : '#064E3B',
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            flexShrink: 0,
+                            marginTop: '2px'
+                          }}>
+                            {isUser ? <User size={14} color="#FFFFFF" /> : <CustomAgriLogo size={15} variant="icon" />}
+                          </div>
+
+                          <div style={{
+                            padding: '10px 13px',
+                            borderRadius: isUser ? '14px 4px 14px 14px' : '4px 14px 14px 14px',
+                            background: isUser ? 'linear-gradient(135deg, #064E3B 0%, #046A4E 100%)' : '#FFFFFF',
+                            color: isUser ? '#FFFFFF' : '#1F2937',
+                            border: isUser ? 'none' : '1px solid rgba(6, 78, 59, 0.10)',
+                            boxShadow: '0 2px 8px rgba(6, 78, 59, 0.04)',
+                            fontSize: '0.82rem'
+                          }}>
+                            <AiMessageContent text={m.content} inverted={isUser} />
+
+                            <div style={{
+                              marginTop: '7px',
+                              display: 'flex',
+                              justifyContent: 'space-between',
+                              alignItems: 'center',
+                              gap: '8px'
+                            }}>
+                              <span style={{ fontSize: '0.62rem', color: isUser ? '#A7F3D0' : '#9CA3AF' }}>
+                                {m.timestamp}
+                              </span>
+                              {!isUser && (
+                                <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+                                  <button
+                                    type="button"
+                                    onClick={() => handleCopyMessage(m.content, idx)}
+                                    style={{
+                                      background: '#F9FAFB',
+                                      border: '1px solid rgba(6, 78, 59, 0.10)',
+                                      borderRadius: '999px',
+                                      padding: '2px 7px',
+                                      fontSize: '0.64rem',
+                                      color: copiedIdx === idx ? '#059669' : '#6B7280',
+                                      cursor: 'pointer',
+                                      display: 'inline-flex',
+                                      alignItems: 'center',
+                                      gap: '3px',
+                                      fontWeight: 600
+                                    }}
+                                  >
+                                    {copiedIdx === idx ? <Check size={10} /> : <Copy size={10} />}
+                                    <span>{copiedIdx === idx ? 'Copied' : 'Copy'}</span>
+                                  </button>
+                                  <button
+                                    type="button"
+                                    onClick={() => handleSpeakMessage(m.content, idx)}
+                                    style={{
+                                      background: speakingIdx === idx ? '#FEE2E2' : '#ECFDF5',
+                                      border: speakingIdx === idx ? '1px solid #FCA5A5' : '1px solid #A7F3D0',
+                                      borderRadius: '999px',
+                                      padding: '2px 7px',
+                                      fontSize: '0.64rem',
+                                      color: speakingIdx === idx ? '#B91C1C' : '#065F46',
+                                      display: 'inline-flex',
+                                      alignItems: 'center',
+                                      gap: '3px',
+                                      cursor: 'pointer',
+                                      fontWeight: 700
+                                    }}
+                                  >
+                                    {speakingIdx === idx ? <Square size={9} fill="currentColor" /> : <Play size={9} fill="currentColor" />}
+                                    <span>{speakingIdx === idx ? 'Stop' : 'Listen'}</span>
+                                  </button>
+                                </div>
+                              )}
+                            </div>
+
+                            {m.sources && m.sources.length > 0 && (
+                              <div style={{ marginTop: '6px', display: 'flex', flexWrap: 'wrap', gap: '4px' }}>
+                                {m.sources.slice(0, 2).map((s, sIdx) => (
+                                  <span
+                                    key={sIdx}
+                                    style={{
+                                      background: '#ECFDF5',
+                                      color: '#065F46',
+                                      padding: '2px 7px',
+                                      borderRadius: '6px',
+                                      border: '1px solid #A7F3D0',
+                                      fontSize: '0.64rem',
+                                      fontWeight: 600
+                                    }}
+                                  >
+                                    <ShieldCheck size={10} style={{ display: 'inline', verticalAlign: '-1px', marginRight: '3px' }} />
+                                    {s.title || s}
+                                  </span>
+                                ))}
+                              </div>
+                            )}
+                          </div>
+                        </div>
+                      );
+                    })}
+
+                    {loading && (
+                      <div style={{
+                        padding: '10px 12px',
+                        background: '#FFFFFF',
+                        borderRadius: '14px',
+                        border: '1px solid rgba(6, 78, 59, 0.10)',
+                        maxWidth: '85%'
+                      }}>
+                        <WavyProgressLoader compact={true} text="Generating agronomic guidance..." />
+                      </div>
+                    )}
+
+                    {errorState && (
+                      <div style={{
+                        padding: '8px 12px',
+                        background: '#FEF2F2',
+                        border: '1px solid #FCA5A5',
+                        borderRadius: '10px',
+                        color: '#991B1B',
+                        fontSize: '0.74rem',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'space-between',
+                        gap: '6px'
+                      }}>
+                        <span>{errorState}</span>
                         <button
                           type="button"
-                          onClick={() => {
-                            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-                            setSpeakingIdx(null);
-                          }}
+                          onClick={handleRetry}
                           style={{
-                            background: '#fee2e2',
-                            border: '1px solid #f87171',
-                            color: '#dc2626',
-                            borderRadius: '999px',
-                            padding: '1px 8px',
+                            background: '#DC2626',
+                            color: '#FFFFFF',
+                            border: 'none',
+                            borderRadius: '6px',
+                            padding: '3px 8px',
                             fontSize: '0.68rem',
-                            fontWeight: 800,
+                            fontWeight: 700,
                             cursor: 'pointer',
                             display: 'inline-flex',
                             alignItems: 'center',
-                            gap: '4px'
+                            gap: '3px'
                           }}
                         >
-                          <Square size={9} fill="#dc2626" />
-                          <span>Stop Voice / रोकें</span>
+                          <RotateCcw size={10} /> Retry
                         </button>
-                      )}
+                      </div>
+                    )}
+
+                    <div ref={messagesEndRef} />
+                  </div>
+
+                  {/* Sample Prompt Pills */}
+                  {messages.length <= 2 && (
+                    <div style={{
+                      padding: '8px 12px',
+                      background: '#FFFFFF',
+                      borderTop: '1px solid rgba(6, 78, 59, 0.06)',
+                      display: 'flex',
+                      gap: '6px',
+                      overflowX: 'auto',
+                      whiteSpace: 'nowrap'
+                    }}>
+                      {sampleQuestions.map((q, qIdx) => (
+                        <button
+                          key={qIdx}
+                          type="button"
+                          onClick={() => handleSendMessage(q)}
+                          style={{
+                            background: '#ECFDF5',
+                            border: '1px solid #A7F3D0',
+                            borderRadius: '999px',
+                            padding: '4px 10px',
+                            fontSize: '0.71rem',
+                            color: '#064E3B',
+                            cursor: 'pointer',
+                            fontWeight: 600,
+                            flexShrink: 0
+                          }}
+                        >
+                          {q}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+
+                  {/* Rounded Chat Input Bar */}
+                  <div style={{ padding: '10px 12px', background: '#FFFFFF', borderTop: '1px solid rgba(6, 78, 59, 0.08)' }}>
+                    <form
+                      onSubmit={(e) => { e.preventDefault(); handleSendMessage(); }}
+                      style={{
+                        display: 'flex',
+                        gap: '6px',
+                        alignItems: 'center',
+                        background: '#F9FAFB',
+                        border: isListening ? '1.5px solid #EF4444' : '1.5px solid rgba(6, 78, 59, 0.14)',
+                        borderRadius: '14px',
+                        padding: '4px 6px'
+                      }}
+                    >
                       <button
                         type="button"
-                        onClick={handleClearChat}
-                        title="Clear chat history"
+                        onClick={toggleSpeechRecognition}
+                        title={isListening ? 'Stop listening' : `Speak in ${currentLanguageObj.nativeName}`}
                         style={{
-                          background: 'transparent',
+                          width: '32px',
+                          height: '32px',
+                          borderRadius: '9px',
                           border: 'none',
-                          color: '#688273',
+                          background: isListening ? '#FEE2E2' : '#ECFDF5',
+                          color: isListening ? '#DC2626' : '#064E3B',
                           cursor: 'pointer',
-                          fontSize: '0.72rem',
-                          fontWeight: 700
-                        }}
-                        onMouseEnter={(e) => e.currentTarget.style.color = '#dc2626'}
-                        onMouseLeave={(e) => e.currentTarget.style.color = '#688273'}
-                      >
-                        Clear Chat
-                      </button>
-                    </div>
-                  </div>
-
-              {/* Messages Area */}
-              <div style={{
-                flex: 1,
-                padding: '16px',
-                overflowY: 'auto',
-                display: 'flex',
-                flexDirection: 'column',
-                gap: '12px',
-                background: '#fcfdfc'
-              }}>
-                {messages.map((m, idx) => {
-                  const isUser = m.sender_role === 'user';
-                  return (
-                    <div
-                      key={idx}
-                      style={{
-                        display: 'flex',
-                        flexDirection: 'column',
-                        alignItems: isUser ? 'flex-end' : 'flex-start',
-                        maxWidth: '90%',
-                        alignSelf: isUser ? 'flex-end' : 'flex-start'
-                      }}
-                    >
-                      <div style={{
-                        padding: '10px 14px',
-                        borderRadius: isUser ? '16px 16px 2px 16px' : '16px 16px 16px 2px',
-                        background: isUser ? '#123524' : '#ffffff',
-                        color: isUser ? '#ffffff' : '#16382a',
-                        border: isUser ? 'none' : '1px solid rgba(27, 56, 43, 0.1)',
-                        boxShadow: '0 2px 8px rgba(0, 0, 0, 0.04)',
-                        fontSize: '0.84rem',
-                        lineHeight: 1.45,
-                        whiteSpace: 'pre-wrap',
-                        position: 'relative'
-                      }}>
-                        {m.content}
-
-                        {/* Read Aloud Text-to-Speech Button for Assistant Responses */}
-                        {!isUser && (
-                          <div style={{ marginTop: '6px', display: 'flex', justifyContent: 'flex-end' }}>
-                            <button
-                              type="button"
-                              onClick={() => handleSpeakMessage(m.content, idx)}
-                              title={speakingIdx === idx ? "Stop Voice (आवाज़ रोकें)" : "Listen to advice (आवाज़ में सुनें)"}
-                              style={{
-                                background: speakingIdx === idx ? '#fee2e2' : '#f0fdf4',
-                                border: speakingIdx === idx ? '1px solid #f87171' : '1px solid #bbf7d0',
-                                borderRadius: '999px',
-                                padding: '2px 9px',
-                                fontSize: '0.68rem',
-                                color: speakingIdx === idx ? '#dc2626' : '#059669',
-                                display: 'inline-flex',
-                                alignItems: 'center',
-                                gap: '4px',
-                                cursor: 'pointer',
-                                fontWeight: 700
-                              }}
-                            >
-                              {speakingIdx === idx ? <Square size={10} fill="currentColor" /> : <Play size={10} fill="currentColor" />}
-                              <span>{speakingIdx === idx ? 'Stop / रोकें' : 'Play / सुनें'}</span>
-                            </button>
-                          </div>
-                        )}
-                        {/* Message Timestamp */}
-                        {m.timestamp && (
-                          <div style={{
-                            fontSize: '0.62rem',
-                            color: isUser ? '#a7f3d0' : '#94a3b8',
-                            marginTop: '4px',
-                            textAlign: isUser ? 'right' : 'left'
-                          }}>
-                            {m.timestamp}
-                          </div>
-                        )}
-                      </div>
-
-                      {/* Sources / Citations if available */}
-                      {m.sources && m.sources.length > 0 && (
-                        <div style={{
-                          marginTop: '4px',
                           display: 'flex',
-                          flexWrap: 'wrap',
-                          gap: '4px',
-                          fontSize: '0.68rem'
-                        }}>
-                          {m.sources.map((s, sIdx) => (
-                            <span 
-                              key={sIdx}
-                              style={{
-                                background: '#edf5f0',
-                                color: '#1b4d36',
-                                padding: '1px 6px',
-                                borderRadius: '4px',
-                                border: '1px solid #c9e2d3'
-                              }}
-                            >
-                              📚 {s.title || s}
-                            </span>
-                          ))}
-                        </div>
-                      )}
-                    </div>
-                  );
-                })}
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          flexShrink: 0
+                        }}
+                      >
+                        {isListening ? <MicOff size={15} /> : <Mic size={15} color="#10B981" />}
+                      </button>
 
-                {/* Progressive Wave Loader while answering */}
-                {loading && (
-                  <div style={{
-                    padding: '8px 12px',
-                    background: '#ffffff',
-                    borderRadius: '12px',
-                    border: '1px solid rgba(27, 56, 43, 0.1)',
-                    maxWidth: '85%'
-                  }}>
-                    <WavyProgressLoader 
-                      compact={true} 
-                      text="Synthesizing ICAR & localized telemetry..." 
-                    />
+                      <input
+                        type="text"
+                        value={input}
+                        onChange={(e) => setInput(e.target.value)}
+                        placeholder={isListening ? t('nav.listening', 'Listening...') : 'Ask about any crop, weather, price...'}
+                        style={{
+                          flex: 1,
+                          padding: '6px 4px',
+                          border: 'none',
+                          fontSize: '0.82rem',
+                          color: '#064E3B',
+                          outline: 'none',
+                          background: 'transparent'
+                        }}
+                      />
+
+                      <button
+                        type="submit"
+                        disabled={loading || !input.trim()}
+                        style={{
+                          width: '32px',
+                          height: '32px',
+                          background: input.trim() && !loading ? '#064E3B' : '#D1D5DB',
+                          color: '#FFFFFF',
+                          border: 'none',
+                          borderRadius: '9px',
+                          cursor: input.trim() && !loading ? 'pointer' : 'not-allowed',
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          flexShrink: 0
+                        }}
+                      >
+                        <Send size={14} />
+                      </button>
+                    </form>
                   </div>
-                )}
-                {errorState && (
-                  <div style={{
-                    padding: '8px 12px',
-                    background: '#fef2f2',
-                    border: '1px solid #fecaca',
-                    borderRadius: '10px',
-                    color: '#991b1b',
-                    fontSize: '0.74rem',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
-                    gap: '6px'
-                  }}>
-                    <span>{errorState}</span>
-                    <button
-                      type="button"
-                      onClick={handleRetry}
-                      style={{
-                        background: '#dc2626',
-                        color: '#ffffff',
-                        border: 'none',
-                        borderRadius: '4px',
-                        padding: '2px 6px',
-                        fontSize: '0.7rem',
-                        fontWeight: 700,
-                        cursor: 'pointer',
-                        display: 'flex',
-                        alignItems: 'center',
-                        gap: '3px'
-                      }}
-                    >
-                      <RotateCcw size={10} /> Retry
-                    </button>
-                  </div>
-                )}
-
-                <div ref={messagesEndRef} />
-              </div>
-
-              {/* Sample Prompt Pills */}
-              {messages.length <= 2 && (
-                <div style={{
-                  padding: '8px 14px',
-                  background: '#f9fbf9',
-                  borderTop: '1px solid rgba(27, 56, 43, 0.06)',
-                  display: 'flex',
-                  gap: '6px',
-                  overflowX: 'auto',
-                  whiteSpace: 'nowrap'
-                }}>
-                  {sampleQuestions.map((q, qIdx) => (
-                    <button
-                      key={qIdx}
-                      type="button"
-                      onClick={() => handleSendMessage(q)}
-                      style={{
-                        background: '#ffffff',
-                        border: '1px solid rgba(27, 56, 43, 0.12)',
-                        borderRadius: '999px',
-                        padding: '4px 10px',
-                        fontSize: '0.72rem',
-                        color: '#2d5740',
-                        cursor: 'pointer',
-                        fontWeight: 500,
-                        transition: 'all 0.15s ease',
-                        flexShrink: 0
-                      }}
-                      onMouseEnter={(e) => {
-                        e.currentTarget.style.borderColor = '#10b981';
-                        e.currentTarget.style.background = '#edf7f1';
-                      }}
-                      onMouseLeave={(e) => {
-                        e.currentTarget.style.borderColor = 'rgba(27, 56, 43, 0.12)';
-                        e.currentTarget.style.background = '#ffffff';
-                      }}
-                    >
-                      {q}
-                    </button>
-                  ))}
-                </div>
+                </>
               )}
-
-              {/* Active Voice Listening Banner */}
-              {isListening && (
-                <div style={{
-                  background: 'linear-gradient(90deg, #fef2f2 0%, #fee2e2 100%)',
-                  padding: '6px 14px',
-                  borderTop: '1px solid #fca5a5',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  fontSize: '0.76rem',
-                  color: '#991b1b',
-                  fontWeight: 700
-                }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                    <span style={{
-                      width: '8px',
-                      height: '8px',
-                      borderRadius: '50%',
-                      background: '#ef4444',
-                      display: 'inline-block',
-                      animation: 'pulse 1s infinite'
-                    }} />
-                    <span>{t('nav.listening', 'Listening... Speak now')} ({currentLanguageObj.nativeName})</span>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={toggleSpeechRecognition}
-                    style={{
-                      background: 'transparent',
-                      border: 'none',
-                      color: '#b91c1c',
-                      cursor: 'pointer',
-                      fontWeight: 800,
-                      fontSize: '0.72rem'
-                    }}
-                  >
-                    Done / बंद करें
-                  </button>
-                </div>
-              )}
-
-              {/* Chat Input Bar */}
-              <form 
-                onSubmit={(e) => { e.preventDefault(); handleSendMessage(); }}
-                style={{
-                  padding: '10px 14px',
-                  background: '#ffffff',
-                  borderTop: '1px solid rgba(27, 56, 43, 0.08)',
-                  display: 'flex',
-                  gap: '8px',
-                  alignItems: 'center'
-                }}
-              >
-                {/* Multilingual Voice Microphone Button */}
-                <button
-                  type="button"
-                  onClick={toggleSpeechRecognition}
-                  title={isListening ? "Stop listening" : `Speak in ${currentLanguageObj.nativeName} (बोलकर पूछें)`}
-                  style={{
-                    background: isListening ? '#fee2e2' : '#edf5f0',
-                    border: isListening ? '1.5px solid #ef4444' : '1px solid rgba(27, 56, 43, 0.15)',
-                    borderRadius: '10px',
-                    padding: '8px 10px',
-                    cursor: 'pointer',
-                    color: isListening ? '#dc2626' : '#123524',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    gap: '4px',
-                    transition: 'all 0.2s ease',
-                    flexShrink: 0
-                  }}
-                >
-                  {isListening ? (
-                    <MicOff size={16} color="#dc2626" />
-                  ) : (
-                    <Mic size={16} color="#10b981" />
-                  )}
-                  <span style={{ fontSize: '0.7rem', fontWeight: 800 }}>
-                    {isListening ? 'Stop' : 'Voice'}
-                  </span>
-                </button>
-
-                <input 
-                  type="text"
-                  value={input}
-                  onChange={(e) => setInput(e.target.value)}
-                  placeholder={isListening ? `${t('nav.listening', 'Listening...')}` : `${t('nav.voicePlaceholder', 'Ask Rakshak or tap mic to speak in Hindi...')}`}
-                  style={{
-                    flex: 1,
-                    padding: '9px 12px',
-                    borderRadius: '10px',
-                    border: isListening ? '1.5px solid #ef4444' : '1px solid rgba(27, 56, 43, 0.15)',
-                    fontSize: '0.84rem',
-                    color: '#16382a',
-                    outline: 'none',
-                    background: isListening ? '#fffdfd' : '#ffffff'
-                  }}
-                  onFocus={(e) => { e.target.style.borderColor = '#10b981'; }}
-                  onBlur={(e) => { if (!isListening) e.target.style.borderColor = 'rgba(27, 56, 43, 0.15)'; }}
-                />
-                <button
-                  type="submit"
-                  disabled={loading || !input.trim()}
-                  style={{
-                    background: input.trim() ? '#123524' : '#d2ddd7',
-                    color: '#ffffff',
-                    border: 'none',
-                    borderRadius: '10px',
-                    padding: '9px 13px',
-                    cursor: input.trim() ? 'pointer' : 'default',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    transition: 'all 0.2s ease',
-                    flexShrink: 0
-                  }}
-                >
-                  <Send size={15} />
-                </button>
-              </form>
             </>
           )}
-        </>
+        </div>
       )}
     </div>
-  )}
-</div>
-
   );
 }

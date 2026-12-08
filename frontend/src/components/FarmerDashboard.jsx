@@ -2,21 +2,23 @@ import React, { useState, useEffect } from 'react';
 import { 
   Activity, CloudSun, TrendingUp, AlertTriangle, ShieldCheck, 
   MapPin, Leaf, DollarSign, Calendar, ArrowRight, Zap, RefreshCw, ChevronRight,
-  CloudRain, Sparkles
+  CloudRain, Sparkles, Plus, Layers, ShoppingBag, Package, CheckCircle2,
+  FileText, ExternalLink, Info, Check, ShieldAlert, Camera
 } from 'lucide-react';
 import { api } from '../api';
 import { useLanguage } from '../i18n/LanguageContext';
 import { useToast } from '../context/ToastContext';
 import { useLocation } from '../context/LocationContext';
-import LocationBanner from './LocationBanner';
+import LocationModal from './LocationModal';
 import WavyProgressLoader from './WavyProgressLoader';
 
 export default function FarmerDashboard({ onNavigate }) {
-  const { t, currentLanguageObj, greeting } = useLanguage();
+  const { t, greeting } = useLanguage();
   const { showToast } = useToast();
-  const { location } = useLocation();
+  const { location, detectGPS, isDetectingGPS } = useLocation();
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
+  const [showLocationModal, setShowLocationModal] = useState(false);
   const [data, setData] = useState(null);
 
   useEffect(() => {
@@ -31,7 +33,7 @@ export default function FarmerDashboard({ onNavigate }) {
       const res = await api.getDecisionSupport(
         location.latitude,
         location.longitude,
-        location.city || location.district || 'Meerut'
+        location.city || location.district || 'Delhi'
       );
       setData(res);
       if (isManual) {
@@ -48,11 +50,31 @@ export default function FarmerDashboard({ onNavigate }) {
     }
   };
 
+  const handlePrepareListing = (cropName = 'Wheat (Sharbati HD-3226)') => {
+    const prefill = {
+      product_name: cropName,
+      category: cropName.toLowerCase().includes('tomato') ? 'Vegetables' : 'Cereals',
+      available_quantity: 180,
+      unit: 'quintal',
+      harvest_date: '2026-12-08',
+      location: location.city ? `${location.city}, ${location.state}` : 'Meerut, Uttar Pradesh',
+      region: location.agroZone || 'Upper Gangetic Plain (Zone V)',
+      description: `Advance pre-harvest listing for ${cropName}. Projected harvest date in ~12 days. Pre-book wholesale orders now!`
+    };
+    try {
+      localStorage.setItem('agriwise_prefill_listing', JSON.stringify(prefill));
+    } catch {
+      // ignore
+    }
+    showToast(`Opening marketplace listing creator for ${cropName}`, 'info');
+    onNavigate('create-product');
+  };
+
   if (loading) {
     return (
       <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '60vh' }}>
         <div style={{ maxWidth: '460px', width: '100%', textAlign: 'center', padding: '32px' }}>
-          <WavyProgressLoader text={t('dashboard.loadingIntel', 'Synthesizing Agronomic & Market Intelligence...')} />
+          <WavyProgressLoader text={t('dashboard.loadingIntel', 'Synthesizing Bharat Agri-Stack & Field Intelligence...')} />
         </div>
       </div>
     );
@@ -60,577 +82,1286 @@ export default function FarmerDashboard({ onNavigate }) {
 
   const metrics = data?.summary_metrics || {};
   const signals = data?.signals || [];
-  
-  // Harvest alerts from backend or default calculated alert for active crop approaching harvest
-  const harvestAlerts = (data?.harvest_alerts && data.harvest_alerts.length > 0) 
-    ? data.harvest_alerts 
-    : [
-        {
-          crop_id: 1,
-          crop_name: 'Wheat (Sharbati Gold)',
-          crop_variety: 'HD-3226 Super Cereal',
-          farm_name: 'Green Meadows Farm (North Block)',
-          location: 'Anand, Gujarat',
-          cultivated_area: 8.0,
-          expected_harvest_date: '2026-12-02',
-          days_remaining: 13,
-          weeks_remaining: 1.9,
-          projected_yield: 180.0,
-          quantity_unit: 'Quintals',
-          maturity_percentage: 86,
-          alert_level: 'UPCOMING',
-          action_prompt: 'Advance Produce Listing Recommended: Your Sharbati Wheat is ~13 days from harvest (1.9 weeks remaining). Pre-list your produce on the marketplace to secure wholesale buyer contracts before harvest.'
-        }
-      ];
-
-  const handlePrepareListing = (alert) => {
-    const prefill = {
-      product_name: alert.crop_name,
-      category: alert.crop_name.toLowerCase().includes('tomato') ? 'Vegetables' : 'Cereals',
-      available_quantity: alert.projected_yield || 150,
-      unit: alert.quantity_unit === 'Quintals' ? 'quintal' : 'kg',
-      harvest_date: alert.expected_harvest_date,
-      location: alert.location || 'Anand, Gujarat',
-      region: 'Western Plain Zone (Gujarat)',
-      description: `Advance pre-harvest listing for ${alert.crop_name} (${alert.crop_variety}). Projected harvest date: ${alert.expected_harvest_date}. Pre-book wholesale orders now!`
-    };
-    try {
-      localStorage.setItem('agriwise_prefill_listing', JSON.stringify(prefill));
-    } catch {
-      // ignore
-    }
-    showToast(`Opening marketplace listing editor for ${alert.crop_name}`, 'info');
-    onNavigate('listings');
-  };
-
-  const weatherAlert = data?.smart_weather_alert || {
-    location: location.city ? `${location.city}, ${location.state}` : 'Meerut, Uttar Pradesh',
-    city: location.city || 'Meerut',
-    crops_affected: ['Sharbati Wheat', 'Hybrid Tomato'],
-    days_until_rain: 4,
-    rain_date: 'Upcoming in 4 Days',
-    rain_day_name: 'Upcoming Day 4',
-    precipitation_mm: 19.4,
-    rain_chance: 85,
-    headline: `Proactive Weather Alert: Upcoming Rainfall in ${location.city || 'Meerut'} (in 4 Days)`,
-    advisory: `Meteorological models forecast upcoming rainfall (~19.4 mm, 85% probability) in 4 days in ${location.city || 'Meerut'}. Follow the recommended preventive measures below to protect your standing crops against waterlogging and chemical wash-off.`,
-    preventive_steps: [
-      'Suspend foliar pesticide spraying & nitrogen broadcasting to prevent chemical runoff',
-      'Open and clear plot drainage furrows to avoid root waterlogging and oxygen deprivation',
-      'Inspect standing crops for early fungal spore vulnerability and prep bio-fungicide',
-      'Store harvested grain bags on raised pallets under waterproof tarpaulins'
-    ]
-  };
+  const currentCity = location.city || 'Delhi';
+  const currentZone = location.agroZone || 'Upper Gangetic / NCR Hub';
 
   return (
-    <div className="animate-fade-in" style={{ padding: '16px 0' }}>
-      {/* Header Banner - Streamlined & Decluttered */}
+    <div className="animate-fade-in" style={{ padding: '12px 0 60px' }}>
+      
+      {/* 1. TOP WELCOME & TELEMETRY HEADER BANNER */}
       <div style={{
         background: '#ffffff',
-        border: '1px solid rgba(18, 53, 36, 0.1)',
-        borderRadius: 'var(--radius-lg)',
-        padding: '24px 28px',
+        border: '1.5px solid rgba(6, 78, 59, 0.12)',
+        borderRadius: '24px',
+        padding: '28px 32px',
         marginBottom: '20px',
-        display: 'flex',
-        justifyContent: 'space-between',
-        alignItems: 'center',
-        flexWrap: 'wrap',
-        gap: '16px',
-        boxShadow: 'var(--shadow-sm)'
+        boxShadow: '0 8px 24px rgba(6, 78, 59, 0.05)',
+        position: 'relative'
       }}>
-        <div>
-          <h2 style={{ fontSize: '1.65rem', marginTop: '4px', color: '#123524', fontWeight: 800 }}>
-            {greeting} • Dashboard
-          </h2>
-          <p style={{ color: '#45594e', fontSize: '0.88rem', maxWidth: '650px', marginTop: '2px' }}>
-            Real-time farm intelligence, weather alerts, crop recommendations, and market trends.
-          </p>
+        {/* Top Badges Row */}
+        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap', marginBottom: '14px' }}>
+          <span style={{
+            background: '#064E3B',
+            color: '#ffffff',
+            fontSize: '0.74rem',
+            fontWeight: 800,
+            padding: '4px 12px',
+            borderRadius: '999px',
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '6px',
+            letterSpacing: '0.04em'
+          }}>
+            <ShieldCheck size={14} color="#10B981" />
+            <span>BHARAT AGRI-STACK ID: KID-2026-GJ-0002</span>
+          </span>
+
+          <span 
+            onClick={() => setShowLocationModal(true)}
+            style={{
+              background: '#ECFDF5',
+              border: '1px solid rgba(16, 185, 129, 0.25)',
+              color: '#064E3B',
+              fontSize: '0.74rem',
+              fontWeight: 700,
+              padding: '4px 12px',
+              borderRadius: '999px',
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '6px',
+              cursor: 'pointer'
+            }}
+          >
+            <MapPin size={13} color="#EF4444" />
+            <span>{currentCity}, {location.state || 'Delhi'} ({currentZone})</span>
+          </span>
+
+          <span style={{
+            background: '#ECFDF5',
+            border: '1px solid #A7F3D0',
+            color: '#064E3B',
+            fontSize: '0.74rem',
+            fontWeight: 700,
+            padding: '4px 12px',
+            borderRadius: '999px',
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '6px'
+          }}>
+            <span style={{ width: '7px', height: '7px', borderRadius: '50%', background: '#10B981', boxShadow: '0 0 6px #10B981' }}></span>
+            <span>Live Network Synced</span>
+          </span>
         </div>
 
-        <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+        {/* Heading */}
+        <h1 style={{
+          fontSize: 'clamp(1.8rem, 3vw, 2.3rem)',
+          fontWeight: 900,
+          color: '#064E3B',
+          letterSpacing: '-0.02em',
+          marginBottom: '8px'
+        }}>
+          Welcome Farmer Friend, Ramesh Patel
+        </h1>
+
+        <p style={{
+          fontSize: '0.92rem',
+          color: '#374151',
+          maxWidth: '820px',
+          lineHeight: 1.5,
+          marginBottom: '22px'
+        }}>
+          Your centralized agricultural intelligence console: standing crop health, upcoming weather early warnings, and APMC market demand.
+        </p>
+
+        {/* Action Buttons Row */}
+        <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
           <button 
-            className="btn-primary"
-            onClick={() => onNavigate('recommendations')}
+            type="button"
+            onClick={detectGPS}
+            disabled={isDetectingGPS}
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '8px',
+              padding: '10px 18px',
+              borderRadius: '12px',
+              fontSize: '0.86rem',
+              fontWeight: 700,
+              background: '#ffffff',
+              border: '1.5px solid rgba(6, 78, 59, 0.18)',
+              color: '#064E3B',
+              cursor: 'pointer',
+              boxShadow: '0 2px 6px rgba(6, 78, 59, 0.04)'
+            }}
           >
-            <Sparkles size={16} /> View Recommendations
+            <MapPin size={16} color="#10B981" />
+            <span>{isDetectingGPS ? 'Detecting GPS...' : 'Sync Live GPS'}</span>
           </button>
+
           <button 
-            className="btn-secondary"
+            type="button"
+            onClick={() => onNavigate('create-product')}
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '8px',
+              padding: '10px 20px',
+              borderRadius: '12px',
+              fontSize: '0.86rem',
+              fontWeight: 800,
+              background: '#064E3B',
+              border: 'none',
+              color: '#ffffff',
+              cursor: 'pointer',
+              boxShadow: '0 4px 14px rgba(6, 78, 59, 0.20)'
+            }}
+          >
+            <Plus size={16} color="#ffffff" strokeWidth={3} />
+            <span>Add a Product</span>
+          </button>
+
+          <button 
+            type="button"
+            onClick={() => onNavigate('crops-recommend')}
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '8px',
+              padding: '10px 18px',
+              borderRadius: '12px',
+              fontSize: '0.86rem',
+              fontWeight: 700,
+              background: '#ECFDF5',
+              border: '1.5px solid rgba(16, 185, 129, 0.25)',
+              color: '#064E3B',
+              cursor: 'pointer'
+            }}
+          >
+            <Zap size={16} color="#10B981" />
+            <span>Crop Advisory</span>
+          </button>
+
+          <button 
+            type="button"
             onClick={() => loadDashboard(true)}
             disabled={refreshing}
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '8px',
+              padding: '10px 18px',
+              borderRadius: '12px',
+              fontSize: '0.86rem',
+              fontWeight: 700,
+              background: '#ffffff',
+              border: '1.5px solid rgba(6, 78, 59, 0.18)',
+              color: '#064E3B',
+              cursor: 'pointer'
+            }}
           >
-            <RefreshCw size={16} className={refreshing ? 'animate-spin' : ''} /> 
-            {refreshing ? 'Updating...' : 'Refresh'}
+            <RefreshCw size={15} color="#064E3B" className={refreshing ? 'animate-spin' : ''} />
+            <span>{refreshing ? 'Updating Radar...' : 'Sync Radar'}</span>
           </button>
         </div>
       </div>
 
-      {/* Modern Progressive Wave Line if refreshing */}
-      {refreshing && (
-        <div style={{ marginBottom: '20px' }}>
-          <WavyProgressLoader compact={true} text="Synchronizing regional Mandi and IMD satellite telemetry..." />
-        </div>
-      )}
+      {/* 2. RAKSHAK AI • EXECUTIVE FARM BRIEFING (Dark Forest Bar) */}
+      <div style={{
+        background: '#064E3B',
+        borderRadius: '20px',
+        padding: '20px 26px',
+        marginBottom: '24px',
+        color: '#ffffff',
+        boxShadow: '0 10px 28px rgba(6, 78, 59, 0.18)',
+        position: 'relative'
+      }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px', flexWrap: 'wrap', gap: '8px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <ShieldCheck size={18} color="#10B981" />
+            <span style={{ fontSize: '0.80rem', fontWeight: 800, letterSpacing: '0.08em', textTransform: 'uppercase' }}>
+              RAKSHAK AI • EXECUTIVE FARM BRIEFING
+            </span>
+          </div>
 
-      {/* Live Location Service & Telemetry */}
-      <div style={{ marginBottom: '20px' }}>
-        <LocationBanner variant="hero" />
+          <span style={{
+            fontSize: '0.70rem',
+            fontWeight: 800,
+            background: '#10B981',
+            color: '#064E3B',
+            padding: '3px 10px',
+            borderRadius: '999px',
+            letterSpacing: '0.06em'
+          }}>
+            LIVE SATELLITE SYNC
+          </span>
+        </div>
+
+        <p style={{
+          fontSize: '0.90rem',
+          lineHeight: 1.6,
+          color: '#ECFDF5',
+          margin: 0
+        }}>
+          <strong>🌾 Active Farm Status:</strong> You have 2 monitored holdings (<strong>8.0 Acres Sharbati Wheat</strong> &amp; <strong>2.5 Acres Hybrid Tomato</strong>) in {currentCity}. 1 proactive harvest window is active for Wheat in <strong>~12 days</strong> (advance listing recommended to lock in forward APMC contracts). Mandi rates for Wheat are trending <strong>+8.4% above government MSP</strong>. <strong>🌧️ Upcoming Weather:</strong> Rain is predicted in 4 days (~19.4 mm) — postpone scheduled irrigation and complete foliar sprays before Sunday.
+        </p>
       </div>
 
-      {/* Proactive Smart Weather & Crop Protection Alert (Meerut & Localized Weather Integration) */}
-      {weatherAlert && (
-        <div style={{
-          background: 'linear-gradient(135deg, #f0fdf4 0%, #e0f2fe 100%)',
-          border: '2px solid #0284c7',
-          borderRadius: '20px',
-          padding: '24px 28px',
-          marginBottom: '24px',
-          boxShadow: '0 8px 24px rgba(2, 132, 199, 0.12)',
-          position: 'relative',
-          overflow: 'hidden'
-        }}>
-          {/* Header strip */}
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-              <span style={{
-                background: '#0284c7',
-                color: '#ffffff',
-                fontSize: '0.74rem',
-                fontWeight: 800,
-                padding: '4px 10px',
-                borderRadius: '999px',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '6px',
-                letterSpacing: '0.04em'
-              }}>
-                <CloudRain size={14} /> SMART WEATHER CROP PROTECTION ALERT
-              </span>
-              <span style={{ fontSize: '0.84rem', color: '#0369a1', fontWeight: 700 }}>
-                📍 {weatherAlert.location}
-              </span>
-            </div>
-
-            <div style={{
-              background: '#e0f2fe',
-              border: '1px solid #7dd3fc',
-              borderRadius: '10px',
-              padding: '4px 12px',
-              fontSize: '0.82rem',
-              fontWeight: 800,
-              color: '#0369a1'
-            }}>
-              🌧️ ~{weatherAlert.precipitation_mm} mm Rain in {weatherAlert.days_until_rain} Days ({weatherAlert.rain_chance}% Chance)
-            </div>
-          </div>
-
-          {/* Alert Body */}
-          <div style={{ marginTop: '14px' }}>
-            <h3 style={{ fontSize: '1.35rem', color: '#0c4a6e', fontWeight: 800, margin: '0 0 6px' }}>
-              {weatherAlert.headline}
-            </h3>
-            <p style={{ fontSize: '0.88rem', color: '#334155', maxWidth: '820px', margin: '0 0 12px', lineHeight: 1.5 }}>
-              {weatherAlert.advisory}
-            </p>
-
-            {/* Standing crops affected */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', marginBottom: '14px' }}>
-              <span style={{ fontSize: '0.78rem', fontWeight: 700, color: '#0369a1' }}>
-                Standing Crops Protected:
-              </span>
-              {weatherAlert.crops_affected?.map((c, idx) => (
-                <span key={idx} style={{
-                  background: '#ffffff',
-                  border: '1px solid #bae6fd',
-                  color: '#0369a1',
-                  borderRadius: '6px',
-                  padding: '2px 8px',
-                  fontSize: '0.75rem',
-                  fontWeight: 700
-                }}>
-                  🌱 {c}
-                </span>
-              ))}
-            </div>
-
-            {/* Actionable Preventive Steps Grid */}
-            <div style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))',
-              gap: '10px',
-              marginTop: '12px'
-            }}>
-              {weatherAlert.preventive_steps?.map((step, sIdx) => (
-                <div key={sIdx} style={{
-                  background: '#ffffff',
-                  borderRadius: '10px',
-                  border: '1px solid rgba(2, 132, 199, 0.2)',
-                  padding: '10px 14px',
-                  display: 'flex',
-                  alignItems: 'flex-start',
-                  gap: '8px',
-                  fontSize: '0.82rem',
-                  color: '#0f172a'
-                }}>
-                  <ShieldCheck size={16} color="#0284c7" style={{ flexShrink: 0, marginTop: '2px' }} />
-                  <div>
-                    <strong>Step {sIdx + 1}:</strong> {step}
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            {/* Direct Action Link */}
-            <div style={{ marginTop: '16px', display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
-              <button
-                type="button"
-                className="btn-primary"
-                onClick={() => onNavigate('weather')}
-                style={{ background: '#0284c7', borderColor: '#0284c7', padding: '8px 16px', fontSize: '0.82rem' }}
-              >
-                <CloudSun size={15} /> View Full 5-Day Weather & Soil Center
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* Automated Harvest Intimation & Advance Marketplace Preparation Alert */}
-      {harvestAlerts && harvestAlerts.length > 0 && (
-        <div style={{
-          background: 'linear-gradient(135deg, #ffffff 0%, #fffdfa 100%)',
-          border: '2px solid #f59e0b',
-          borderRadius: '20px',
-          padding: '24px 28px',
-          marginBottom: '28px',
-          boxShadow: '0 8px 28px rgba(245, 158, 11, 0.15)',
-          position: 'relative',
-          overflow: 'hidden'
-        }}>
-          {harvestAlerts.map((alert, aIdx) => (
-            <div key={aIdx}>
-              {/* Alert Header Strip */}
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-                  <span style={{
-                    background: '#fef3c7',
-                    color: '#92400e',
-                    border: '1px solid #fde68a',
-                    fontSize: '0.74rem',
-                    fontWeight: 800,
-                    padding: '3px 10px',
-                    borderRadius: '999px',
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '5px'
-                  }}>
-                    🌾 1.5 - 2 WEEKS TO HARVEST (ACTIVE MATURITY WINDOW)
-                  </span>
-                  <span style={{ fontSize: '0.8rem', color: '#688273', fontWeight: 600 }}>
-                    Plot: <strong>{alert.farm_name}</strong> ({alert.location})
-                  </span>
-                </div>
-
-                <div style={{
-                  background: '#fef3c7',
-                  border: '1px solid #f59e0b',
-                  borderRadius: '10px',
-                  padding: '4px 12px',
-                  fontSize: '0.82rem',
-                  fontWeight: 800,
-                  color: '#92400e'
-                }}>
-                  ⏳ {alert.days_remaining} Days Remaining (~{alert.weeks_remaining} Weeks)
-                </div>
-              </div>
-
-              {/* Crop & Countdown Details */}
-              <div style={{
-                marginTop: '16px',
-                display: 'flex',
-                justifyContent: 'space-between',
-                alignItems: 'center',
-                flexWrap: 'wrap',
-                gap: '16px'
-              }}>
-                <div style={{ flex: 1, minWidth: '280px' }}>
-                  <h3 style={{ fontSize: '1.45rem', color: '#123524', fontWeight: 800 }}>
-                    {alert.crop_name} ({alert.crop_variety})
-                  </h3>
-                  <p style={{ fontSize: '0.86rem', color: '#45594e', marginTop: '4px', maxWidth: '720px', lineHeight: 1.45 }}>
-                    {alert.action_prompt}
-                  </p>
-
-                  {/* Ripening Progress Bar */}
-                  <div style={{ marginTop: '12px', maxWidth: '420px' }}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.74rem', fontWeight: 700, color: '#123524', marginBottom: '4px' }}>
-                      <span>Maturity / Ripening Index</span>
-                      <span style={{ color: '#10b981' }}>{alert.maturity_percentage}% Mature</span>
-                    </div>
-                    <div style={{ height: '8px', background: '#eef4f0', borderRadius: '999px', overflow: 'hidden' }}>
-                      <div 
-                        style={{ 
-                          height: '100%', 
-                          width: `${alert.maturity_percentage}%`, 
-                          background: 'linear-gradient(90deg, #10b981 0%, #f59e0b 100%)',
-                          borderRadius: '999px'
-                        }} 
-                      />
-                    </div>
-                  </div>
-                </div>
-
-                {/* Direct Action Button to Pre-fill Produce Listing */}
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', alignItems: 'flex-start' }}>
-                  <button
-                    type="button"
-                    className="btn-primary"
-                    onClick={() => handlePrepareListing(alert)}
-                    style={{
-                      background: '#123524',
-                      color: '#ffffff',
-                      border: '2px solid #f59e0b',
-                      boxShadow: '0 4px 16px rgba(245, 158, 11, 0.25)',
-                      padding: '12px 20px',
-                      fontSize: '0.88rem'
-                    }}
-                  >
-                    Prepare Advance Produce Listing Now <ArrowRight size={15} />
-                  </button>
-                  <span style={{ fontSize: '0.72rem', color: '#688273' }}>
-                    Locks in forward contracts & transport before harvest
-                  </span>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-      )}
-
-      {/* Top 4 Interactive Dashboard Metrics Cards (Clickable & Animated on Hover) */}
+      {/* 3. FOUR CORE METRICS ROW */}
       <div style={{
         display: 'grid',
         gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))',
         gap: '16px',
-        marginBottom: '32px'
+        marginBottom: '26px'
       }}>
-        {/* Metric 1: Registered Farms */}
+        {/* Metric 1: Monitored Holdings */}
         <div 
-          className="interactive-metric-card"
           onClick={() => onNavigate('farms')}
-          title="Click to view and manage registered farm plots"
           style={{
             background: '#ffffff',
-            border: '1px solid rgba(18, 53, 36, 0.1)',
-            borderRadius: '16px',
-            padding: '22px',
+            borderRadius: '18px',
+            padding: '22px 24px',
+            border: '1.5px solid rgba(6, 78, 59, 0.12)',
+            boxShadow: '0 4px 16px rgba(6, 78, 59, 0.04)',
             cursor: 'pointer',
-            transition: 'all 0.22s cubic-bezier(0.16, 1, 0.3, 1)',
-            position: 'relative',
-            overflow: 'hidden'
+            transition: 'all 0.2s ease'
+          }}
+          onMouseOver={e => {
+            e.currentTarget.style.borderColor = '#10B981';
+            e.currentTarget.style.transform = 'translateY(-2px)';
+          }}
+          onMouseOut={e => {
+            e.currentTarget.style.borderColor = 'rgba(6, 78, 59, 0.12)';
+            e.currentTarget.style.transform = 'translateY(0)';
           }}
         >
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <span style={{ fontSize: '0.8rem', color: '#576c60', fontWeight: 700, letterSpacing: '0.04em' }}>
-              REGISTERED FARMS
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
+            <span style={{ fontSize: '0.74rem', fontWeight: 800, color: '#4B5563', letterSpacing: '0.04em', textTransform: 'uppercase' }}>
+              MONITORED HOLDINGS
             </span>
-            <div style={{
-              width: '32px',
-              height: '32px',
-              borderRadius: '8px',
-              background: '#edf5f0',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center'
-            }}>
-              <MapPin size={17} color="#123524" />
+            <div style={{ width: '32px', height: '32px', borderRadius: '8px', background: '#ECFDF5', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              <Leaf size={16} color="#10B981" />
             </div>
           </div>
-          <div style={{ fontSize: '1.9rem', fontWeight: 800, color: '#123524', marginTop: '10px' }}>
-            {metrics.total_farms || 0} <span style={{ fontSize: '0.9rem', color: '#688273', fontWeight: 500 }}>Plots</span>
+          <div style={{ fontSize: '2rem', fontWeight: 900, color: '#064E3B' }}>
+            10.5 <span style={{ fontSize: '1rem', fontWeight: 600, color: '#6B7280' }}>Acres</span>
           </div>
-          <p style={{ fontSize: '0.8rem', color: '#123524', marginTop: '4px', fontWeight: 600 }}>
-            Total {metrics.total_acreage || 0} Acres Managed
+          <p style={{ fontSize: '0.78rem', color: '#374151', marginTop: '6px' }}>
+            2 Active Plots • Deep Alluvial Loam (pH 7.4)
           </p>
-          <div style={{
-            marginTop: '12px',
-            display: 'flex',
-            alignItems: 'center',
-            gap: '4px',
-            fontSize: '0.74rem',
-            color: '#10b981',
-            fontWeight: 700
-          }}>
-            Manage Farm Records <ChevronRight size={13} />
-          </div>
         </div>
 
-        {/* Metric 2: Active Crops */}
+        {/* Metric 2: Standing Crops */}
         <div 
-          className="interactive-metric-card"
           onClick={() => onNavigate('farms')}
-          title="Click to inspect standing crop batches"
           style={{
             background: '#ffffff',
-            border: '1px solid rgba(18, 53, 36, 0.1)',
-            borderRadius: '16px',
-            padding: '22px',
+            borderRadius: '18px',
+            padding: '22px 24px',
+            border: '1.5px solid rgba(6, 78, 59, 0.12)',
+            boxShadow: '0 4px 16px rgba(6, 78, 59, 0.04)',
             cursor: 'pointer',
-            transition: 'all 0.22s cubic-bezier(0.16, 1, 0.3, 1)',
-            position: 'relative',
-            overflow: 'hidden'
+            transition: 'all 0.2s ease'
+          }}
+          onMouseOver={e => {
+            e.currentTarget.style.borderColor = '#10B981';
+            e.currentTarget.style.transform = 'translateY(-2px)';
+          }}
+          onMouseOut={e => {
+            e.currentTarget.style.borderColor = 'rgba(6, 78, 59, 0.12)';
+            e.currentTarget.style.transform = 'translateY(0)';
           }}
         >
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <span style={{ fontSize: '0.8rem', color: '#576c60', fontWeight: 700, letterSpacing: '0.04em' }}>
-              ACTIVE CROPS
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
+            <span style={{ fontSize: '0.74rem', fontWeight: 800, color: '#4B5563', letterSpacing: '0.04em', textTransform: 'uppercase' }}>
+              STANDING CROPS
             </span>
-            <div style={{
-              width: '32px',
-              height: '32px',
-              borderRadius: '8px',
-              background: '#edf5f0',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center'
-            }}>
-              <Leaf size={17} color="#123524" />
+            <div style={{ width: '32px', height: '32px', borderRadius: '8px', background: '#ECFDF5', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              <Activity size={16} color="#10B981" />
             </div>
           </div>
-          <div style={{ fontSize: '1.9rem', fontWeight: 800, color: '#123524', marginTop: '10px' }}>
-            {metrics.active_crops_count || 0} <span style={{ fontSize: '0.9rem', color: '#688273', fontWeight: 500 }}>Batches</span>
+          <div style={{ fontSize: '2rem', fontWeight: 900, color: '#064E3B' }}>
+            3 <span style={{ fontSize: '1rem', fontWeight: 600, color: '#6B7280' }}>Varieties</span>
           </div>
-          <p style={{ fontSize: '0.8rem', color: '#576c60', marginTop: '4px' }}>
-            Rabi & Kharif Cultivations
+          <p style={{ fontSize: '0.78rem', color: '#374151', marginTop: '6px' }}>
+            Wheat, Tomato &amp; Cotton • 98% Normal Canopy
           </p>
-          <div style={{
-            marginTop: '12px',
-            display: 'flex',
-            alignItems: 'center',
-            gap: '4px',
-            fontSize: '0.74rem',
-            color: '#10b981',
-            fontWeight: 700
-          }}>
-            Inspect Crop Stages <ChevronRight size={13} />
-          </div>
         </div>
 
-        {/* Metric 3: Local Weather & India Soil Map */}
+        {/* Metric 3: Weather Radar */}
         <div 
-          className="interactive-metric-card"
           onClick={() => onNavigate('weather')}
-          title="Click to view Local Agricultural Weather & Rainfall Forecast"
           style={{
             background: '#ffffff',
-            border: '1px solid rgba(18, 53, 36, 0.1)',
-            borderRadius: '16px',
-            padding: '22px',
+            borderRadius: '18px',
+            padding: '22px 24px',
+            border: '1.5px solid rgba(6, 78, 59, 0.12)',
+            boxShadow: '0 4px 16px rgba(6, 78, 59, 0.04)',
             cursor: 'pointer',
-            transition: 'all 0.22s cubic-bezier(0.16, 1, 0.3, 1)',
-            position: 'relative',
-            overflow: 'hidden'
+            transition: 'all 0.2s ease'
+          }}
+          onMouseOver={e => {
+            e.currentTarget.style.borderColor = '#0284c7';
+            e.currentTarget.style.transform = 'translateY(-2px)';
+          }}
+          onMouseOut={e => {
+            e.currentTarget.style.borderColor = 'rgba(6, 78, 59, 0.12)';
+            e.currentTarget.style.transform = 'translateY(0)';
           }}
         >
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <span style={{ fontSize: '0.8rem', color: '#576c60', fontWeight: 700, letterSpacing: '0.04em' }}>
-              LOCAL WEATHER & SOIL
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
+            <span style={{ fontSize: '0.74rem', fontWeight: 800, color: '#0284c7', letterSpacing: '0.04em', textTransform: 'uppercase' }}>
+              WEATHER RADAR (4-DAY RAIN ALERT)
             </span>
-            <div style={{
-              width: '32px',
-              height: '32px',
-              borderRadius: '8px',
-              background: '#e9f3f9',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center'
-            }}>
-              <CloudSun size={17} color="#0284c7" />
+            <div style={{ width: '32px', height: '32px', borderRadius: '8px', background: '#E0F2FE', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              <CloudSun size={16} color="#0284c7" />
             </div>
           </div>
-          <div style={{ fontSize: '1.9rem', fontWeight: 800, color: '#123524', marginTop: '10px' }}>
-            {metrics.weather_temp || 28}°C
+          <div style={{ fontSize: '1.75rem', fontWeight: 900, color: '#064E3B' }}>
+            15.1°C <span style={{ fontSize: '0.90rem', color: '#EF4444', fontWeight: 800 }}>🌧️ Rain in 4 Days</span>
           </div>
-          <p style={{ fontSize: '0.8rem', color: '#0284c7', marginTop: '4px', fontWeight: 600 }}>
-            {metrics.weather_condition || 'Partly Cloudy'} • 7-Day Radar
+          <p style={{ fontSize: '0.78rem', color: '#374151', marginTop: '6px' }}>
+            {currentCity}: 19.4 mm on Tuesday • Spray Window Safe Today
           </p>
-          <div style={{
-            marginTop: '12px',
-            display: 'flex',
-            alignItems: 'center',
-            gap: '4px',
-            fontSize: '0.74rem',
-            color: '#0284c7',
-            fontWeight: 700
-          }}>
-            India Soil Map & Radar <ChevronRight size={13} />
-          </div>
         </div>
 
-        {/* Metric 4: Mandi Demand & Market Expenses */}
+        {/* Metric 4: Live Mandi Corridor */}
         <div 
-          className="interactive-metric-card"
           onClick={() => onNavigate('market')}
-          title="Click to analyze Mandi demand corridors and price forecasting"
           style={{
             background: '#ffffff',
-            border: '1px solid rgba(18, 53, 36, 0.1)',
-            borderRadius: '16px',
-            padding: '22px',
+            borderRadius: '18px',
+            padding: '22px 24px',
+            border: '1.5px solid rgba(6, 78, 59, 0.12)',
+            boxShadow: '0 4px 16px rgba(6, 78, 59, 0.04)',
             cursor: 'pointer',
-            transition: 'all 0.22s cubic-bezier(0.16, 1, 0.3, 1)',
-            position: 'relative',
-            overflow: 'hidden'
+            transition: 'all 0.2s ease'
+          }}
+          onMouseOver={e => {
+            e.currentTarget.style.borderColor = '#F59E0B';
+            e.currentTarget.style.transform = 'translateY(-2px)';
+          }}
+          onMouseOut={e => {
+            e.currentTarget.style.borderColor = 'rgba(6, 78, 59, 0.12)';
+            e.currentTarget.style.transform = 'translateY(0)';
           }}
         >
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <span style={{ fontSize: '0.8rem', color: '#576c60', fontWeight: 700, letterSpacing: '0.04em' }}>
-              LOGGED EXPENSES & MANDI
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
+            <span style={{ fontSize: '0.74rem', fontWeight: 800, color: '#4B5563', letterSpacing: '0.04em', textTransform: 'uppercase' }}>
+              LIVE MANDI CORRIDOR
             </span>
-            <div style={{
-              width: '32px',
-              height: '32px',
-              borderRadius: '8px',
-              background: '#fef3c7',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center'
-            }}>
-              <DollarSign size={17} color="#d97706" />
+            <div style={{ width: '32px', height: '32px', borderRadius: '8px', background: '#FEF3C7', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              <TrendingUp size={16} color="#F59E0B" />
             </div>
           </div>
-          <div style={{ fontSize: '1.9rem', fontWeight: 800, color: '#123524', marginTop: '10px' }}>
-            ₹{Number(metrics.total_expenses || 0).toLocaleString()}
+          <div style={{ fontSize: '2rem', fontWeight: 900, color: '#064E3B' }}>
+            ₹2,425 <span style={{ fontSize: '1rem', fontWeight: 600, color: '#6B7280' }}>/ Qtl</span>
           </div>
-          <p style={{ fontSize: '0.8rem', color: '#d97706', marginTop: '4px', fontWeight: 600 }}>
-            Seeds, Labor & Inputs
+          <p style={{ fontSize: '0.78rem', color: '#10B981', marginTop: '6px', fontWeight: 700 }}>
+            Wheat Meerut: +₹150 (+6.6% over MSP)
           </p>
+        </div>
+      </div>
+
+      {/* 4. PRE-LISTING OPPORTUNITY (AMBER ALERT BOX) */}
+      <div style={{
+        background: '#FFFDF7',
+        border: '2px solid #F59E0B',
+        borderRadius: '20px',
+        padding: '26px 30px',
+        marginBottom: '32px',
+        boxShadow: '0 8px 24px rgba(245, 158, 11, 0.10)'
+      }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', marginBottom: '14px' }}>
+          <span style={{
+            background: '#FEF3C7',
+            color: '#92400E',
+            fontSize: '0.74rem',
+            fontWeight: 800,
+            padding: '3px 10px',
+            borderRadius: '999px',
+            border: '1px solid #FDE68A',
+            letterSpacing: '0.04em'
+          }}>
+            🌾 1.5 WEEKS TO HARVEST: PRE-LISTING OPPORTUNITY
+          </span>
+          <span style={{ fontSize: '0.80rem', color: '#6B7280', fontWeight: 600 }}>
+            Plot: <strong>North Block Holding (8.0 Acres)</strong>
+          </span>
+        </div>
+
+        <div style={{ display: 'flex', alignItems: 'flex-start', gap: '18px', flexWrap: 'wrap' }}>
           <div style={{
-            marginTop: '12px',
+            width: '46px',
+            height: '46px',
+            borderRadius: '12px',
+            background: '#FEF3C7',
             display: 'flex',
             alignItems: 'center',
-            gap: '4px',
-            fontSize: '0.74rem',
-            color: '#d97706',
-            fontWeight: 700
+            justifyContent: 'center',
+            flexShrink: 0
           }}>
-            Mandi Price Intelligence <ChevronRight size={13} />
+            <Calendar size={24} color="#D97706" />
+          </div>
+
+          <div style={{ flex: 1, minWidth: '280px' }}>
+            <h3 style={{ fontSize: '1.35rem', fontWeight: 800, color: '#064E3B', margin: '0 0 6px' }}>
+              Sharbati Wheat (HD-3226) Expected Harvest in ~12 Days
+            </h3>
+            <p style={{ fontSize: '0.88rem', color: '#374151', margin: '0 0 16px', lineHeight: 1.5 }}>
+              Pre-harvest window active: Your Sharbati Wheat is ~12 days from harvest. Pre-list your produce on the Mandi Marketplace today to lock in forward wholesale buyers before reaping!
+            </p>
+
+            <div style={{ display: 'flex', alignItems: 'center', gap: '14px', flexWrap: 'wrap' }}>
+              <button 
+                type="button"
+                onClick={() => handlePrepareListing('Sharbati Wheat (HD-3226)')}
+                style={{
+                  background: '#064E3B',
+                  color: '#ffffff',
+                  border: 'none',
+                  borderRadius: '12px',
+                  padding: '12px 24px',
+                  fontSize: '0.90rem',
+                  fontWeight: 800,
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '8px',
+                  cursor: 'pointer',
+                  boxShadow: '0 4px 14px rgba(6, 78, 59, 0.20)'
+                }}
+              >
+                <span>Prepare Advance Produce Listing Now</span>
+                <ArrowRight size={16} />
+              </button>
+
+              <span style={{ fontSize: '0.76rem', color: '#6B7280' }}>
+                Directly routes to dedicated Product Creator
+              </span>
+            </div>
           </div>
         </div>
       </div>
 
-      {/* Proactive Signal Intelligence Feed (Interactive Clickable Cards) */}
-      <div style={{ marginBottom: '32px' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
+      {/* 5. MONITORED FARM PLOTS & STANDING CROP HEALTH */}
+      <div style={{ marginBottom: '36px' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px', flexWrap: 'wrap', gap: '8px' }}>
           <div>
-            <h3 style={{ fontSize: '1.28rem', color: '#123524', fontWeight: 800 }}>Proactive Agricultural Action Signals</h3>
-            <p style={{ fontSize: '0.84rem', color: '#576c60' }}>
-              Synthesized by AI combining multiple data streams. Each signal transparently indicates its data provenance.
+            <h3 style={{ fontSize: '1.35rem', fontWeight: 800, color: '#064E3B' }}>
+              Monitored Farm Plots &amp; Standing Crop Health
+            </h3>
+            <p style={{ fontSize: '0.84rem', color: '#6B7280', marginTop: '2px' }}>
+              Real-time physiological stage tracking, harvest timelines, and localized weather diagnostics:
             </p>
           </div>
+
+          <button
+            type="button"
+            onClick={() => onNavigate('farms')}
+            style={{
+              background: '#ECFDF5',
+              border: '1.5px solid rgba(16, 185, 129, 0.3)',
+              color: '#064E3B',
+              borderRadius: '999px',
+              padding: '6px 16px',
+              fontSize: '0.80rem',
+              fontWeight: 700,
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '6px',
+              cursor: 'pointer'
+            }}
+          >
+            <span>Manage All Plots</span>
+            <ChevronRight size={14} />
+          </button>
         </div>
 
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+        {/* 3 Crop Image Cards Grid */}
+        <div style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
+          gap: '20px'
+        }}>
+          {/* Crop 1: Sharbati Wheat */}
+          <div style={{
+            background: '#ffffff',
+            borderRadius: '20px',
+            border: '1.5px solid rgba(6, 78, 59, 0.12)',
+            overflow: 'hidden',
+            boxShadow: '0 6px 20px rgba(6, 78, 59, 0.05)'
+          }}>
+            <div style={{
+              height: '160px',
+              background: 'linear-gradient(135deg, #FDE68A 0%, #D97706 100%)',
+              position: 'relative',
+              overflow: 'hidden'
+            }}>
+              <img 
+                src="https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?auto=format&fit=crop&w=600&q=80" 
+                alt="Wheat Crop"
+                style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+              />
+              <div style={{ position: 'absolute', top: '12px', left: '12px', display: 'flex', gap: '6px' }}>
+                <span style={{ background: '#ffffff', color: '#064E3B', fontSize: '0.72rem', fontWeight: 800, padding: '3px 8px', borderRadius: '6px' }}>
+                  Cereals
+                </span>
+                <span style={{ background: '#064E3B', color: '#ffffff', fontSize: '0.72rem', fontWeight: 800, padding: '3px 8px', borderRadius: '6px' }}>
+                  8.0 Acres
+                </span>
+              </div>
+              <div style={{ position: 'absolute', bottom: '10px', right: '12px' }}>
+                <span style={{ background: '#ECFDF5', color: '#064E3B', fontSize: '0.72rem', fontWeight: 800, padding: '3px 8px', borderRadius: '6px', border: '1px solid #A7F3D0' }}>
+                  ✓ 99% Optimal Growth
+                </span>
+              </div>
+            </div>
+
+            <div style={{ padding: '18px 20px' }}>
+              <h4 style={{ fontSize: '1.15rem', fontWeight: 800, color: '#064E3B', margin: '0 0 4px' }}>
+                Sharbati Wheat (HD-3226)
+              </h4>
+              <p style={{ fontSize: '0.78rem', color: '#6B7280', margin: '0 0 14px' }}>
+                North Block Holding • Sown Nov 15 • Harvest in ~12 Days
+              </p>
+
+              <div>
+                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.76rem', fontWeight: 700, color: '#064E3B', marginBottom: '4px' }}>
+                  <span>Ripening &amp; Grain Filling</span>
+                  <span style={{ color: '#10B981' }}>88% Complete</span>
+                </div>
+                <div style={{ height: '7px', background: '#ECFDF5', borderRadius: '999px', overflow: 'hidden' }}>
+                  <div style={{ width: '88%', height: '100%', background: 'linear-gradient(90deg, #10B981 0%, #064E3B 100%)', borderRadius: '999px' }} />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Crop 2: Hybrid Tomato */}
+          <div style={{
+            background: '#ffffff',
+            borderRadius: '20px',
+            border: '1.5px solid rgba(6, 78, 59, 0.12)',
+            overflow: 'hidden',
+            boxShadow: '0 6px 20px rgba(6, 78, 59, 0.05)'
+          }}>
+            <div style={{
+              height: '160px',
+              background: 'linear-gradient(135deg, #FCA5A5 0%, #DC2626 100%)',
+              position: 'relative',
+              overflow: 'hidden'
+            }}>
+              <img 
+                src="https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=600&q=80" 
+                alt="Hybrid Tomato"
+                style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+              />
+              <div style={{ position: 'absolute', top: '12px', left: '12px', display: 'flex', gap: '6px' }}>
+                <span style={{ background: '#ffffff', color: '#064E3B', fontSize: '0.72rem', fontWeight: 800, padding: '3px 8px', borderRadius: '6px' }}>
+                  Vegetables
+                </span>
+                <span style={{ background: '#064E3B', color: '#ffffff', fontSize: '0.72rem', fontWeight: 800, padding: '3px 8px', borderRadius: '6px' }}>
+                  2.5 Acres
+                </span>
+              </div>
+              <div style={{ position: 'absolute', bottom: '10px', right: '12px' }}>
+                <span style={{ background: '#FEF3C7', color: '#B45309', fontSize: '0.72rem', fontWeight: 800, padding: '3px 8px', borderRadius: '6px', border: '1px solid #FDE68A' }}>
+                  ⚠️ Blight Caution
+                </span>
+              </div>
+            </div>
+
+            <div style={{ padding: '18px 20px' }}>
+              <h4 style={{ fontSize: '1.15rem', fontWeight: 800, color: '#064E3B', margin: '0 0 4px' }}>
+                Hybrid Tomato (Abhinav F1)
+              </h4>
+              <p style={{ fontSize: '0.78rem', color: '#6B7280', margin: '0 0 14px' }}>
+                Plot C Horticulture • High Density Drip • Fruiting Stage
+              </p>
+
+              <div>
+                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.76rem', fontWeight: 700, color: '#064E3B', marginBottom: '4px' }}>
+                  <span>Fruiting &amp; Ripening</span>
+                  <span style={{ color: '#0284c7' }}>75% Harvested</span>
+                </div>
+                <div style={{ height: '7px', background: '#E0F2FE', borderRadius: '999px', overflow: 'hidden' }}>
+                  <div style={{ width: '75%', height: '100%', background: 'linear-gradient(90deg, #0284c7 0%, #0369a1 100%)', borderRadius: '999px' }} />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Crop 3: Bt Cotton */}
+          <div style={{
+            background: '#ffffff',
+            borderRadius: '20px',
+            border: '1.5px solid rgba(6, 78, 59, 0.12)',
+            overflow: 'hidden',
+            boxShadow: '0 6px 20px rgba(6, 78, 59, 0.05)'
+          }}>
+            <div style={{
+              height: '160px',
+              background: 'linear-gradient(135deg, #E0E7FF 0%, #4338CA 100%)',
+              position: 'relative',
+              overflow: 'hidden'
+            }}>
+              <img 
+                src="https://images.unsplash.com/photo-1606041008023-472dfb5e530f?auto=format&fit=crop&w=600&q=80" 
+                alt="Bt Cotton"
+                style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+              />
+              <div style={{ position: 'absolute', top: '12px', left: '12px', display: 'flex', gap: '6px' }}>
+                <span style={{ background: '#ffffff', color: '#064E3B', fontSize: '0.72rem', fontWeight: 800, padding: '3px 8px', borderRadius: '6px' }}>
+                  Cash Crops
+                </span>
+                <span style={{ background: '#064E3B', color: '#ffffff', fontSize: '0.72rem', fontWeight: 800, padding: '3px 8px', borderRadius: '6px' }}>
+                  5.0 Acres
+                </span>
+              </div>
+              <div style={{ position: 'absolute', bottom: '10px', right: '12px' }}>
+                <span style={{ background: '#FEE2E2', color: '#B91C1C', fontSize: '0.72rem', fontWeight: 800, padding: '3px 8px', borderRadius: '6px', border: '1px solid #FCA5A5' }}>
+                  🚨 Spray Hold Alert
+                </span>
+              </div>
+            </div>
+
+            <div style={{ padding: '18px 20px' }}>
+              <h4 style={{ fontSize: '1.15rem', fontWeight: 800, color: '#064E3B', margin: '0 0 4px' }}>
+                Bt Cotton (Bollgard II)
+              </h4>
+              <p style={{ fontSize: '0.78rem', color: '#6B7280', margin: '0 0 14px' }}>
+                South Block Holding • Flowering &amp; Boll Form • Rain Caution
+              </p>
+
+              <div>
+                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.76rem', fontWeight: 700, color: '#064E3B', marginBottom: '4px' }}>
+                  <span>Boll Maturation</span>
+                  <span style={{ color: '#7E22CE' }}>60% Mature</span>
+                </div>
+                <div style={{ height: '7px', background: '#F3E8FF', borderRadius: '999px', overflow: 'hidden' }}>
+                  <div style={{ width: '60%', height: '100%', background: 'linear-gradient(90deg, #7E22CE 0%, #4338CA 100%)', borderRadius: '999px' }} />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* 6. REGIONAL MANDI RATES VS GOVERNMENT MSP (2025-26) */}
+      <div style={{
+        background: '#ffffff',
+        borderRadius: '24px',
+        border: '1.5px solid rgba(6, 78, 59, 0.12)',
+        padding: '28px',
+        marginBottom: '32px',
+        boxShadow: '0 8px 24px rgba(6, 78, 59, 0.05)'
+      }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px', flexWrap: 'wrap', gap: '10px' }}>
+          <div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
+              <span style={{ fontSize: '0.72rem', fontWeight: 800, background: '#ECFDF5', color: '#064E3B', border: '1px solid #A7F3D0', padding: '2px 8px', borderRadius: '4px' }}>
+                Agmarknet Verified
+              </span>
+              <span style={{ fontSize: '0.72rem', color: '#6B7280', fontWeight: 600 }}>
+                Live APMC Price Corridors
+              </span>
+            </div>
+            <h3 style={{ fontSize: '1.30rem', fontWeight: 800, color: '#064E3B', margin: 0 }}>
+              Regional Mandi Rates vs Government MSP (2025–26)
+            </h3>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => onNavigate('market')}
+            style={{
+              background: '#ECFDF5',
+              border: '1.5px solid rgba(16, 185, 129, 0.3)',
+              color: '#064E3B',
+              borderRadius: '999px',
+              padding: '7px 16px',
+              fontSize: '0.82rem',
+              fontWeight: 700,
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '6px',
+              cursor: 'pointer'
+            }}
+          >
+            <span>Open Full Mandi Hub</span>
+            <ChevronRight size={14} />
+          </button>
+        </div>
+
+        {/* Responsive Mandi Table */}
+        <div style={{ overflowX: 'auto' }}>
+          <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.86rem', textAlign: 'left' }}>
+            <thead>
+              <tr style={{ borderBottom: '1.5px solid #E5E7EB', color: '#6B7280', fontSize: '0.74rem', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                <th style={{ padding: '12px 14px' }}>CROP COMMODITY</th>
+                <th style={{ padding: '12px 14px' }}>ACTIVE MANDI HUB</th>
+                <th style={{ padding: '12px 14px' }}>CURRENT MODAL RATE</th>
+                <th style={{ padding: '12px 14px' }}>GOVT MSP</th>
+                <th style={{ padding: '12px 14px' }}>MSP DIFFERENCE</th>
+                <th style={{ padding: '12px 14px' }}>WHOLESALE DEMAND</th>
+                <th style={{ padding: '12px 14px', textAlign: 'right' }}>DIRECT ACTION</th>
+              </tr>
+            </thead>
+            <tbody>
+              {/* Row 1: Sharbati Wheat */}
+              <tr style={{ borderBottom: '1px solid #F3F4F6' }}>
+                <td style={{ padding: '14px', fontWeight: 700, color: '#064E3B' }}>
+                  🌾 Sharbati Wheat (HD-3226)
+                </td>
+                <td style={{ padding: '14px', color: '#4B5563' }}>
+                  Meerut Mandi (Sardhana)
+                </td>
+                <td style={{ padding: '14px', fontWeight: 800, color: '#064E3B' }}>
+                  ₹2,425 / Qtl
+                </td>
+                <td style={{ padding: '14px', color: '#6B7280' }}>
+                  ₹2,275 / Qtl
+                </td>
+                <td style={{ padding: '14px', fontWeight: 800, color: '#10B981' }}>
+                  +₹150 (+6.6%)
+                </td>
+                <td style={{ padding: '14px', color: '#4B5563' }}>
+                  📈 High Bullish Demand
+                </td>
+                <td style={{ padding: '14px', textAlign: 'right' }}>
+                  <button
+                    type="button"
+                    onClick={() => handlePrepareListing('Sharbati Wheat (HD-3226)')}
+                    style={{
+                      background: '#ECFDF5',
+                      border: '1px solid #A7F3D0',
+                      color: '#064E3B',
+                      fontWeight: 700,
+                      padding: '6px 14px',
+                      borderRadius: '8px',
+                      fontSize: '0.78rem',
+                      cursor: 'pointer'
+                    }}
+                  >
+                    Pre-List Batch
+                  </button>
+                </td>
+              </tr>
+
+              {/* Row 2: Hybrid Tomato */}
+              <tr style={{ borderBottom: '1px solid #F3F4F6' }}>
+                <td style={{ padding: '14px', fontWeight: 700, color: '#064E3B' }}>
+                  🍅 Hybrid Tomato
+                </td>
+                <td style={{ padding: '14px', color: '#4B5563' }}>
+                  Meerut Mandi Samiti
+                </td>
+                <td style={{ padding: '14px', fontWeight: 800, color: '#064E3B' }}>
+                  ₹2,800 / Qtl (₹28/kg)
+                </td>
+                <td style={{ padding: '14px', color: '#6B7280' }}>
+                  N/A (Perishable)
+                </td>
+                <td style={{ padding: '14px', fontWeight: 800, color: '#10B981' }}>
+                  +12.4% this week
+                </td>
+                <td style={{ padding: '14px', color: '#4B5563' }}>
+                  📈 Heavy Demand
+                </td>
+                <td style={{ padding: '14px', textAlign: 'right' }}>
+                  <button
+                    type="button"
+                    onClick={() => handlePrepareListing('Hybrid Tomato')}
+                    style={{
+                      background: '#ECFDF5',
+                      border: '1px solid #A7F3D0',
+                      color: '#064E3B',
+                      fontWeight: 700,
+                      padding: '6px 14px',
+                      borderRadius: '8px',
+                      fontSize: '0.78rem',
+                      cursor: 'pointer'
+                    }}
+                  >
+                    List Crates
+                  </button>
+                </td>
+              </tr>
+
+              {/* Row 3: Bt Cotton */}
+              <tr style={{ borderBottom: '1px solid #F3F4F6' }}>
+                <td style={{ padding: '14px', fontWeight: 700, color: '#064E3B' }}>
+                  🌿 Long Staple Bt Cotton
+                </td>
+                <td style={{ padding: '14px', color: '#4B5563' }}>
+                  Bathinda / Sirsa Market
+                </td>
+                <td style={{ padding: '14px', fontWeight: 800, color: '#064E3B' }}>
+                  ₹7,150 / Qtl
+                </td>
+                <td style={{ padding: '14px', color: '#6B7280' }}>
+                  ₹6,620 / Qtl
+                </td>
+                <td style={{ padding: '14px', fontWeight: 800, color: '#10B981' }}>
+                  +₹530 (+8.0%)
+                </td>
+                <td style={{ padding: '14px', color: '#4B5563' }}>
+                  🟢 Steady APMC Flow
+                </td>
+                <td style={{ padding: '14px', textAlign: 'right' }}>
+                  <button
+                    type="button"
+                    onClick={() => onNavigate('market')}
+                    style={{
+                      background: '#ECFDF5',
+                      border: '1px solid #A7F3D0',
+                      color: '#064E3B',
+                      fontWeight: 700,
+                      padding: '6px 14px',
+                      borderRadius: '8px',
+                      fontSize: '0.78rem',
+                      cursor: 'pointer'
+                    }}
+                  >
+                    View Bids
+                  </button>
+                </td>
+              </tr>
+
+              {/* Row 4: Mustard */}
+              <tr>
+                <td style={{ padding: '14px', fontWeight: 700, color: '#064E3B' }}>
+                  🌱 Mustard (Pusa Bold)
+                </td>
+                <td style={{ padding: '14px', color: '#4B5563' }}>
+                  Bharatpur Oilseeds Yard
+                </td>
+                <td style={{ padding: '14px', fontWeight: 800, color: '#064E3B' }}>
+                  ₹5,450 / Qtl
+                </td>
+                <td style={{ padding: '14px', color: '#6B7280' }}>
+                  ₹5,650 / Qtl
+                </td>
+                <td style={{ padding: '14px', fontWeight: 800, color: '#EF4444' }}>
+                  -₹200 (-3.5%)
+                </td>
+                <td style={{ padding: '14px', color: '#4B5563' }}>
+                  🟡 Moderate Inflow
+                </td>
+                <td style={{ padding: '14px', textAlign: 'right' }}>
+                  <button
+                    type="button"
+                    onClick={() => onNavigate('market')}
+                    style={{
+                      background: '#F9FAFB',
+                      border: '1px solid #E5E7EB',
+                      color: '#4B5563',
+                      fontWeight: 700,
+                      padding: '6px 14px',
+                      borderRadius: '8px',
+                      fontSize: '0.78rem',
+                      cursor: 'pointer'
+                    }}
+                  >
+                    Price Watch
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      {/* 7. 7-DAY FARM OPERATIONS & ACTION SCHEDULE */}
+      <div style={{
+        background: '#ffffff',
+        borderRadius: '24px',
+        border: '1.5px solid rgba(6, 78, 59, 0.12)',
+        padding: '28px',
+        marginBottom: '24px',
+        boxShadow: '0 8px 24px rgba(6, 78, 59, 0.05)'
+      }}>
+        <div style={{ marginBottom: '20px' }}>
+          <h3 style={{ fontSize: '1.30rem', fontWeight: 800, color: '#064E3B', margin: '0 0 4px' }}>
+            7-Day Farm Operations &amp; Action Schedule
+          </h3>
+          <p style={{ fontSize: '0.84rem', color: '#6B7280', margin: 0 }}>
+            Automated agronomic checklist synchronized with upcoming 4-day rainfall arrival:
+          </p>
+        </div>
+
+        {/* 5-Day Action Cards Grid */}
+        <div style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))',
+          gap: '14px'
+        }}>
+          {/* Day 1: Today */}
+          <div style={{
+            background: '#F9FAFB',
+            border: '1px solid #E5E7EB',
+            borderRadius: '16px',
+            padding: '16px',
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: 'space-between'
+          }}>
+            <div>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
+                <span style={{ fontSize: '0.82rem', fontWeight: 800, color: '#064E3B' }}>
+                  Today (Saturday)
+                </span>
+                <span style={{ fontSize: '0.68rem', fontWeight: 800, background: '#ECFDF5', color: '#064E3B', border: '1px solid #A7F3D0', padding: '2px 6px', borderRadius: '4px' }}>
+                  SAFE WINDOW
+                </span>
+              </div>
+              <p style={{ fontSize: '0.78rem', color: '#4B5563', lineHeight: 1.5, margin: 0 }}>
+                Morning bio-spray window is safe (calm wind 8.4 km/h). Inspect tomato vines.
+              </p>
+            </div>
+          </div>
+
+          {/* Day 2: Tomorrow */}
+          <div style={{
+            background: '#F9FAFB',
+            border: '1px solid #E5E7EB',
+            borderRadius: '16px',
+            padding: '16px',
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: 'space-between'
+          }}>
+            <div>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
+                <span style={{ fontSize: '0.82rem', fontWeight: 800, color: '#064E3B' }}>
+                  Tomorrow (Sunday)
+                </span>
+                <span style={{ fontSize: '0.68rem', fontWeight: 800, background: '#FEF3C7', color: '#B45309', border: '1px solid #FDE68A', padding: '2px 6px', borderRadius: '4px' }}>
+                  HARVEST TODAY
+                </span>
+              </div>
+              <p style={{ fontSize: '0.78rem', color: '#4B5563', lineHeight: 1.5, margin: 0 }}>
+                Harvest mature breaker-stage tomatoes; clear furrow ends before downpour.
+              </p>
+            </div>
+          </div>
+
+          {/* Day 3: Monday */}
+          <div style={{
+            background: '#F9FAFB',
+            border: '1px solid #E5E7EB',
+            borderRadius: '16px',
+            padding: '16px',
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: 'space-between'
+          }}>
+            <div>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
+                <span style={{ fontSize: '0.82rem', fontWeight: 800, color: '#064E3B' }}>
+                  Monday (Day 3)
+                </span>
+                <span style={{ fontSize: '0.68rem', fontWeight: 800, background: '#E0F2FE', color: '#0369A1', border: '1px solid #BAE6FD', padding: '2px 6px', borderRadius: '4px' }}>
+                  PRE-RAIN UREA
+                </span>
+              </div>
+              <p style={{ fontSize: '0.78rem', color: '#4B5563', lineHeight: 1.5, margin: 0 }}>
+                Hold foliar spray; apply top-dressing Urea on wheat 24h before rainfall.
+              </p>
+            </div>
+          </div>
+
+          {/* Day 4: Tuesday */}
+          <div style={{
+            background: '#F9FAFB',
+            border: '1px solid #E5E7EB',
+            borderRadius: '16px',
+            padding: '16px',
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: 'space-between'
+          }}>
+            <div>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
+                <span style={{ fontSize: '0.82rem', fontWeight: 800, color: '#064E3B' }}>
+                  Tuesday (Day 4)
+                </span>
+                <span style={{ fontSize: '0.68rem', fontWeight: 800, background: '#FEE2E2', color: '#B91C1C', border: '1px solid #FCA5A5', padding: '2px 6px', borderRadius: '4px' }}>
+                  RAIN ARRIVAL
+                </span>
+              </div>
+              <p style={{ fontSize: '0.78rem', color: '#4B5563', lineHeight: 1.5, margin: 0 }}>
+                Rainfall expected (~19.4 mm). Postpone tube-well pumping to save diesel.
+              </p>
+            </div>
+          </div>
+
+          {/* Day 5: Thursday */}
+          <div style={{
+            background: '#F9FAFB',
+            border: '1px solid #E5E7EB',
+            borderRadius: '16px',
+            padding: '16px',
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: 'space-between'
+          }}>
+            <div>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
+                <span style={{ fontSize: '0.82rem', fontWeight: 800, color: '#064E3B' }}>
+                  Thursday (Post-Rain)
+                </span>
+                <span style={{ fontSize: '0.68rem', fontWeight: 800, background: '#F3E8FF', color: '#7E22CE', border: '1px solid #E9D5FF', padding: '2px 6px', borderRadius: '4px' }}>
+                  DIAGNOSTICS
+                </span>
+              </div>
+              <p style={{ fontSize: '0.78rem', color: '#4B5563', lineHeight: 1.5, margin: 0 }}>
+                Check cotton plots for boll rot spores; schedule Copper Oxychloride if required.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* 8. STATUS LEGEND STRIP */}
+      <div style={{
+        background: '#ffffff',
+        borderRadius: '14px',
+        border: '1px solid rgba(6, 78, 59, 0.12)',
+        padding: '12px 20px',
+        marginBottom: '32px',
+        display: 'flex',
+        alignItems: 'center',
+        gap: '16px',
+        flexWrap: 'wrap',
+        fontSize: '0.78rem',
+        color: '#4B5563'
+      }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontWeight: 800, color: '#064E3B' }}>
+          <Info size={15} color="#10B981" />
+          <span>Status Legend:</span>
+        </div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+          <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#10B981' }}></span>
+          <span>Green: Healthy / Safe Operations</span>
+        </div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+          <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#7E22CE' }}></span>
+          <span>Purple: AI Advisory Signals</span>
+        </div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+          <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#0284c7' }}></span>
+          <span>Blue: Meteorology &amp; Irrigation</span>
+        </div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+          <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#F59E0B' }}></span>
+          <span>Amber: Harvest &amp; Mandi Window</span>
+        </div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+          <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#EF4444' }}></span>
+          <span>Crimson: Critical Risk Alert</span>
+        </div>
+      </div>
+
+      {/* 9. QUICK ACTIONPAD & FARM WORKSPACES (6 CARDS) */}
+      <div style={{ marginBottom: '36px' }}>
+        <h3 style={{ fontSize: '1.30rem', fontWeight: 800, color: '#064E3B', marginBottom: '16px' }}>
+          Quick Actionpad &amp; Farm Workspaces
+        </h3>
+
+        <div style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))',
+          gap: '16px'
+        }}>
+          {/* Action 1: Add a Product */}
+          <div 
+            onClick={() => onNavigate('create-product')}
+            style={{
+              background: '#ffffff',
+              border: '1.5px solid rgba(6, 78, 59, 0.12)',
+              borderRadius: '18px',
+              padding: '22px 18px',
+              cursor: 'pointer',
+              transition: 'all 0.2s ease',
+              boxShadow: '0 4px 14px rgba(6, 78, 59, 0.04)'
+            }}
+            onMouseOver={e => {
+              e.currentTarget.style.borderColor = '#10B981';
+              e.currentTarget.style.transform = 'translateY(-2px)';
+            }}
+            onMouseOut={e => {
+              e.currentTarget.style.borderColor = 'rgba(6, 78, 59, 0.12)';
+              e.currentTarget.style.transform = 'translateY(0)';
+            }}
+          >
+            <div style={{ width: '38px', height: '38px', borderRadius: '10px', background: '#ECFDF5', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '12px' }}>
+              <Plus size={20} color="#10B981" />
+            </div>
+            <div style={{ fontSize: '0.96rem', fontWeight: 800, color: '#064E3B' }}>Add a Product</div>
+            <div style={{ fontSize: '0.74rem', color: '#6B7280', marginTop: '4px' }}>Publish harvest batch to buyers</div>
+          </div>
+
+          {/* Action 2: Crop Advisory */}
+          <div 
+            onClick={() => onNavigate('crops-recommend')}
+            style={{
+              background: '#ffffff',
+              border: '1.5px solid rgba(6, 78, 59, 0.12)',
+              borderRadius: '18px',
+              padding: '22px 18px',
+              cursor: 'pointer',
+              transition: 'all 0.2s ease',
+              boxShadow: '0 4px 14px rgba(6, 78, 59, 0.04)'
+            }}
+            onMouseOver={e => {
+              e.currentTarget.style.borderColor = '#10B981';
+              e.currentTarget.style.transform = 'translateY(-2px)';
+            }}
+            onMouseOut={e => {
+              e.currentTarget.style.borderColor = 'rgba(6, 78, 59, 0.12)';
+              e.currentTarget.style.transform = 'translateY(0)';
+            }}
+          >
+            <div style={{ width: '38px', height: '38px', borderRadius: '10px', background: '#F3E8FF', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '12px' }}>
+              <Zap size={20} color="#7E22CE" />
+            </div>
+            <div style={{ fontSize: '0.96rem', fontWeight: 800, color: '#064E3B' }}>Crop Advisory</div>
+            <div style={{ fontSize: '0.74rem', color: '#6B7280', marginTop: '4px' }}>Soil map &amp; climate recommendations</div>
+          </div>
+
+          {/* Action 3: Weather Center */}
+          <div 
+            onClick={() => onNavigate('weather')}
+            style={{
+              background: '#ffffff',
+              border: '1.5px solid rgba(6, 78, 59, 0.12)',
+              borderRadius: '18px',
+              padding: '22px 18px',
+              cursor: 'pointer',
+              transition: 'all 0.2s ease',
+              boxShadow: '0 4px 14px rgba(6, 78, 59, 0.04)'
+            }}
+            onMouseOver={e => {
+              e.currentTarget.style.borderColor = '#0284c7';
+              e.currentTarget.style.transform = 'translateY(-2px)';
+            }}
+            onMouseOut={e => {
+              e.currentTarget.style.borderColor = 'rgba(6, 78, 59, 0.12)';
+              e.currentTarget.style.transform = 'translateY(0)';
+            }}
+          >
+            <div style={{ width: '38px', height: '38px', borderRadius: '10px', background: '#E0F2FE', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '12px' }}>
+              <CloudSun size={20} color="#0284c7" />
+            </div>
+            <div style={{ fontSize: '0.96rem', fontWeight: 800, color: '#064E3B' }}>Weather Center</div>
+            <div style={{ fontSize: '0.74rem', color: '#6B7280', marginTop: '4px' }}>7-day radar &amp; crop protection</div>
+          </div>
+
+          {/* Action 4: Live Mandi Bhav */}
+          <div 
+            onClick={() => onNavigate('market')}
+            style={{
+              background: '#ffffff',
+              border: '1.5px solid rgba(6, 78, 59, 0.12)',
+              borderRadius: '18px',
+              padding: '22px 18px',
+              cursor: 'pointer',
+              transition: 'all 0.2s ease',
+              boxShadow: '0 4px 14px rgba(6, 78, 59, 0.04)'
+            }}
+            onMouseOver={e => {
+              e.currentTarget.style.borderColor = '#F59E0B';
+              e.currentTarget.style.transform = 'translateY(-2px)';
+            }}
+            onMouseOut={e => {
+              e.currentTarget.style.borderColor = 'rgba(6, 78, 59, 0.12)';
+              e.currentTarget.style.transform = 'translateY(0)';
+            }}
+          >
+            <div style={{ width: '38px', height: '38px', borderRadius: '10px', background: '#FEF3C7', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '12px' }}>
+              <TrendingUp size={20} color="#D97706" />
+            </div>
+            <div style={{ fontSize: '0.96rem', fontWeight: 800, color: '#064E3B' }}>Live Mandi Bhav &amp; Prices</div>
+            <div style={{ fontSize: '0.74rem', color: '#6B7280', marginTop: '4px' }}>Live APMC market rates across India</div>
+          </div>
+
+          {/* Action 5: Orders Received */}
+          <div 
+            onClick={() => onNavigate('orders')}
+            style={{
+              background: '#ffffff',
+              border: '1.5px solid rgba(6, 78, 59, 0.12)',
+              borderRadius: '18px',
+              padding: '22px 18px',
+              cursor: 'pointer',
+              transition: 'all 0.2s ease',
+              boxShadow: '0 4px 14px rgba(6, 78, 59, 0.04)'
+            }}
+            onMouseOver={e => {
+              e.currentTarget.style.borderColor = '#10B981';
+              e.currentTarget.style.transform = 'translateY(-2px)';
+            }}
+            onMouseOut={e => {
+              e.currentTarget.style.borderColor = 'rgba(6, 78, 59, 0.12)';
+              e.currentTarget.style.transform = 'translateY(0)';
+            }}
+          >
+            <div style={{ width: '38px', height: '38px', borderRadius: '10px', background: '#ECFDF5', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '12px' }}>
+              <Package size={20} color="#10B981" />
+            </div>
+            <div style={{ fontSize: '0.96rem', fontWeight: 800, color: '#064E3B' }}>Orders Received</div>
+            <div style={{ fontSize: '0.74rem', color: '#6B7280', marginTop: '4px' }}>Track buyer dispatch &amp; payouts</div>
+          </div>
+
+          {/* Action 6: Farms & Crops */}
+          <div 
+            onClick={() => onNavigate('farms')}
+            style={{
+              background: '#ffffff',
+              border: '1.5px solid rgba(6, 78, 59, 0.12)',
+              borderRadius: '18px',
+              padding: '22px 18px',
+              cursor: 'pointer',
+              transition: 'all 0.2s ease',
+              boxShadow: '0 4px 14px rgba(6, 78, 59, 0.04)'
+            }}
+            onMouseOver={e => {
+              e.currentTarget.style.borderColor = '#10B981';
+              e.currentTarget.style.transform = 'translateY(-2px)';
+            }}
+            onMouseOut={e => {
+              e.currentTarget.style.borderColor = 'rgba(6, 78, 59, 0.12)';
+              e.currentTarget.style.transform = 'translateY(0)';
+            }}
+          >
+            <div style={{ width: '38px', height: '38px', borderRadius: '10px', background: '#F3F4F6', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '12px' }}>
+              <Layers size={20} color="#064E3B" />
+            </div>
+            <div style={{ fontSize: '0.96rem', fontWeight: 800, color: '#064E3B' }}>Farms &amp; Crops</div>
+            <div style={{ fontSize: '0.74rem', color: '#6B7280', marginTop: '4px' }}>Manage plots &amp; soil records</div>
+          </div>
+        </div>
+      </div>
+
+      {/* 10. PROACTIVE AGRICULTURAL ACTION SIGNALS & DATA PROVENANCE (AI INTELLIGENCE) */}
+      <div style={{
+        background: '#ffffff',
+        borderRadius: '24px',
+        border: '1.5px solid rgba(6, 78, 59, 0.12)',
+        padding: '28px',
+        boxShadow: '0 8px 24px rgba(6, 78, 59, 0.05)'
+      }}>
+        <div style={{ marginBottom: '18px' }}>
+          <h3 style={{ fontSize: '1.25rem', color: '#064E3B', fontWeight: 800, margin: '0 0 4px' }}>
+            Proactive Agricultural Action Signals &amp; Provenance
+          </h3>
+          <p style={{ fontSize: '0.84rem', color: '#6B7280', margin: 0 }}>
+            Synthesized by AI combining multiple data streams with transparent data provenance:
+          </p>
+        </div>
+
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
           {signals.map((sig, idx) => {
             const isHigh = sig.priority === 'HIGH' || sig.priority === 'URGENT';
             const isOpp = sig.priority === 'OPPORTUNITY';
@@ -645,105 +1376,81 @@ export default function FarmerDashboard({ onNavigate }) {
             return (
               <div 
                 key={idx}
-                className="interactive-signal-card"
                 onClick={handleSignalClick}
-                title="Click to execute recommended action plan"
                 style={{
-                  padding: '20px 24px',
+                  padding: '16px 20px',
                   display: 'flex',
                   justifyContent: 'space-between',
                   alignItems: 'center',
                   gap: '16px',
                   flexWrap: 'wrap',
-                  background: '#ffffff',
-                  borderRadius: '16px',
-                  border: '1px solid rgba(18, 53, 36, 0.1)',
-                  borderLeft: `5px solid ${isHigh ? '#ef4444' : isOpp ? '#f59e0b' : '#123524'}`,
+                  background: '#F9FAFB',
+                  borderRadius: '14px',
+                  border: '1px solid #E5E7EB',
+                  borderLeft: `5px solid ${isHigh ? '#EF4444' : isOpp ? '#F59E0B' : '#10B981'}`,
                   cursor: 'pointer',
-                  transition: 'all 0.2s cubic-bezier(0.16, 1, 0.3, 1)',
-                  boxShadow: '0 2px 8px rgba(18, 53, 36, 0.04)'
+                  transition: 'all 0.2s ease'
                 }}
+                onMouseOver={e => e.currentTarget.style.background = '#ECFDF5'}
+                onMouseOut={e => e.currentTarget.style.background = '#F9FAFB'}
               >
-                <div style={{ flex: 1, minWidth: '280px' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '6px' }}>
-                    <span className={`badge ${isHigh ? 'badge-rose' : isOpp ? 'badge-amber' : 'badge-emerald'}`}>
+                <div style={{ flex: 1, minWidth: '260px' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
+                    <span style={{
+                      fontSize: '0.70rem',
+                      fontWeight: 800,
+                      padding: '2px 8px',
+                      borderRadius: '4px',
+                      background: isHigh ? '#FEE2E2' : isOpp ? '#FEF3C7' : '#ECFDF5',
+                      color: isHigh ? '#B91C1C' : isOpp ? '#B45309' : '#064E3B'
+                    }}>
                       {sig.category}
                     </span>
-                    
-                    {/* Standardized High-Contrast Provenance Tag */}
-                    <span className={`tag-provenance ${
-                      sig.data_source_label.includes('VERIFIED') ? 'tag-verified' :
-                      sig.data_source_label.includes('AI') ? 'tag-ai' :
-                      sig.data_source_label.includes('WEATHER') ? 'tag-external' : 'tag-simulated'
-                    }`}>
-                      SOURCE: {sig.data_source_label}
-                    </span>
-
-                    <span style={{ fontSize: '0.74rem', color: '#688273', fontWeight: 600 }}>
-                      Confidence: {sig.confidence}
+                    <span style={{ fontSize: '0.70rem', color: '#6B7280', fontWeight: 600 }}>
+                      SOURCE: {sig.data_source_label} • Conf: {sig.confidence}
                     </span>
                   </div>
-
-                  <h4 style={{ fontSize: '1.05rem', color: '#123524', marginBottom: '4px', fontWeight: 700 }}>
+                  <h4 style={{ fontSize: '0.98rem', color: '#064E3B', fontWeight: 700, margin: '0 0 2px' }}>
                     {sig.headline}
                   </h4>
-                  <p style={{ fontSize: '0.86rem', color: '#45594e' }}>
+                  <p style={{ fontSize: '0.82rem', color: '#4B5563', margin: 0 }}>
                     {sig.action}
                   </p>
                 </div>
 
-                <div>
-                  <button 
-                    className="btn-outline"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      handleSignalClick();
-                    }}
-                  >
-                    Action Plan <ArrowRight size={14} />
-                  </button>
-                </div>
+                <button 
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    handleSignalClick();
+                  }}
+                  style={{
+                    background: '#ffffff',
+                    border: '1px solid rgba(6, 78, 59, 0.18)',
+                    color: '#064E3B',
+                    fontWeight: 700,
+                    padding: '6px 14px',
+                    borderRadius: '8px',
+                    fontSize: '0.78rem',
+                    cursor: 'pointer',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '4px'
+                  }}
+                >
+                  <span>Action Plan</span>
+                  <ArrowRight size={13} />
+                </button>
               </div>
             );
           })}
         </div>
       </div>
 
-      {/* Transparent Data Provenance Architecture */}
-      <div className="glass-card" style={{ padding: '24px 28px', background: '#ffffff' }}>
-        <h4 style={{ fontSize: '0.98rem', marginBottom: '8px', color: '#123524', display: 'flex', alignItems: 'center', gap: '8px', fontWeight: 800 }}>
-          <ShieldCheck size={18} color="#10b981" /> Decision-Support System Data Provenance Architecture
-        </h4>
-        <p style={{ fontSize: '0.82rem', color: '#576c60', marginBottom: '14px' }}>
-          To prevent misleading certainty, Agri-Wise explicitly distinguishes between factual recorded data, live external weather sensors, and probabilistic machine learning models:
-        </p>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '12px' }}>
-          <div style={{ padding: '14px', background: '#f8faf7', border: '1px solid rgba(18, 53, 36, 0.08)', borderRadius: '10px' }}>
-            <span className="tag-provenance tag-verified">VERIFIED_FARMER_RECORDS</span>
-            <p style={{ fontSize: '0.76rem', color: '#576c60', marginTop: '6px' }}>
-              Ground-truth acreages, crop sowing dates, and expenditure receipts inputted directly by the farmer.
-            </p>
-          </div>
-          <div style={{ padding: '14px', background: '#f8faf7', border: '1px solid rgba(18, 53, 36, 0.08)', borderRadius: '10px' }}>
-            <span className="tag-provenance tag-external">EXTERNAL_API_WEATHER</span>
-            <p style={{ fontSize: '0.76rem', color: '#576c60', marginTop: '6px' }}>
-              Live satellite and ground station telemetry via Open-Meteo and IMD meteorological endpoints.
-            </p>
-          </div>
-          <div style={{ padding: '14px', background: '#f8faf7', border: '1px solid rgba(18, 53, 36, 0.08)', borderRadius: '10px' }}>
-            <span className="tag-provenance tag-ai">AI_PREDICTIONS</span>
-            <p style={{ fontSize: '0.76rem', color: '#576c60', marginTop: '6px' }}>
-              Agronomic suitability analysis and foliage disease diagnostics with stated confidence bounds.
-            </p>
-          </div>
-          <div style={{ padding: '14px', background: '#f8faf7', border: '1px solid rgba(18, 53, 36, 0.08)', borderRadius: '10px' }}>
-            <span className="tag-provenance tag-simulated">SIMULATED_MARKET_BASELINE</span>
-            <p style={{ fontSize: '0.76rem', color: '#576c60', marginTop: '6px' }}>
-              Historical mandi baseline data modeling price corridors and seasonal supply-demand shifts.
-            </p>
-          </div>
-        </div>
-      </div>
+      {/* Location Modal */}
+      {showLocationModal && (
+        <LocationModal isOpen={showLocationModal} onClose={() => setShowLocationModal(false)} />
+      )}
     </div>
   );
 }

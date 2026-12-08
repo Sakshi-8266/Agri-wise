@@ -168,20 +168,20 @@ export default function Navbar({
                   display: 'flex',
                   alignItems: 'center',
                   gap: '6px',
-                  background: '#f2f7f4',
-                  border: '1px solid rgba(18, 53, 36, 0.14)',
+                  background: '#ECFDF5',
+                  border: '1px solid rgba(6, 78, 59, 0.14)',
                   borderRadius: '999px',
                   padding: '6px 12px',
                   cursor: 'pointer',
                   fontSize: '0.78rem',
-                  color: '#123524',
+                  color: '#064E3B',
                   fontWeight: 700,
                   transition: 'all 0.15s ease'
                 }}
               >
-                <span style={{ color: '#527964', fontWeight: 600, fontSize: '0.72rem' }}>Role:</span>
-                <strong style={{ color: '#10b981' }}>{currentRole}</strong>
-                <ChevronDown size={13} color="#527964" />
+                <span style={{ color: '#374151', fontWeight: 600, fontSize: '0.72rem' }}>Role:</span>
+                <strong style={{ color: '#10B981' }}>{currentRole}</strong>
+                <ChevronDown size={13} color="#374151" />
               </button>
 
               {showRoleDropdown && (
@@ -191,16 +191,16 @@ export default function Navbar({
                   right: 0,
                   width: '180px',
                   background: '#ffffff',
-                  border: '1px solid rgba(18, 53, 36, 0.12)',
+                  border: '1px solid rgba(6, 78, 59, 0.12)',
                   borderRadius: '12px',
-                  boxShadow: '0 10px 28px rgba(18, 53, 36, 0.15)',
+                  boxShadow: '0 10px 28px rgba(6, 78, 59, 0.15)',
                   padding: '6px',
                   zIndex: 300,
                   display: 'flex',
                   flexDirection: 'column',
                   gap: '2px'
                 }}>
-                  <div style={{ fontSize: '0.64rem', color: '#657e70', fontWeight: 700, padding: '4px 8px', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                  <div style={{ fontSize: '0.64rem', color: '#78716C', fontWeight: 700, padding: '4px 8px', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
                     Select Role
                   </div>
                   {Object.keys(DEMO_ACCOUNTS).map(roleKey => {
@@ -220,19 +220,19 @@ export default function Navbar({
                           padding: '7px 10px',
                           borderRadius: '8px',
                           border: 'none',
-                          background: isActive ? '#eef6f1' : 'transparent',
-                          color: isActive ? '#123524' : '#394d41',
+                          background: isActive ? '#FEF3C7' : 'transparent',
+                          color: isActive ? '#064E3B' : '#374151',
                           fontSize: '0.78rem',
                           fontWeight: isActive ? 800 : 500,
                           cursor: 'pointer',
                           textAlign: 'left',
                           transition: 'background 0.15s ease'
                         }}
-                        onMouseEnter={(e) => { if (!isActive) e.currentTarget.style.background = '#f6faf7'; }}
+                        onMouseEnter={(e) => { if (!isActive) e.currentTarget.style.background = '#ECFDF5'; }}
                         onMouseLeave={(e) => { if (!isActive) e.currentTarget.style.background = 'transparent'; }}
                       >
                         <span>{roleKey}</span>
-                        {isActive && <CheckCircle2 size={13} color="#10b981" />}
+                        {isActive && <CheckCircle2 size={13} color="#10B981" />}
                       </button>
                     );
                   })}
@@ -245,7 +245,7 @@ export default function Navbar({
                 <button
                   onClick={() => setActiveTab('overview')}
                   style={{
-                    background: '#163326',
+                    background: '#064E3B',
                     color: '#ffffff',
                     border: 'none',
                     padding: '8px 18px',
@@ -256,7 +256,7 @@ export default function Navbar({
                     display: 'flex',
                     alignItems: 'center',
                     gap: '6px',
-                    boxShadow: '0 2px 8px rgba(22, 51, 38, 0.2)'
+                    boxShadow: '0 2px 8px rgba(30, 27, 24, 0.2)'
                   }}
                 >
                   Enter Field Desk <ArrowRight size={15} />
@@ -267,7 +267,7 @@ export default function Navbar({
                 className="btn-primary"
                 onClick={onOpenLogin || (() => setActiveTab('login'))}
                 style={{
-                  background: '#163326',
+                  background: '#064E3B',
                   color: '#ffffff',
                   border: 'none',
                   padding: '9px 20px',
@@ -275,7 +275,7 @@ export default function Navbar({
                   fontSize: '0.88rem',
                   fontWeight: 700,
                   cursor: 'pointer',
-                  boxShadow: '0 2px 8px rgba(22, 51, 38, 0.2)'
+                  boxShadow: '0 2px 8px rgba(30, 27, 24, 0.2)'
                 }}
               >
                 Sign In
@@ -295,7 +295,7 @@ export default function Navbar({
         top: 0,
         zIndex: 90,
         background: '#ffffff',
-        borderBottom: '1px solid rgba(27, 56, 43, 0.08)',
+        borderBottom: '1px solid rgba(6, 78, 59, 0.10)',
         padding: '10px 24px',
         display: 'flex',
         alignItems: 'center',
@@ -310,7 +310,7 @@ export default function Navbar({
           <h2 style={{
             fontSize: '1.2rem',
             fontWeight: 800,
-            color: '#163326',
+            color: '#064E3B',
             margin: 0,
             letterSpacing: '-0.02em',
             fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif",
@@ -334,20 +334,20 @@ export default function Navbar({
                 display: 'flex',
                 alignItems: 'center',
                 gap: '5px',
-                background: '#f2f7f4',
-                border: '1px solid rgba(18, 53, 36, 0.14)',
+                background: '#ECFDF5',
+                border: '1px solid rgba(6, 78, 59, 0.14)',
                 borderRadius: '999px',
                 padding: '5px 11px',
                 cursor: 'pointer',
                 fontSize: '0.74rem',
-                color: '#123524',
+                color: '#064E3B',
                 fontWeight: 700,
                 transition: 'all 0.15s ease'
               }}
             >
-              <span style={{ color: '#527964', fontWeight: 600, fontSize: '0.68rem' }}>Role:</span>
-              <strong style={{ color: '#10b981' }}>{currentRole}</strong>
-              <ChevronDown size={12} color="#527964" />
+              <span style={{ color: '#374151', fontWeight: 600, fontSize: '0.68rem' }}>Role:</span>
+              <strong style={{ color: '#10B981' }}>{currentRole}</strong>
+              <ChevronDown size={12} color="#374151" />
             </button>
 
             {showRoleDropdown && (
@@ -357,16 +357,16 @@ export default function Navbar({
                 right: 0,
                 width: '180px',
                 background: '#ffffff',
-                border: '1px solid rgba(18, 53, 36, 0.12)',
+                border: '1px solid rgba(6, 78, 59, 0.12)',
                 borderRadius: '12px',
-                boxShadow: '0 10px 28px rgba(18, 53, 36, 0.15)',
+                boxShadow: '0 10px 28px rgba(6, 78, 59, 0.15)',
                 padding: '6px',
                 zIndex: 300,
                 display: 'flex',
                 flexDirection: 'column',
                 gap: '2px'
               }}>
-                <div style={{ fontSize: '0.64rem', color: '#657e70', fontWeight: 700, padding: '4px 8px', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                <div style={{ fontSize: '0.64rem', color: '#78716C', fontWeight: 700, padding: '4px 8px', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
                   Switch Role
                 </div>
                 {Object.keys(DEMO_ACCOUNTS).map(roleKey => {
@@ -386,19 +386,19 @@ export default function Navbar({
                         padding: '7px 10px',
                         borderRadius: '8px',
                         border: 'none',
-                        background: isActive ? '#eef6f1' : 'transparent',
-                        color: isActive ? '#123524' : '#394d41',
+                        background: isActive ? '#FEF3C7' : 'transparent',
+                        color: isActive ? '#064E3B' : '#374151',
                         fontSize: '0.78rem',
                         fontWeight: isActive ? 800 : 500,
                         cursor: 'pointer',
                         textAlign: 'left',
                         transition: 'background 0.15s ease'
                       }}
-                      onMouseEnter={(e) => { if (!isActive) e.currentTarget.style.background = '#f6faf7'; }}
+                      onMouseEnter={(e) => { if (!isActive) e.currentTarget.style.background = '#ECFDF5'; }}
                       onMouseLeave={(e) => { if (!isActive) e.currentTarget.style.background = 'transparent'; }}
                     >
                       <span>{roleKey}</span>
-                      {isActive && <CheckCircle2 size={13} color="#10b981" />}
+                      {isActive && <CheckCircle2 size={13} color="#10B981" />}
                     </button>
                   );
                 })}
@@ -524,7 +524,7 @@ export default function Navbar({
                   padding: '5px 12px 5px 6px',
                   borderRadius: '999px',
                   background: showProfileDropdown ? '#f2f7f4' : '#ffffff',
-                  border: showProfileDropdown ? '1px solid #163326' : '1px solid rgba(27, 56, 43, 0.14)',
+                  border: showProfileDropdown ? '1px solid #064E3B' : '1px solid rgba(6, 78, 59, 0.14)',
                   boxShadow: 'var(--shadow-sm)',
                   cursor: 'pointer',
                   transition: 'all 0.15s ease'
@@ -537,7 +537,7 @@ export default function Navbar({
                   width: '32px',
                   height: '32px',
                   borderRadius: '50%',
-                  background: 'linear-gradient(135deg, #163326 0%, #2d6a4f 100%)',
+                  background: 'linear-gradient(135deg, #064E3B 0%, #10B981 100%)',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -546,10 +546,10 @@ export default function Navbar({
                   color: '#fff',
                   position: 'relative',
                   flexShrink: 0,
-                  boxShadow: '0 2px 6px rgba(22, 51, 38, 0.2)'
+                  boxShadow: '0 2px 6px rgba(30, 27, 24, 0.2)'
                 }}>
                   {currentUser.name ? currentUser.name[0] : 'R'}
-                  {/* Green pulse dot */}
+                  {/* Amber pulse dot */}
                   <span style={{
                     position: 'absolute',
                     bottom: '-1px',
@@ -557,7 +557,7 @@ export default function Navbar({
                     width: '9px',
                     height: '9px',
                     borderRadius: '50%',
-                    background: '#2dc653',
+                    background: '#F59E0B',
                     border: '2px solid #ffffff'
                   }} />
                 </div>
@@ -567,7 +567,7 @@ export default function Navbar({
                   <div style={{ 
                     fontSize: '0.84rem', 
                     fontWeight: 800, 
-                    color: '#163326', 
+                    color: '#064E3B', 
                     lineHeight: 1.1,
                     letterSpacing: '-0.01em',
                     display: 'flex',
@@ -578,7 +578,7 @@ export default function Navbar({
                   </div>
                   <div style={{ 
                     fontSize: '0.66rem', 
-                    color: '#52796f', 
+                    color: '#374151', 
                     lineHeight: 1.1, 
                     marginTop: '2px', 
                     fontWeight: 700,
@@ -586,14 +586,14 @@ export default function Navbar({
                     alignItems: 'center',
                     gap: '3px'
                   }}>
-                    <CheckCircle2 size={10} color="#2d6a4f" />
+                    <CheckCircle2 size={10} color="#10B981" />
                     {currentUser.role} • Verified
                   </div>
                 </div>
 
                 {/* Animated Dropdown Chevron */}
                 <div style={{
-                  color: '#657a6f',
+                  color: '#374151',
                   display: 'flex',
                   alignItems: 'center',
                   transform: showProfileDropdown ? 'rotate(180deg)' : 'rotate(0deg)',
@@ -611,9 +611,9 @@ export default function Navbar({
                   top: '48px',
                   width: '370px',
                   background: '#ffffff',
-                  border: '1px solid rgba(27, 56, 43, 0.12)',
+                  border: '1px solid rgba(6, 78, 59, 0.12)',
                   borderRadius: '16px',
-                  boxShadow: '0 16px 40px rgba(15, 33, 25, 0.16)',
+                  boxShadow: '0 16px 40px rgba(6, 78, 59, 0.16)',
                   padding: '16px',
                   zIndex: 1002,
                   animation: 'fadeIn 0.18s cubic-bezier(0.16, 1, 0.3, 1)',
@@ -623,7 +623,7 @@ export default function Navbar({
                 }}>
                   {/* Profile Card Header */}
                   <div style={{
-                    background: 'linear-gradient(135deg, #163326 0%, #204b36 100%)',
+                    background: 'linear-gradient(135deg, #064E3B 0%, #046A4E 100%)',
                     borderRadius: '12px',
                     padding: '16px',
                     color: '#ffffff',
@@ -634,7 +634,7 @@ export default function Navbar({
                         width: '46px',
                         height: '46px',
                         borderRadius: '12px',
-                        background: '#2d6a4f',
+                        background: '#10B981',
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
@@ -658,7 +658,7 @@ export default function Navbar({
                         </div>
                         <div style={{
                           fontSize: '0.72rem',
-                          color: '#b7d9c5',
+                          color: '#FDE68A',
                           marginTop: '2px',
                           display: 'flex',
                           alignItems: 'center',
@@ -680,8 +680,8 @@ export default function Navbar({
                       flexWrap: 'wrap'
                     }}>
                       <span style={{
-                        background: 'rgba(82, 183, 136, 0.25)',
-                        color: '#95d5b2',
+                        background: 'rgba(217, 119, 6, 0.25)',
+                        color: '#FDE68A',
                         fontSize: '0.68rem',
                         fontWeight: 700,
                         padding: '3px 8px',
@@ -695,7 +695,7 @@ export default function Navbar({
                       </span>
                       <span style={{
                         background: 'rgba(255, 255, 255, 0.14)',
-                        color: '#e4efe7',
+                        color: '#ECFDF5',
                         fontSize: '0.68rem',
                         fontWeight: 600,
                         padding: '3px 8px',
@@ -709,7 +709,7 @@ export default function Navbar({
                       </span>
                       <span style={{
                         background: 'rgba(255, 255, 255, 0.14)',
-                        color: '#ffdd67',
+                        color: '#F59E0B',
                         fontSize: '0.68rem',
                         fontWeight: 700,
                         padding: '3px 8px',
@@ -725,33 +725,33 @@ export default function Navbar({
                     display: 'grid',
                     gridTemplateColumns: 'repeat(4, 1fr)',
                     gap: '6px',
-                    background: '#f8faf8',
+                    background: '#ECFDF5',
                     padding: '10px 8px',
                     borderRadius: '10px',
-                    border: '1px solid rgba(27, 56, 43, 0.06)'
+                    border: '1px solid rgba(6, 78, 59, 0.10)'
                   }}>
                     <div style={{ textAlign: 'center' }}>
-                      <div style={{ fontSize: '0.62rem', color: '#718779', fontWeight: 700, textTransform: 'uppercase' }}>Land</div>
-                      <div style={{ fontSize: '0.9rem', fontWeight: 800, color: '#163326', marginTop: '2px' }}>{stats.total_acres || 18.5} <span style={{ fontSize: '0.64rem', fontWeight: 500 }}>Ac</span></div>
+                      <div style={{ fontSize: '0.62rem', color: '#374151', fontWeight: 700, textTransform: 'uppercase' }}>Land</div>
+                      <div style={{ fontSize: '0.9rem', fontWeight: 800, color: '#064E3B', marginTop: '2px' }}>{stats.total_acres || 18.5} <span style={{ fontSize: '0.64rem', fontWeight: 500 }}>Ac</span></div>
                     </div>
                     <div style={{ textAlign: 'center' }}>
-                      <div style={{ fontSize: '0.62rem', color: '#718779', fontWeight: 700, textTransform: 'uppercase' }}>Farms</div>
-                      <div style={{ fontSize: '0.9rem', fontWeight: 800, color: '#163326', marginTop: '2px' }}>{stats.total_farms || 2} <span style={{ fontSize: '0.64rem', fontWeight: 500 }}>Plots</span></div>
+                      <div style={{ fontSize: '0.62rem', color: '#374151', fontWeight: 700, textTransform: 'uppercase' }}>Farms</div>
+                      <div style={{ fontSize: '0.9rem', fontWeight: 800, color: '#064E3B', marginTop: '2px' }}>{stats.total_farms || 2} <span style={{ fontSize: '0.64rem', fontWeight: 500 }}>Plots</span></div>
                     </div>
                     <div style={{ textAlign: 'center' }}>
-                      <div style={{ fontSize: '0.62rem', color: '#718779', fontWeight: 700, textTransform: 'uppercase' }}>Crops</div>
-                      <div style={{ fontSize: '0.9rem', fontWeight: 800, color: '#163326', marginTop: '2px' }}>{stats.active_crops || 2} <span style={{ fontSize: '0.64rem', fontWeight: 500 }}>Sown</span></div>
+                      <div style={{ fontSize: '0.62rem', color: '#374151', fontWeight: 700, textTransform: 'uppercase' }}>Crops</div>
+                      <div style={{ fontSize: '0.9rem', fontWeight: 800, color: '#064E3B', marginTop: '2px' }}>{stats.active_crops || 2} <span style={{ fontSize: '0.64rem', fontWeight: 500 }}>Sown</span></div>
                     </div>
                     <div style={{ textAlign: 'center' }}>
-                      <div style={{ fontSize: '0.62rem', color: '#718779', fontWeight: 700, textTransform: 'uppercase' }}>Mandi</div>
-                      <div style={{ fontSize: '0.9rem', fontWeight: 800, color: '#163326', marginTop: '2px' }}>{stats.active_listings || 3} <span style={{ fontSize: '0.64rem', fontWeight: 500 }}>Lots</span></div>
+                      <div style={{ fontSize: '0.62rem', color: '#374151', fontWeight: 700, textTransform: 'uppercase' }}>Mandi</div>
+                      <div style={{ fontSize: '0.9rem', fontWeight: 800, color: '#064E3B', marginTop: '2px' }}>{stats.active_listings || 3} <span style={{ fontSize: '0.64rem', fontWeight: 500 }}>Lots</span></div>
                     </div>
                   </div>
 
                   {/* Farmer Key Details Quick List */}
                   <div style={{
                     background: '#ffffff',
-                    border: '1px solid rgba(27, 56, 43, 0.08)',
+                    border: '1px solid rgba(6, 78, 59, 0.10)',
                     borderRadius: '10px',
                     padding: '10px 12px',
                     display: 'flex',
@@ -759,20 +759,20 @@ export default function Navbar({
                     gap: '6px'
                   }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.74rem' }}>
-                      <span style={{ color: '#718779' }}>Primary Soil:</span>
-                      <strong style={{ color: '#163326' }}>{profileData?.primary_soil || 'Loamy Alluvial'}</strong>
+                      <span style={{ color: '#374151' }}>Primary Soil:</span>
+                      <strong style={{ color: '#064E3B' }}>{profileData?.primary_soil || 'Loamy Alluvial'}</strong>
                     </div>
                     <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.74rem' }}>
-                      <span style={{ color: '#718779' }}>Irrigation:</span>
-                      <strong style={{ color: '#163326' }}>{profileData?.irrigation_summary || 'Solar Drip & Tube-well'}</strong>
+                      <span style={{ color: '#374151' }}>Irrigation:</span>
+                      <strong style={{ color: '#064E3B' }}>{profileData?.irrigation_summary || 'Solar Drip & Tube-well'}</strong>
                     </div>
                     <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.74rem' }}>
-                      <span style={{ color: '#718779' }}>FPO Co-op:</span>
-                      <strong style={{ color: '#2d6a4f' }}>Kisan Kalyan Agritech</strong>
+                      <span style={{ color: '#374151' }}>FPO Co-op:</span>
+                      <strong style={{ color: '#10B981' }}>Kisan Kalyan Agritech</strong>
                     </div>
                     <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.74rem' }}>
-                      <span style={{ color: '#718779' }}>Soil Health Card:</span>
-                      <strong style={{ color: '#2d6a4f' }}>Grade A (pH 7.2)</strong>
+                      <span style={{ color: '#374151' }}>Soil Health Card:</span>
+                      <strong style={{ color: '#10B981' }}>Grade A (pH 7.2)</strong>
                     </div>
                   </div>
 
@@ -783,7 +783,7 @@ export default function Navbar({
                       setProfileModalOpen(true);
                     }}
                     style={{
-                      background: 'linear-gradient(135deg, #163326 0%, #204b36 100%)',
+                      background: '#064E3B',
                       color: '#ffffff',
                       border: 'none',
                       padding: '10px 14px',
@@ -831,7 +831,7 @@ export default function Navbar({
                       onMouseLeave={(e) => e.currentTarget.style.background = 'transparent'}
                     >
                       <span style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                        <Layers size={14} color="#2d6a4f" />
+                        <Layers size={14} color="#10B981" />
                         Manage Farms & Crops
                       </span>
                       <ChevronRight size={14} color="#82968a" />
@@ -845,7 +845,7 @@ export default function Navbar({
                       style={{
                         background: 'transparent',
                         border: 'none',
-                        color: '#264234',
+                        color: '#064E3B',
                         padding: '8px 10px',
                         borderRadius: '8px',
                         fontSize: '0.8rem',
@@ -861,7 +861,7 @@ export default function Navbar({
                       onMouseLeave={(e) => e.currentTarget.style.background = 'transparent'}
                     >
                       <span style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                        <Sparkles size={14} color="#2d6a4f" />
+                        <Sparkles size={14} color="#10B981" />
                         My Mandi Produce Listings
                       </span>
                       <ChevronRight size={14} color="#82968a" />
@@ -875,7 +875,7 @@ export default function Navbar({
                       style={{
                         background: 'transparent',
                         border: 'none',
-                        color: '#264234',
+                        color: '#064E3B',
                         padding: '8px 10px',
                         borderRadius: '8px',
                         fontSize: '0.8rem',
@@ -891,7 +891,7 @@ export default function Navbar({
                       onMouseLeave={(e) => e.currentTarget.style.background = 'transparent'}
                     >
                       <span style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                        <Award size={14} color="#2d6a4f" />
+                        <Award size={14} color="#10B981" />
                         Buyer Orders & Dispatch
                       </span>
                       <ChevronRight size={14} color="#82968a" />

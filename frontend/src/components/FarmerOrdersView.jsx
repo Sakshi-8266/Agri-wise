@@ -168,11 +168,11 @@ export default function FarmerOrdersView() {
                   gap: '12px'
                 }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                    <div style={{ width: '36px', height: '36px', borderRadius: '8px', background: hasDriver ? '#163326' : '#e2e8e4', display: 'flex', alignItems: 'center', justifyContent: 'center', color: hasDriver ? '#fff' : '#64748b' }}>
+                    <div style={{ width: '36px', height: '36px', borderRadius: '8px', background: hasDriver ? '#064E3B' : '#e2e8e4', display: 'flex', alignItems: 'center', justifyContent: 'center', color: hasDriver ? '#fff' : '#64748b' }}>
                       <Truck size={18} />
                     </div>
                     <div>
-                      <div style={{ fontSize: '0.78rem', fontWeight: 700, color: '#163326' }}>
+                      <div style={{ fontSize: '0.78rem', fontWeight: 700, color: '#064E3B' }}>
                         {hasDriver ? `Agri-Truck: ${o.delivery_partner_name || 'Vikram Singh'}` : 'Delivery Pool: Unassigned (Broadcasted)'}
                       </div>
                       <div style={{ fontSize: '0.72rem', color: '#667d70' }}>
@@ -296,33 +296,33 @@ export default function FarmerOrdersView() {
 
             {trackingLoading ? (
               <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '200px' }}>
-                <RefreshCw className="animate-spin" size={28} color="#163326" />
+                <RefreshCw className="animate-spin" size={28} color="#064E3B" />
               </div>
             ) : (
               <div style={{ marginTop: '18px', display: 'flex', flexDirection: 'column', gap: '16px' }}>
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '10px' }}>
-                  <div style={{ padding: '12px', background: '#f8faf9', borderRadius: '10px' }}>
-                    <span style={{ fontSize: '0.7rem', color: '#64748b', fontWeight: 700 }}>SPEED</span>
-                    <div style={{ fontSize: '1.2rem', fontWeight: 800, color: '#163326' }}>
+                  <div style={{ padding: '12px', background: '#ECFDF5', borderRadius: '10px', border: '1px solid rgba(6, 78, 59, 0.10)' }}>
+                    <span style={{ fontSize: '0.7rem', color: '#374151', fontWeight: 700 }}>SPEED</span>
+                    <div style={{ fontSize: '1.2rem', fontWeight: 800, color: '#064E3B' }}>
                       {routeData?.current_position?.speed_kmh || trackingOrder.gps_speed_kmh || 38.5} km/h
                     </div>
                   </div>
-                  <div style={{ padding: '12px', background: '#f8faf9', borderRadius: '10px' }}>
-                    <span style={{ fontSize: '0.7rem', color: '#64748b', fontWeight: 700 }}>DISTANCE TO BUYER</span>
-                    <div style={{ fontSize: '1.2rem', fontWeight: 800, color: '#163326' }}>
+                  <div style={{ padding: '12px', background: '#ECFDF5', borderRadius: '10px', border: '1px solid rgba(6, 78, 59, 0.10)' }}>
+                    <span style={{ fontSize: '0.7rem', color: '#374151', fontWeight: 700 }}>DISTANCE TO BUYER</span>
+                    <div style={{ fontSize: '1.2rem', fontWeight: 800, color: '#064E3B' }}>
                       {routeData?.remaining_distance_km || 11.2} km
                     </div>
                   </div>
-                  <div style={{ padding: '12px', background: '#f8faf9', borderRadius: '10px' }}>
-                    <span style={{ fontSize: '0.7rem', color: '#64748b', fontWeight: 700 }}>ESTIMATED TRAVEL</span>
-                    <div style={{ fontSize: '1.2rem', fontWeight: 800, color: '#163326' }}>
+                  <div style={{ padding: '12px', background: '#ECFDF5', borderRadius: '10px', border: '1px solid rgba(6, 78, 59, 0.10)' }}>
+                    <span style={{ fontSize: '0.7rem', color: '#374151', fontWeight: 700 }}>ESTIMATED TRAVEL</span>
+                    <div style={{ fontSize: '1.2rem', fontWeight: 800, color: '#064E3B' }}>
                       {routeData?.remaining_duration_mins || 19} mins
                     </div>
                   </div>
                 </div>
 
                 <div>
-                  <h4 style={{ fontSize: '0.9rem', fontWeight: 700, color: '#163326', marginBottom: '8px' }}>
+                  <h4 style={{ fontSize: '0.9rem', fontWeight: 700, color: '#064E3B', marginBottom: '8px' }}>
                     Dispatch Checkpoints Timeline
                   </h4>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
