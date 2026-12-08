@@ -114,12 +114,12 @@ export default function VoiceAssistant({ variant = 'compact' }) {
     try {
       const locLabel = location?.city ? `${location.city}, ${location.state}` : 'Meerut, Uttar Pradesh';
       const [cfg, ctx] = await Promise.all([
-        api.getVoiceConfig().catch(() => ({ has_gemini: false, has_sarvam: false })),
+        api.getVoiceConfig().catch(() => null),
         api.getVoiceFarmerContext(locLabel, location?.latitude, location?.longitude).catch(() => null),
       ]);
 
-      setVoiceConfig(cfg);
-      setFarmerContext(ctx);
+      if (cfg) setVoiceConfig(cfg);
+      if (ctx) setFarmerContext(ctx);
 
       const farmerName = (ctx?.farmer_name || 'Ramesh Patel').replace(/\(.*?\)/g, '').trim();
       const isHindi = selectedLanguage === 'hi';
@@ -158,7 +158,9 @@ export default function VoiceAssistant({ variant = 'compact' }) {
     } else {
       sessionStorage.setItem('agriwise_llm_config', JSON.stringify({ provider: 'sarvam', apiKey: cleanSarvam }));
     }
+    setConnectionError(null);
     setShowConfigDrawer(false);
+    api.getVoiceConfig().then((cfg) => { if (cfg) setVoiceConfig(cfg); }).catch(() => {});
   };
 
   const hasSarvamVoice = Boolean(voiceConfig?.has_sarvam || sarvamKey.trim().length > 10);
@@ -233,11 +235,14 @@ export default function VoiceAssistant({ variant = 'compact' }) {
     setConnectionError(null);
     setLiveSpeechText('');
 
-    // Re-check voice config if it wasn't loaded yet
+    // Re-check voice config if it wasn't loaded yet or server keys weren't detected earlier
     let cfg = voiceConfig;
-    if (!cfg) {
-      cfg = await api.getVoiceConfig().catch(() => null);
-      if (cfg) setVoiceConfig(cfg);
+    if (!cfg || (!cfg.has_sarvam && !cfg.has_gemini)) {
+      const freshCfg = await api.getVoiceConfig().catch(() => null);
+      if (freshCfg) {
+        cfg = freshCfg;
+        setVoiceConfig(freshCfg);
+      }
     }
     const canUseServerStt = Boolean(
       cfg?.has_sarvam ||
@@ -338,7 +343,12 @@ export default function VoiceAssistant({ variant = 'compact' }) {
           sessionActiveRef.current = false;
           setVoiceSessionActive(false);
         } else if (event.error === 'network') {
-          setConnectionError('Browser speech service network error. Ensure Sarvam AI backend is running.');
+          const msg = !voiceConfig && !sarvamKey.trim()
+            ? 'Backend server is unreachable and browser Web Speech is offline/blocked. Ensure backend is running (`npm run dev`), open ⚙️ Settings to add a Sarvam key, or type below.'
+            : !hasSarvamVoice
+              ? 'Browser speech is blocked/offline in this browser and no Sarvam API key is active on the server. Add your Sarvam key in ⚙️ Settings above or type below.'
+              : 'Network error: neither Sarvam AI nor browser speech could connect. Check your internet connection or type below.';
+          setConnectionError(msg);
           sessionActiveRef.current = false;
           setVoiceSessionActive(false);
         }

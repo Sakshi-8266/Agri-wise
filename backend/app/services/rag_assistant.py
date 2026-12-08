@@ -4,8 +4,6 @@ import re
 from typing import Any, Dict, List, Optional, Tuple
 
 import requests
-from sklearn.feature_extraction.text import TfidfVectorizer
-from sklearn.metrics.pairwise import cosine_similarity
 
 from ..config import settings
 from .weather_service import weather_service
@@ -398,8 +396,9 @@ STATE_CROP_RECOMMENDATIONS = {
 class RAGAssistantService:
     def __init__(self):
         self.documents: List[Dict[str, Any]] = []
-        self.vectorizer: Optional[TfidfVectorizer] = None
+        self.vectorizer = None
         self.doc_vectors = None
+        self._tfidf_ready = False
         self._load_documents()
 
     def _load_documents(self):
@@ -413,12 +412,18 @@ class RAGAssistantService:
                 print(f"Error loading agricultural knowledge JSON: {e}")
                 self.documents = []
 
+    def _ensure_tfidf(self):
+        if self._tfidf_ready or not self.documents:
+            return
+        self._tfidf_ready = True
         corpus = [
             f"{doc.get('title', '')}. {doc.get('category', '')}. {' '.join(doc.get('keywords', []))}. {doc.get('content', '')}"
             for doc in self.documents
         ]
         if corpus:
             try:
+                from sklearn.feature_extraction.text import TfidfVectorizer
+
                 self.vectorizer = TfidfVectorizer(stop_words="english", ngram_range=(1, 2), lowercase=True)
                 self.doc_vectors = self.vectorizer.fit_transform(corpus)
             except Exception as e:
@@ -566,9 +571,12 @@ class RAGAssistantService:
         q_lower = query.lower()
         q_tokens = set(re.findall(r"[\w\u0900-\u097F]{2,}", q_lower))
 
+        self._ensure_tfidf()
         tfidf_scores = [0.0] * len(self.documents)
         if self.vectorizer is not None and self.doc_vectors is not None:
             try:
+                from sklearn.metrics.pairwise import cosine_similarity
+
                 q_vec = self.vectorizer.transform([query])
                 tfidf_scores = cosine_similarity(q_vec, self.doc_vectors)[0]
             except Exception:

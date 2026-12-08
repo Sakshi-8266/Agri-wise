@@ -1,7 +1,11 @@
 import { generateOfflineAgronomyReply } from './data/localAgronomyFallback';
 
 const RAW_BASE = (import.meta.env.VITE_API_BASE_URL || import.meta.env.VITE_API_URL || '').trim();
-const API_BASE = RAW_BASE ? `${RAW_BASE.replace(/\/+$/, '')}/api/v1` : '/api/v1';
+const CLEAN_BASE = RAW_BASE.replace(/\/+$/, '').replace(/\/api\/v1$/i, '');
+const HAS_REMOTE_BASE = Boolean(CLEAN_BASE && !CLEAN_BASE.includes('your-agriwise-backend'));
+const API_BASE = HAS_REMOTE_BASE
+  ? `${CLEAN_BASE}/api/v1`
+  : '/api/v1';
 
 export const DEMO_ACCOUNTS = {
   Farmer: { email: 'farmer@agriwise.com', password: 'Farmer@123', label: 'Ramesh Patel (Farmer)', role: 'Farmer' },
@@ -47,28 +51,54 @@ export const api = {
       headers['Content-Type'] = 'application/json';
     }
 
-    let res;
+    const isLocalHost =
+      typeof window !== 'undefined' &&
+      (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+    const method = (options.method || 'GET').toUpperCase();
+
+    let res = null;
     try {
       res = await fetch(`${API_BASE}${endpoint}`, {
         ...options,
         headers
       });
     } catch (fetchErr) {
-      // In local dev without env, if relative API_BASE failed, try direct backend fallback
-      const isLocalHost = typeof window !== 'undefined' && 
-        (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
-
-      if (!RAW_BASE && isLocalHost) {
-        try {
-          res = await fetch(`http://127.0.0.1:8001/api/v1${endpoint}`, {
-            ...options,
-            headers
-          });
-        } catch {
-          throw new Error('Backend server is unreachable (port 8001). Please verify your local backend server is running.');
-        }
-      } else {
+      res = null;
+      if (HAS_REMOTE_BASE || !isLocalHost) {
         throw new Error(fetchErr.message || 'Unable to connect to Agriwise backend API. Please check your internet connection or verify the backend service status.');
+      }
+    }
+
+    const isProxyDown = (r) =>
+      !r ||
+      r.status === 502 ||
+      r.status === 504 ||
+      (r.status === 500 && !(r.headers.get('content-type') || '').includes('application/json'));
+
+    if (!HAS_REMOTE_BASE && isLocalHost && isProxyDown(res)) {
+      const maxAttempts = method === 'GET' ? 6 : 2;
+      for (let attempt = 0; attempt < maxAttempts; attempt++) {
+        for (const fallbackOrigin of ['http://127.0.0.1:8001', 'http://127.0.0.1:8000']) {
+          try {
+            const candidate = await fetch(`${fallbackOrigin}/api/v1${endpoint}`, {
+              ...options,
+              headers
+            });
+            if (!isProxyDown(candidate)) {
+              res = candidate;
+              break;
+            }
+          } catch {
+            // Backend still booting
+          }
+        }
+        if (res && !isProxyDown(res)) break;
+        if (attempt + 1 < maxAttempts) {
+          await new Promise((r) => setTimeout(r, 700));
+        }
+      }
+      if (!res || isProxyDown(res)) {
+        throw new Error('Backend server is unreachable (ports 8001/8000). Please ensure the backend server is running.');
       }
     }
 
@@ -81,10 +111,15 @@ export const api = {
     if (!res.ok) {
       const errData = await res.json().catch(() => ({
         detail: (res.status === 502 || res.status === 504)
-          ? 'Backend API server (port 8000) is unreachable. Please verify the backend service is running.'
+          ? 'Backend API server is waking up or unreachable. Please wait a moment and try again.'
           : res.statusText
       }));
       throw new Error(errData.detail || 'Network error');
+    }
+
+    const respType = (res.headers.get('content-type') || '').toLowerCase();
+    if (respType.includes('text/html')) {
+      throw new Error('Backend API returned HTML instead of JSON. Check VITE_API_BASE_URL in your deployment settings.');
     }
 
     return res.json();

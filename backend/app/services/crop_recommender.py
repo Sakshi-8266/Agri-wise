@@ -1,5 +1,4 @@
-import numpy as np
-from sklearn.ensemble import RandomForestClassifier
+import threading
 
 # Agricultural crop profiles based on agronomic standards (N, P, K, Temp, Humidity, pH, Rainfall)
 CROP_PROFILES = {
@@ -32,9 +31,19 @@ class CropRecommendationService:
         self.model = None
         self.classes_ = list(CROP_PROFILES.keys())
         self.version = "rf_crop_v1.0"
-        self._train_model()
+        self._lock = threading.Lock()
+
+    def _ensure_model(self):
+        if self.model is not None:
+            return
+        with self._lock:
+            if self.model is None:
+                self._train_model()
 
     def _train_model(self):
+        import numpy as np
+        from sklearn.ensemble import RandomForestClassifier
+
         np.random.seed(42)
         X = []
         y = []
@@ -57,6 +66,9 @@ class CropRecommendationService:
         self.model.fit(X, y)
 
     def recommend(self, n: float, p: float, k: float, temp: float, hum: float, ph: float, rain: float) -> dict:
+        import numpy as np
+
+        self._ensure_model()
         features = np.array([[n, p, k, temp, hum, ph, rain]])
         probabilities = self.model.predict_proba(features)[0]
         
