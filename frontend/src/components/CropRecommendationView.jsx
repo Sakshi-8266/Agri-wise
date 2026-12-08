@@ -31,7 +31,22 @@ export default function CropRecommendationView() {
   const { showToast } = useToast();
 
   const [activeMode, setActiveMode] = useState('pinpoint'); // 'pinpoint' | 'belts'
-    const currentCity = location.city || 'Meerut';
+  const [searchQuery, setSearchQuery] = useState('');
+  const [showSearchDropdown, setShowSearchDropdown] = useState(false);
+  const [showAdvancedOverride, setShowAdvancedOverride] = useState(false);
+  const [customParams, setCustomParams] = useState({
+    nitrogen: 80,
+    phosphorus: 45,
+    potassium: 42,
+    ph: 7.0,
+  });
+
+  const searchResults = useMemo(() => {
+    if (!searchQuery.trim() || !searchIndianLocations) return [];
+    return searchIndianLocations(searchQuery).slice(0, 6);
+  }, [searchQuery, searchIndianLocations]);
+
+  const currentCity = location.city || 'Meerut';
   const currentState = location.state || selectedState || 'Uttar Pradesh';
   const currentMandi = location.mandiHub || `${currentCity} Terminal APMC Mandi`;
 

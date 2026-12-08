@@ -270,7 +270,7 @@ export default function App() {
             />
 
             <main style={{ flex: 1, padding: '20px 24px 60px', width: '100%', maxWidth: '1440px', boxSizing: 'border-box', margin: '0 auto' }}>
-              <ErrorBoundary>
+              <ErrorBoundary key={activeTab}>
                 {activeTab === 'overview' && <FarmerDashboard onNavigate={setActiveTab} />}
                 {activeTab === 'crops-recommend' && <CropRecommendationView />}
                 {activeTab === 'farms' && <FarmManagement />}
