@@ -27,10 +27,10 @@ export default function LandingView({ onRoleSwitch, onLoginSuccess, onOpenLogin 
 
   // Impact metrics
   const impactStats = [
-    { value: '4.8L+', label: 'Acres Monitored', sub: 'Across 28 Indian States', icon: Leaf, color: '#38A169', bg: '#F2FAF4' },
-    { value: '₹18.4 Cr+', label: 'Mandi Trade Volume', sub: '0% Middleman Brokerage', icon: TrendingUp, color: '#F59E0B', bg: '#FEF3C7' },
-    { value: '98.4%', label: 'Diagnostic Precision', sub: '14+ Leaf Pathology Models', icon: Microscope, color: '#38A169', bg: '#F2FAF4' },
-    { value: '12+', label: 'Regional Languages', sub: 'Native Voice & Script Support', icon: Globe, color: '#246B43', bg: '#B7E4C7' }
+    { value: '4.8L+', label: 'Acres Monitored', sub: 'Across 28 Indian States', icon: Leaf, color: '#4B915C', bg: '#F6F8F1' },
+    { value: '₹18.4 Cr+', label: 'Mandi Trade Volume', sub: '0% Middleman Brokerage', icon: TrendingUp, color: '#C98A1A', bg: '#FDF5DF' },
+    { value: '98.4%', label: 'Diagnostic Precision', sub: '14+ Leaf Pathology Models', icon: Microscope, color: '#4B915C', bg: '#F6F8F1' },
+    { value: '12+', label: 'Regional Languages', sub: 'Native Voice & Script Support', icon: Globe, color: '#4B915C', bg: '#C7DFC2' }
   ];
 
   // 3-Step Farmer Journey
@@ -105,32 +105,31 @@ export default function LandingView({ onRoleSwitch, onLoginSuccess, onOpenLogin 
           <div style={{
             display: 'inline-flex',
             alignItems: 'center',
-            gap: '8px',
-            background: '#F2FAF4',
-            border: '1px solid rgba(56, 161, 105, 0.3)',
-            borderRadius: '999px',
-            padding: '6px 14px',
-            fontSize: '0.78rem',
+            gap: '7px',
+            background: '#FBF0D6',
+            border: '1px solid #EAD094',
+            borderRadius: '6px',
+            padding: '5px 11px',
+            fontSize: '0.74rem',
             fontWeight: 700,
-            letterSpacing: '0.08em',
-            color: '#246B43',
-            textTransform: 'uppercase',
-            marginBottom: '20px'
+            letterSpacing: '0.03em',
+            color: '#7C4A27',
+            marginBottom: '18px'
           }}>
-            <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#38A169', display: 'inline-block', boxShadow: '0 0 8px #38A169' }}></span>
-            <span>Bharat Agri-Stack & Field Intelligence Network</span>
+            <span>Field Intelligence &amp; Mandi Network</span>
           </div>
 
-          {/* Headline with split colors */}
+          {/* Headline */}
           <h1 style={{
-            fontSize: 'clamp(2.4rem, 4.2vw, 3.8rem)',
+            fontSize: 'clamp(2.25rem, 4vw, 3.4rem)',
             lineHeight: 1.12,
             letterSpacing: '-0.03em',
             fontWeight: 800,
-            marginBottom: '20px'
+            marginBottom: '18px',
+            color: '#1D221B'
           }}>
-            <span style={{ color: '#246B43', display: 'block' }}>{t('landing.heroTitle1', 'Smarter farming for')}</span>
-            <span style={{ color: '#38A169' }}>{t('landing.heroTitleAccent', 'every Indian farmer.')}</span>
+            <span style={{ display: 'block' }}>{t('landing.heroTitle1', 'Practical farm management for')}</span>
+            <span style={{ color: '#4B915C' }}>{t('landing.heroTitleAccent', 'Indian growers.')}</span>
           </h1>
 
           {/* Subtitle */}
@@ -146,21 +145,21 @@ export default function LandingView({ onRoleSwitch, onLoginSuccess, onOpenLogin 
 
           {/* Value Checklist */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', marginBottom: '32px' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '0.92rem', color: '#246B43', fontWeight: 600 }}>
-              <div style={{ width: '22px', height: '22px', borderRadius: '50%', background: '#F2FAF4', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <Check size={14} color="#38A169" strokeWidth={3} />
+            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '0.92rem', color: '#4B915C', fontWeight: 600 }}>
+              <div style={{ width: '22px', height: '22px', borderRadius: '50%', background: '#F6F8F1', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <Check size={14} color="#4B915C" strokeWidth={3} />
               </div>
               <span>Keep farm and crop records unified with automated satellite weather</span>
             </div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '0.92rem', color: '#246B43', fontWeight: 600 }}>
-              <div style={{ width: '22px', height: '22px', borderRadius: '50%', background: '#F2FAF4', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <Check size={14} color="#38A169" strokeWidth={3} />
+            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '0.92rem', color: '#4B915C', fontWeight: 600 }}>
+              <div style={{ width: '22px', height: '22px', borderRadius: '50%', background: '#F6F8F1', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <Check size={14} color="#4B915C" strokeWidth={3} />
               </div>
               <span>Instant AI disease scanner with organic biocontrol & chemical guides</span>
             </div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '0.92rem', color: '#246B43', fontWeight: 600 }}>
-              <div style={{ width: '22px', height: '22px', borderRadius: '50%', background: '#F2FAF4', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <Check size={14} color="#38A169" strokeWidth={3} />
+            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '0.92rem', color: '#4B915C', fontWeight: 600 }}>
+              <div style={{ width: '22px', height: '22px', borderRadius: '50%', background: '#F6F8F1', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <Check size={14} color="#4B915C" strokeWidth={3} />
               </div>
               <span>Direct APMC mandi price telemetry & zero-brokerage produce trade</span>
             </div>
@@ -172,18 +171,18 @@ export default function LandingView({ onRoleSwitch, onLoginSuccess, onOpenLogin 
               className="btn-primary"
               onClick={() => onOpenLogin ? onOpenLogin() : onRoleSwitch('Farmer')}
               style={{
-                background: '#246B43',
-                padding: '14px 28px',
-                fontSize: '0.96rem',
-                borderRadius: '999px',
-                boxShadow: '0 8px 24px rgba(36, 107, 67, 0.25)',
+                background: '#CBEAD1',
+                padding: '12px 24px',
+                fontSize: '0.94rem',
+                borderRadius: '8px',
+                boxShadow: '0 2px 6px rgba(29, 34, 27, 0.14)',
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '8px'
               }}
             >
               <span>{t('landing.ctaFarmer', 'Launch Farmer Dashboard')}</span>
-              <ArrowRight size={18} />
+              <ArrowRight size={17} />
             </button>
 
             <button 
@@ -193,20 +192,19 @@ export default function LandingView({ onRoleSwitch, onLoginSuccess, onOpenLogin 
                 if (el) el.scrollIntoView({ behavior: 'smooth' });
               }}
               style={{
-                padding: '13px 22px',
-                fontSize: '0.94rem',
-                borderRadius: '999px',
-                border: '1.5px solid rgba(36, 107, 67, 0.22)',
-                color: '#246B43',
+                padding: '11px 20px',
+                fontSize: '0.92rem',
+                borderRadius: '8px',
+                border: '1px solid #C68314',
+                color: '#7C4A27',
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '8px',
-                background: '#ffffff',
+                background: '#FBF0D6',
                 cursor: 'pointer'
               }}
             >
-              <Sparkles size={16} color="#38A169" />
-              <span>Explore AI Engines</span>
+              <span>Explore Platform</span>
             </button>
 
             <button
@@ -214,7 +212,7 @@ export default function LandingView({ onRoleSwitch, onLoginSuccess, onOpenLogin 
               style={{
                 background: 'none',
                 border: 'none',
-                color: '#246B43',
+                color: '#4B915C',
                 fontSize: '0.88rem',
                 fontWeight: 600,
                 textDecoration: 'underline',
@@ -235,31 +233,31 @@ export default function LandingView({ onRoleSwitch, onLoginSuccess, onOpenLogin 
             color: '#6B7280',
             marginTop: '22px'
           }}>
-            <ShieldCheck size={16} color="#38A169" />
+            <ShieldCheck size={16} color="#4B915C" />
             <span>Role-isolated encryption • Zero commercial data sharing with third parties</span>
           </div>
         </div>
 
-        {/* Right Hero Column: Farmer Artwork & Floating Badges */}
+        {/* Right Hero Column: Field Image */}
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', position: 'relative' }}>
           <div style={{
             position: 'relative',
             width: '100%',
             maxWidth: '520px',
-            borderRadius: '24px',
-            boxShadow: '0 24px 60px rgba(36, 107, 67, 0.18)',
-            border: '2px solid rgba(56, 161, 105, 0.22)',
-            background: '#246B43',
-            overflow: 'visible'
+            borderRadius: '14px',
+            boxShadow: '0 8px 24px rgba(124, 74, 39, 0.12)',
+            border: '2px solid #EAD094',
+            background: '#FFFFFF',
+            padding: '6px',
+            overflow: 'hidden'
           }}>
-            {/* Image container */}
             <div style={{
               width: '100%',
               aspectRatio: '16 / 10',
-              borderRadius: '22px',
+              borderRadius: '10px',
               overflow: 'hidden',
               position: 'relative',
-              background: '#042f24'
+              background: '#CBEAD1'
             }}>
               <img 
                 src={farmerHeroImg} 
@@ -271,95 +269,41 @@ export default function LandingView({ onRoleSwitch, onLoginSuccess, onOpenLogin 
                   display: 'block'
                 }}
               />
-              <div style={{
-                position: 'absolute',
-                inset: 0,
-                background: 'linear-gradient(180deg, rgba(36, 107, 67, 0.04) 0%, rgba(36, 107, 67, 0.20) 100%)',
-                pointerEvents: 'none'
-              }} />
             </div>
 
-            {/* Floating Card 1: Top Left - Farm Intelligence */}
             <div style={{
-              position: 'absolute',
-              top: '-16px',
-              left: '-24px',
-              background: '#ffffff',
-              borderRadius: '16px',
-              padding: '12px 18px',
-              boxShadow: '0 10px 30px rgba(36, 107, 67, 0.14)',
-              border: '1px solid rgba(36, 107, 67, 0.10)',
               display: 'flex',
+              justifyContent: 'space-between',
               alignItems: 'center',
+              padding: '10px 10px 6px',
+              marginTop: '4px',
+              borderRadius: '8px',
+              background: '#FAF7EE',
               gap: '12px',
-              zIndex: 10
+              flexWrap: 'wrap'
             }}>
-              <div style={{
-                width: '32px',
-                height: '32px',
-                borderRadius: '8px',
-                background: '#F2FAF4',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center'
-              }}>
-                <Leaf size={18} color="#38A169" />
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <Leaf size={15} color="#4B915C" />
+                <span style={{ fontSize: '0.80rem', fontWeight: 700, color: '#4B915C' }}>Crop &amp; Soil Records</span>
               </div>
-              <div>
-                <div style={{ fontSize: '0.84rem', fontWeight: 700, color: '#246B43', lineHeight: 1.2 }}>Farm intelligence</div>
-                <div style={{ fontSize: '0.7rem', color: '#374151', marginTop: '2px' }}>Grounded in your records</div>
-              </div>
-            </div>
-
-            {/* Floating Card 2: Bottom Right - Market Access */}
-            <div style={{
-              position: 'absolute',
-              bottom: '-16px',
-              right: '-24px',
-              background: '#ffffff',
-              borderRadius: '16px',
-              padding: '12px 18px',
-              boxShadow: '0 10px 30px rgba(36, 107, 67, 0.14)',
-              border: '1px solid rgba(36, 107, 67, 0.10)',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '12px',
-              zIndex: 10
-            }}>
-              <div style={{
-                width: '32px',
-                height: '32px',
-                borderRadius: '8px',
-                background: '#FEF3C7',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center'
-              }}>
-                <TrendingUp size={18} color="#F59E0B" />
-              </div>
-              <div>
-                <div style={{ fontSize: '0.84rem', fontWeight: 700, color: '#246B43', lineHeight: 1.2 }}>Market access</div>
-                <div style={{ fontSize: '0.7rem', color: '#374151', marginTop: '2px' }}>From offering to delivery</div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <TrendingUp size={15} color="#C68314" />
+                <span style={{ fontSize: '0.80rem', fontWeight: 700, color: '#7C4A27' }}>Direct APMC Mandi Trade</span>
               </div>
             </div>
           </div>
 
-          {/* Under-hero pill */}
           <div style={{
-            marginTop: '28px',
+            marginTop: '16px',
             display: 'inline-flex',
             alignItems: 'center',
             gap: '8px',
-            background: '#ffffff',
-            border: '1px solid rgba(36, 107, 67, 0.12)',
-            borderRadius: '999px',
-            padding: '6px 16px',
-            boxShadow: '0 4px 14px rgba(36, 107, 67, 0.06)'
+            fontSize: '0.78rem',
+            fontWeight: 600,
+            color: '#4E544E'
           }}>
-            <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#38A169' }}></span>
-            <span style={{ fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.12em', color: '#246B43', textTransform: 'uppercase' }}>
-              GROW WITH HARVEST CLARITY &amp; INTELLIGENCE
-            </span>
+            <span style={{ width: '7px', height: '7px', borderRadius: '50%', background: '#CBEAD1' }}></span>
+            <span>Real-time Regional Telemetry</span>
           </div>
         </div>
       </div>
@@ -373,8 +317,8 @@ export default function LandingView({ onRoleSwitch, onLoginSuccess, onOpenLogin 
         <div style={{
           background: '#ffffff',
           borderRadius: '16px',
-          border: '1px solid rgba(36, 107, 67, 0.12)',
-          boxShadow: '0 4px 18px rgba(36, 107, 67, 0.05)',
+          border: '1px solid rgba(24, 27, 24, 0.10)',
+          boxShadow: '0 4px 18px rgba(24, 27, 24, 0.04)',
           padding: '14px 20px',
           display: 'flex',
           alignItems: 'center',
@@ -389,10 +333,10 @@ export default function LandingView({ onRoleSwitch, onLoginSuccess, onOpenLogin 
             gap: '8px',
             whiteSpace: 'nowrap',
             paddingRight: '16px',
-            borderRight: '1px solid rgba(36, 107, 67, 0.12)'
+            borderRight: '1px solid rgba(24, 27, 24, 0.10)'
           }}>
-            <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#38A169', display: 'inline-block' }}></span>
-            <span style={{ fontSize: '0.78rem', fontWeight: 800, color: '#246B43', letterSpacing: '0.06em', textTransform: 'uppercase' }}>
+            <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#CBEAD1', display: 'inline-block' }}></span>
+            <span style={{ fontSize: '0.78rem', fontWeight: 800, color: '#4B915C', letterSpacing: '0.06em', textTransform: 'uppercase' }}>
               Live Mandi APMC Telemetry
             </span>
           </div>
@@ -401,14 +345,14 @@ export default function LandingView({ onRoleSwitch, onLoginSuccess, onOpenLogin 
           <div style={{ display: 'flex', alignItems: 'center', gap: '20px', flex: 1, minWidth: 'max-content' }}>
             {mandiTicker.map((item, idx) => (
               <div key={idx} style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.82rem' }}>
-                <span style={{ fontWeight: 700, color: '#246B43' }}>{item.crop}</span>
+                <span style={{ fontWeight: 700, color: '#4B915C' }}>{item.crop}</span>
                 <span style={{ fontSize: '0.72rem', color: '#6B7280' }}>({item.mandi})</span>
-                <span style={{ fontWeight: 800, color: '#246B43' }}>{item.price}/{item.unit}</span>
+                <span style={{ fontWeight: 800, color: '#4B915C' }}>{item.price}/{item.unit}</span>
                 <span style={{
                   fontSize: '0.72rem',
                   fontWeight: 700,
-                  color: item.up ? '#38A169' : '#EF4444',
-                  background: item.up ? '#F2FAF4' : '#FEE2E2',
+                  color: item.up ? '#4B915C' : '#EF4444',
+                  background: item.up ? '#F6F8F1' : '#FEE2E2',
                   padding: '2px 6px',
                   borderRadius: '6px'
                 }}>
@@ -445,8 +389,8 @@ export default function LandingView({ onRoleSwitch, onLoginSuccess, onOpenLogin 
                   background: '#ffffff',
                   borderRadius: '18px',
                   padding: '24px',
-                  border: '1px solid rgba(36, 107, 67, 0.10)',
-                  boxShadow: '0 4px 16px rgba(36, 107, 67, 0.04)',
+                  border: '1px solid rgba(24, 27, 24, 0.09)',
+                  boxShadow: '0 4px 16px rgba(24, 27, 24, 0.03)',
                   display: 'flex',
                   alignItems: 'center',
                   gap: '16px',
@@ -466,7 +410,7 @@ export default function LandingView({ onRoleSwitch, onLoginSuccess, onOpenLogin 
                   <Icon size={24} color={stat.color} />
                 </div>
                 <div>
-                  <div style={{ fontSize: '1.65rem', fontWeight: 800, color: '#246B43', lineHeight: 1.1 }}>
+                  <div style={{ fontSize: '1.65rem', fontWeight: 800, color: '#4B915C', lineHeight: 1.1 }}>
                     {stat.value}
                   </div>
                   <div style={{ fontSize: '0.85rem', fontWeight: 700, color: '#1F2937', marginTop: '2px' }}>
@@ -493,13 +437,13 @@ export default function LandingView({ onRoleSwitch, onLoginSuccess, onOpenLogin 
             fontSize: '0.78rem',
             fontWeight: 800,
             letterSpacing: '0.14em',
-            color: '#38A169',
+            color: '#4B915C',
             textTransform: 'uppercase',
             marginBottom: '8px'
           }}>
             Interactive Technology Preview
           </div>
-          <h2 style={{ fontSize: 'clamp(1.8rem, 3.2vw, 2.5rem)', color: '#246B43', fontWeight: 800, letterSpacing: '-0.02em' }}>
+          <h2 style={{ fontSize: 'clamp(1.8rem, 3.2vw, 2.5rem)', color: '#1D221B', fontWeight: 800, letterSpacing: '-0.02em' }}>
             Experience the Core Agronomy Engines
           </h2>
           <p style={{ fontSize: '0.96rem', color: '#4B5563', maxWidth: '620px', margin: '8px auto 0' }}>
@@ -535,15 +479,15 @@ export default function LandingView({ onRoleSwitch, onLoginSuccess, onOpenLogin 
                   borderRadius: '999px',
                   fontSize: '0.88rem',
                   fontWeight: 700,
-                  border: isSelected ? '1px solid #246B43' : '1px solid rgba(36, 107, 67, 0.12)',
-                  background: isSelected ? '#246B43' : '#ffffff',
-                  color: isSelected ? '#ffffff' : '#246B43',
+                  border: isSelected ? '1px solid #6EC081' : '1px solid rgba(24, 27, 24, 0.10)',
+                  background: isSelected ? '#CBEAD1' : '#ffffff',
+                  color: isSelected ? '#1D2B20' : '#2F6B3E',
                   cursor: 'pointer',
-                  boxShadow: isSelected ? '0 4px 14px rgba(36, 107, 67, 0.18)' : 'none',
+                  boxShadow: isSelected ? '0 4px 14px rgba(24, 27, 24, 0.08)' : 'none',
                   transition: 'all 0.2s ease'
                 }}
               >
-                <Icon size={16} color={isSelected ? '#38A169' : '#246B43'} />
+                <Icon size={16} color={isSelected ? '#1D2B20' : '#2F6B3E'} />
                 <span>{tab.label}</span>
               </button>
             );
@@ -554,8 +498,8 @@ export default function LandingView({ onRoleSwitch, onLoginSuccess, onOpenLogin 
         <div style={{
           background: '#ffffff',
           borderRadius: '24px',
-          border: '1.5px solid rgba(36, 107, 67, 0.14)',
-          boxShadow: '0 16px 40px rgba(36, 107, 67, 0.08)',
+          border: '1.5px solid rgba(24, 27, 24, 0.12)',
+          boxShadow: '0 16px 40px rgba(24, 27, 24, 0.06)',
           padding: '36px',
           maxWidth: '960px',
           margin: '0 auto'
@@ -568,7 +512,7 @@ export default function LandingView({ onRoleSwitch, onLoginSuccess, onOpenLogin 
                   display: 'inline-flex',
                   alignItems: 'center',
                   gap: '6px',
-                  background: '#FEF3C7',
+                  background: '#FDF5DF',
                   color: '#92400E',
                   fontSize: '0.74rem',
                   fontWeight: 700,
@@ -576,10 +520,10 @@ export default function LandingView({ onRoleSwitch, onLoginSuccess, onOpenLogin 
                   borderRadius: '6px',
                   marginBottom: '12px'
                 }}>
-                  <Zap size={12} color="#F59E0B" />
+                  <Zap size={12} color="#C98A1A" />
                   <span>Computer Vision Diagnosis</span>
                 </div>
-                <h3 style={{ fontSize: '1.5rem', color: '#246B43', fontWeight: 800, marginBottom: '10px' }}>
+                <h3 style={{ fontSize: '1.5rem', color: '#1D221B', fontWeight: 800, marginBottom: '10px' }}>
                   Wheat Yellow Rust (Puccinia striiformis)
                 </h3>
                 <p style={{ fontSize: '0.88rem', color: '#4B5563', lineHeight: 1.6, marginBottom: '16px' }}>
@@ -587,16 +531,16 @@ export default function LandingView({ onRoleSwitch, onLoginSuccess, onOpenLogin 
                 </p>
 
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginBottom: '20px' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '0.84rem', color: '#246B43' }}>
-                    <CheckCircle2 size={16} color="#38A169" />
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '0.84rem', color: '#4B915C' }}>
+                    <CheckCircle2 size={16} color="#4B915C" />
                     <span><strong>Organic Remedy:</strong> Neem oil extract (5ml/L) + Trichoderma viride</span>
                   </div>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '0.84rem', color: '#246B43' }}>
-                    <CheckCircle2 size={16} color="#38A169" />
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '0.84rem', color: '#4B915C' }}>
+                    <CheckCircle2 size={16} color="#4B915C" />
                     <span><strong>Chemical Intervention:</strong> Propiconazole 25% EC @ 1ml/L</span>
                   </div>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '0.84rem', color: '#246B43' }}>
-                    <CheckCircle2 size={16} color="#38A169" />
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '0.84rem', color: '#4B915C' }}>
+                    <CheckCircle2 size={16} color="#4B915C" />
                     <span><strong>Pre-Harvest Interval (PHI):</strong> 14 days safety window</span>
                   </div>
                 </div>
@@ -604,7 +548,7 @@ export default function LandingView({ onRoleSwitch, onLoginSuccess, onOpenLogin 
                 <button 
                   className="btn-primary"
                   onClick={() => onOpenLogin ? onOpenLogin() : onRoleSwitch('Farmer')}
-                  style={{ background: '#246B43', borderRadius: '999px', padding: '10px 22px', fontSize: '0.88rem' }}
+                  style={{ background: '#CBEAD1', borderRadius: '999px', padding: '10px 22px', fontSize: '0.88rem' }}
                 >
                   <span>Test with your own crop photos</span>
                   <ArrowRight size={16} />
@@ -613,15 +557,15 @@ export default function LandingView({ onRoleSwitch, onLoginSuccess, onOpenLogin 
 
               {/* Graphic Card */}
               <div style={{
-                background: '#F2FAF4',
+                background: '#F6F8F1',
                 borderRadius: '18px',
-                border: '1px solid rgba(56, 161, 105, 0.25)',
+                border: '1px solid rgba(72, 142, 86, 0.25)',
                 padding: '24px',
                 position: 'relative'
               }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
-                  <span style={{ fontSize: '0.78rem', fontWeight: 800, color: '#246B43', textTransform: 'uppercase' }}>Sample Leaf Analysis</span>
-                  <span style={{ fontSize: '0.72rem', background: '#38A169', color: '#ffffff', fontWeight: 700, padding: '2px 8px', borderRadius: '999px' }}>
+                  <span style={{ fontSize: '0.78rem', fontWeight: 800, color: '#4B915C', textTransform: 'uppercase' }}>Sample Leaf Analysis</span>
+                  <span style={{ fontSize: '0.72rem', background: '#CBEAD1', color: '#1D2B20', fontWeight: 700, padding: '2px 8px', borderRadius: '999px' }}>
                     98.2% Confidence
                   </span>
                 </div>
@@ -630,18 +574,18 @@ export default function LandingView({ onRoleSwitch, onLoginSuccess, onOpenLogin 
                   borderRadius: '12px',
                   padding: '16px',
                   marginBottom: '12px',
-                  border: '1px solid rgba(36, 107, 67, 0.10)'
+                  border: '1px solid rgba(24, 27, 24, 0.09)'
                 }}>
                   <div style={{ fontSize: '0.75rem', color: '#6B7280' }}>Crop Family</div>
-                  <div style={{ fontSize: '1.05rem', fontWeight: 700, color: '#246B43' }}>Wheat (Triticum aestivum)</div>
-                  <div style={{ fontSize: '0.72rem', color: '#38A169', marginTop: '2px' }}>Agro-Zone V: Upper Gangetic Plains</div>
+                  <div style={{ fontSize: '1.05rem', fontWeight: 700, color: '#4B915C' }}>Wheat (Triticum aestivum)</div>
+                  <div style={{ fontSize: '0.72rem', color: '#4B915C', marginTop: '2px' }}>Agro-Zone V: Upper Gangetic Plains</div>
                 </div>
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
-                  <div style={{ background: '#ffffff', padding: '12px', borderRadius: '10px', border: '1px solid rgba(36, 107, 67, 0.10)' }}>
+                  <div style={{ background: '#ffffff', padding: '12px', borderRadius: '10px', border: '1px solid rgba(24, 27, 24, 0.09)' }}>
                     <div style={{ fontSize: '0.7rem', color: '#6B7280' }}>Severity Level</div>
-                    <div style={{ fontSize: '0.92rem', fontWeight: 700, color: '#F59E0B' }}>Stage 2 (Mild)</div>
+                    <div style={{ fontSize: '0.92rem', fontWeight: 700, color: '#C98A1A' }}>Stage 2 (Mild)</div>
                   </div>
-                  <div style={{ background: '#ffffff', padding: '12px', borderRadius: '10px', border: '1px solid rgba(36, 107, 67, 0.10)' }}>
+                  <div style={{ background: '#ffffff', padding: '12px', borderRadius: '10px', border: '1px solid rgba(24, 27, 24, 0.09)' }}>
                     <div style={{ fontSize: '0.7rem', color: '#6B7280' }}>Spread Risk</div>
                     <div style={{ fontSize: '0.92rem', fontWeight: 700, color: '#EF4444' }}>High (Humid)</div>
                   </div>
@@ -655,14 +599,14 @@ export default function LandingView({ onRoleSwitch, onLoginSuccess, onOpenLogin 
             <div>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px', flexWrap: 'wrap', gap: '12px' }}>
                 <div>
-                  <h3 style={{ fontSize: '1.35rem', color: '#246B43', fontWeight: 800 }}>
+                  <h3 style={{ fontSize: '1.35rem', color: '#1D221B', fontWeight: 800 }}>
                     Real-Time Mandi Arbitrage Matrix
                   </h3>
                   <p style={{ fontSize: '0.84rem', color: '#4B5563' }}>
                     Compare modal prices across nearby APMC mandis to maximize net realization.
                   </p>
                 </div>
-                <span style={{ fontSize: '0.75rem', background: '#F2FAF4', color: '#246B43', fontWeight: 700, padding: '4px 10px', borderRadius: '999px', border: '1px solid rgba(56, 161, 105, 0.2)' }}>
+                <span style={{ fontSize: '0.75rem', background: '#F6F8F1', color: '#4B915C', fontWeight: 700, padding: '4px 10px', borderRadius: '999px', border: '1px solid rgba(72, 142, 86, 0.2)' }}>
                   Crop: Sharbati Wheat
                 </span>
               </div>
@@ -681,21 +625,21 @@ export default function LandingView({ onRoleSwitch, onLoginSuccess, onOpenLogin 
                       alignItems: 'center',
                       padding: '14px 18px',
                       borderRadius: '12px',
-                      background: mandi.highlight ? '#F2FAF4' : '#F9FAFB',
-                      border: mandi.highlight ? '1.5px solid #38A169' : '1px solid #E5E7EB',
+                      background: mandi.highlight ? '#F6F8F1' : '#F9FAFB',
+                      border: mandi.highlight ? '1.5px solid #6EC081' : '1px solid #E5E7EB',
                       flexWrap: 'wrap',
                       gap: '10px'
                     }}
                   >
                     <div>
-                      <div style={{ fontWeight: 700, color: '#246B43', fontSize: '0.94rem' }}>{mandi.name}</div>
+                      <div style={{ fontWeight: 700, color: '#4B915C', fontSize: '0.94rem' }}>{mandi.name}</div>
                       <div style={{ fontSize: '0.75rem', color: '#6B7280' }}>Distance: {mandi.distance}</div>
                     </div>
                     <div style={{ textAlign: 'right' }}>
-                      <div style={{ fontSize: '1.15rem', fontWeight: 800, color: mandi.highlight ? '#246B43' : '#1F2937' }}>
+                      <div style={{ fontSize: '1.15rem', fontWeight: 800, color: mandi.highlight ? '#4B915C' : '#1F2937' }}>
                         {mandi.price}
                       </div>
-                      <div style={{ fontSize: '0.75rem', fontWeight: 700, color: mandi.highlight ? '#38A169' : '#6B7280' }}>
+                      <div style={{ fontSize: '0.75rem', fontWeight: 700, color: mandi.highlight ? '#4B915C' : '#6B7280' }}>
                         {mandi.trend}
                       </div>
                     </div>
@@ -704,8 +648,8 @@ export default function LandingView({ onRoleSwitch, onLoginSuccess, onOpenLogin 
               </div>
 
               <div style={{
-                background: '#FEF3C7',
-                border: '1px solid #FDE68A',
+                background: '#FDF5DF',
+                border: '1px solid #F2DC9B',
                 borderRadius: '12px',
                 padding: '12px 16px',
                 fontSize: '0.82rem',
@@ -714,7 +658,7 @@ export default function LandingView({ onRoleSwitch, onLoginSuccess, onOpenLogin 
                 alignItems: 'center',
                 gap: '10px'
               }}>
-                <Zap size={16} color="#F59E0B" />
+                <Zap size={16} color="#C98A1A" />
                 <span>
                   <strong>AI Arbitrage Insight:</strong> Transporting 100 quintals to Hapur Mandi offsets diesel expenses and nets an estimated <strong>+₹4,800 higher profit</strong> this Thursday.
                 </span>
@@ -726,7 +670,7 @@ export default function LandingView({ onRoleSwitch, onLoginSuccess, onOpenLogin 
           {activeTab === 'soil' && (
             <div>
               <div style={{ marginBottom: '20px' }}>
-                <h3 style={{ fontSize: '1.35rem', color: '#246B43', fontWeight: 800 }}>
+                <h3 style={{ fontSize: '1.35rem', color: '#1D221B', fontWeight: 800 }}>
                   Soil Nutrient &amp; Fertility Profile
                 </h3>
                 <p style={{ fontSize: '0.84rem', color: '#4B5563' }}>
@@ -735,33 +679,33 @@ export default function LandingView({ onRoleSwitch, onLoginSuccess, onOpenLogin 
               </div>
 
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '14px', marginBottom: '20px' }}>
-                <div style={{ background: '#F2FAF4', border: '1px solid rgba(56, 161, 105, 0.2)', padding: '16px', borderRadius: '14px' }}>
-                  <div style={{ fontSize: '0.75rem', color: '#246B43', fontWeight: 700 }}>Nitrogen (N)</div>
-                  <div style={{ fontSize: '1.3rem', fontWeight: 800, color: '#246B43', marginTop: '4px' }}>182 kg/ha</div>
-                  <div style={{ fontSize: '0.72rem', color: '#F59E0B', fontWeight: 700, marginTop: '2px' }}>Low (Needs Urea/FYM)</div>
+                <div style={{ background: '#F6F8F1', border: '1px solid rgba(72, 142, 86, 0.2)', padding: '16px', borderRadius: '14px' }}>
+                  <div style={{ fontSize: '0.75rem', color: '#4B915C', fontWeight: 700 }}>Nitrogen (N)</div>
+                  <div style={{ fontSize: '1.3rem', fontWeight: 800, color: '#4B915C', marginTop: '4px' }}>182 kg/ha</div>
+                  <div style={{ fontSize: '0.72rem', color: '#C98A1A', fontWeight: 700, marginTop: '2px' }}>Low (Needs Urea/FYM)</div>
                 </div>
 
-                <div style={{ background: '#F2FAF4', border: '1px solid rgba(56, 161, 105, 0.2)', padding: '16px', borderRadius: '14px' }}>
-                  <div style={{ fontSize: '0.75rem', color: '#246B43', fontWeight: 700 }}>Phosphorus (P)</div>
-                  <div style={{ fontSize: '1.3rem', fontWeight: 800, color: '#246B43', marginTop: '4px' }}>54 kg/ha</div>
-                  <div style={{ fontSize: '0.72rem', color: '#38A169', fontWeight: 700, marginTop: '2px' }}>Optimal Range</div>
+                <div style={{ background: '#F6F8F1', border: '1px solid rgba(72, 142, 86, 0.2)', padding: '16px', borderRadius: '14px' }}>
+                  <div style={{ fontSize: '0.75rem', color: '#4B915C', fontWeight: 700 }}>Phosphorus (P)</div>
+                  <div style={{ fontSize: '1.3rem', fontWeight: 800, color: '#4B915C', marginTop: '4px' }}>54 kg/ha</div>
+                  <div style={{ fontSize: '0.72rem', color: '#4B915C', fontWeight: 700, marginTop: '2px' }}>Optimal Range</div>
                 </div>
 
-                <div style={{ background: '#F2FAF4', border: '1px solid rgba(56, 161, 105, 0.2)', padding: '16px', borderRadius: '14px' }}>
-                  <div style={{ fontSize: '0.75rem', color: '#246B43', fontWeight: 700 }}>Potassium (K)</div>
-                  <div style={{ fontSize: '1.3rem', fontWeight: 800, color: '#246B43', marginTop: '4px' }}>218 kg/ha</div>
-                  <div style={{ fontSize: '0.72rem', color: '#38A169', fontWeight: 700, marginTop: '2px' }}>High Fertility</div>
+                <div style={{ background: '#F6F8F1', border: '1px solid rgba(72, 142, 86, 0.2)', padding: '16px', borderRadius: '14px' }}>
+                  <div style={{ fontSize: '0.75rem', color: '#4B915C', fontWeight: 700 }}>Potassium (K)</div>
+                  <div style={{ fontSize: '1.3rem', fontWeight: 800, color: '#4B915C', marginTop: '4px' }}>218 kg/ha</div>
+                  <div style={{ fontSize: '0.72rem', color: '#4B915C', fontWeight: 700, marginTop: '2px' }}>High Fertility</div>
                 </div>
 
-                <div style={{ background: '#F2FAF4', border: '1px solid rgba(56, 161, 105, 0.2)', padding: '16px', borderRadius: '14px' }}>
-                  <div style={{ fontSize: '0.75rem', color: '#246B43', fontWeight: 700 }}>Soil pH Scale</div>
-                  <div style={{ fontSize: '1.3rem', fontWeight: 800, color: '#246B43', marginTop: '4px' }}>6.8 pH</div>
-                  <div style={{ fontSize: '0.72rem', color: '#38A169', fontWeight: 700, marginTop: '2px' }}>Neutral &amp; Healthy</div>
+                <div style={{ background: '#F6F8F1', border: '1px solid rgba(72, 142, 86, 0.2)', padding: '16px', borderRadius: '14px' }}>
+                  <div style={{ fontSize: '0.75rem', color: '#4B915C', fontWeight: 700 }}>Soil pH Scale</div>
+                  <div style={{ fontSize: '1.3rem', fontWeight: 800, color: '#4B915C', marginTop: '4px' }}>6.8 pH</div>
+                  <div style={{ fontSize: '0.72rem', color: '#4B915C', fontWeight: 700, marginTop: '2px' }}>Neutral &amp; Healthy</div>
                 </div>
               </div>
 
-              <div style={{ background: '#ffffff', border: '1px solid rgba(36, 107, 67, 0.12)', borderRadius: '12px', padding: '16px' }}>
-                <div style={{ fontSize: '0.84rem', fontWeight: 700, color: '#246B43', marginBottom: '4px' }}>
+              <div style={{ background: '#ffffff', border: '1px solid rgba(24, 27, 24, 0.10)', borderRadius: '12px', padding: '16px' }}>
+                <div style={{ fontSize: '0.84rem', fontWeight: 700, color: '#4B915C', marginBottom: '4px' }}>
                   Recommended Fertilizer Application Plan:
                 </div>
                 <div style={{ fontSize: '0.8rem', color: '#4B5563', lineHeight: 1.5 }}>
@@ -775,11 +719,11 @@ export default function LandingView({ onRoleSwitch, onLoginSuccess, onOpenLogin 
           {activeTab === 'rakshak' && (
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '20px' }}>
-                <div style={{ width: '40px', height: '40px', borderRadius: '10px', background: '#246B43', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                  <Bot size={22} color="#38A169" />
+                <div style={{ width: '40px', height: '40px', borderRadius: '10px', background: '#CBEAD1', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                  <Bot size={22} color="#4B915C" />
                 </div>
                 <div>
-                  <h3 style={{ fontSize: '1.25rem', color: '#246B43', fontWeight: 800 }}>Rakshak AI Companion</h3>
+                  <h3 style={{ fontSize: '1.25rem', color: '#1D221B', fontWeight: 800 }}>Rakshak AI Companion</h3>
                   <p style={{ fontSize: '0.78rem', color: '#6B7280' }}>Trained on verified ICAR Package of Practices • Speaks 12 Indian Languages</p>
                 </div>
               </div>
@@ -787,14 +731,14 @@ export default function LandingView({ onRoleSwitch, onLoginSuccess, onOpenLogin 
               {/* Chat Simulation */}
               <div style={{ display: 'flex', flexDirection: 'column', gap: '14px', marginBottom: '20px' }}>
                 {/* Farmer Message */}
-                <div style={{ alignSelf: 'flex-end', background: '#246B43', color: '#ffffff', padding: '12px 18px', borderRadius: '16px 16px 2px 16px', maxWidth: '80%', fontSize: '0.86rem' }}>
+                <div style={{ alignSelf: 'flex-end', background: '#CBEAD1', color: '#1D2B20', padding: '12px 18px', borderRadius: '16px 16px 2px 16px', maxWidth: '80%', fontSize: '0.86rem' }}>
                   मेरी गेहूं की फसल 35 दिन की हो गई है। पहली सिंचाई के बाद कौन सा खाद देना सबसे सही रहेगा?
                 </div>
 
                 {/* Rakshak Response */}
-                <div style={{ alignSelf: 'flex-start', background: '#F2FAF4', border: '1px solid rgba(56, 161, 105, 0.25)', color: '#246B43', padding: '14px 18px', borderRadius: '16px 16px 16px 2px', maxWidth: '85%', fontSize: '0.86rem', lineHeight: 1.5 }}>
+                <div style={{ alignSelf: 'flex-start', background: '#F6F8F1', border: '1px solid rgba(72, 142, 86, 0.25)', color: '#4B915C', padding: '14px 18px', borderRadius: '16px 16px 16px 2px', maxWidth: '85%', fontSize: '0.86rem', lineHeight: 1.5 }}>
                   <div style={{ fontWeight: 700, marginBottom: '4px', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                    <Sparkles size={14} color="#38A169" />
+                    <Sparkles size={14} color="#4B915C" />
                     <span>Rakshak Krishi Paramarsh</span>
                   </div>
                   गेहूं में पहली सिंचाई (CRI स्टेज - 21-25 दिन) के बाद कल्ले फूटने (Tillering) का समय होता है। 
@@ -806,7 +750,7 @@ export default function LandingView({ onRoleSwitch, onLoginSuccess, onOpenLogin 
                 <button
                   className="btn-primary"
                   onClick={() => onOpenLogin ? onOpenLogin() : onRoleSwitch('Farmer')}
-                  style={{ background: '#246B43', borderRadius: '999px', padding: '10px 22px', fontSize: '0.88rem' }}
+                  style={{ background: '#CBEAD1', borderRadius: '999px', padding: '10px 22px', fontSize: '0.88rem' }}
                 >
                   <MessageSquare size={16} />
                   <span>Start a free consultation with Rakshak AI</span>
@@ -824,10 +768,10 @@ export default function LandingView({ onRoleSwitch, onLoginSuccess, onOpenLogin 
         padding: '0 16px'
       }}>
         <div style={{ textAlign: 'center', marginBottom: '36px' }}>
-          <div style={{ fontSize: '0.78rem', fontWeight: 800, letterSpacing: '0.14em', color: '#38A169', textTransform: 'uppercase', marginBottom: '8px' }}>
+          <div style={{ fontSize: '0.78rem', fontWeight: 800, letterSpacing: '0.14em', color: '#4B915C', textTransform: 'uppercase', marginBottom: '8px' }}>
             Workflow for Producers &amp; Buyers
           </div>
-          <h2 style={{ fontSize: 'clamp(1.8rem, 3.2vw, 2.5rem)', color: '#246B43', fontWeight: 800, letterSpacing: '-0.02em' }}>
+          <h2 style={{ fontSize: 'clamp(1.8rem, 3.2vw, 2.5rem)', color: '#1D221B', fontWeight: 800, letterSpacing: '-0.02em' }}>
             How Agri-Wise Powers Every Harvest
           </h2>
           <p style={{ fontSize: '0.96rem', color: '#4B5563', maxWidth: '580px', margin: '8px auto 0' }}>
@@ -849,8 +793,8 @@ export default function LandingView({ onRoleSwitch, onLoginSuccess, onOpenLogin 
                   background: '#ffffff',
                   borderRadius: '20px',
                   padding: '32px 24px',
-                  border: '1px solid rgba(36, 107, 67, 0.12)',
-                  boxShadow: '0 8px 24px rgba(36, 107, 67, 0.04)',
+                  border: '1px solid rgba(24, 27, 24, 0.10)',
+                  boxShadow: '0 8px 24px rgba(24, 27, 24, 0.03)',
                   position: 'relative'
                 }}
               >
@@ -859,21 +803,21 @@ export default function LandingView({ onRoleSwitch, onLoginSuccess, onOpenLogin 
                     width: '44px',
                     height: '44px',
                     borderRadius: '12px',
-                    background: '#F2FAF4',
+                    background: '#F6F8F1',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center'
                   }}>
-                    <Icon size={22} color="#38A169" />
+                    <Icon size={22} color="#4B915C" />
                   </div>
-                  <span style={{ fontSize: '1.8rem', fontWeight: 900, color: 'rgba(36, 107, 67, 0.15)', letterSpacing: '-0.04em' }}>
+                  <span style={{ fontSize: '1.8rem', fontWeight: 900, color: 'rgba(24, 27, 24, 0.12)', letterSpacing: '-0.04em' }}>
                     {step.num}
                   </span>
                 </div>
 
                 <div style={{
                   display: 'inline-block',
-                  background: '#FEF3C7',
+                  background: '#FDF5DF',
                   color: '#92400E',
                   fontSize: '0.72rem',
                   fontWeight: 700,
@@ -884,7 +828,7 @@ export default function LandingView({ onRoleSwitch, onLoginSuccess, onOpenLogin 
                   {step.highlight}
                 </div>
 
-                <h3 style={{ fontSize: '1.2rem', color: '#246B43', fontWeight: 800, marginBottom: '8px' }}>
+                <h3 style={{ fontSize: '1.2rem', color: '#1D221B', fontWeight: 800, marginBottom: '8px' }}>
                   {step.title}
                 </h3>
                 <p style={{ fontSize: '0.86rem', color: '#4B5563', lineHeight: 1.6 }}>
@@ -905,21 +849,21 @@ export default function LandingView({ onRoleSwitch, onLoginSuccess, onOpenLogin 
         margin: '0 auto 72px',
         padding: '0 16px'
       }}>
-        <div className="glass-card" style={{ padding: '28px', background: '#ffffff', border: '1px solid rgba(36, 107, 67, 0.10)' }}>
+        <div className="glass-card" style={{ padding: '28px', background: '#ffffff', border: '1px solid rgba(24, 27, 24, 0.09)' }}>
           <div style={{
             width: '42px', height: '42px', borderRadius: '10px',
-            background: '#F2FAF4', display: 'flex', alignItems: 'center', justifyContent: 'center',
+            background: '#F6F8F1', display: 'flex', alignItems: 'center', justifyContent: 'center',
             marginBottom: '16px'
           }}>
-            <Leaf size={20} color="#38A169" />
+            <Leaf size={20} color="#4B915C" />
           </div>
-          <h3 style={{ fontSize: '1.18rem', color: '#246B43', fontWeight: 700, marginBottom: '8px' }}>AI Crop Recommender</h3>
+          <h3 style={{ fontSize: '1.18rem', color: '#1D221B', fontWeight: 700, marginBottom: '8px' }}>AI Crop Recommender</h3>
           <p style={{ fontSize: '0.86rem', color: '#374151', lineHeight: 1.5 }}>
             Trained Random Forest classifier matching 22 agricultural crops to soil Nitrogen, Phosphorus, Potassium, pH, and precipitation profiles.
           </p>
         </div>
 
-        <div className="glass-card" style={{ padding: '28px', background: '#ffffff', border: '1px solid rgba(36, 107, 67, 0.10)' }}>
+        <div className="glass-card" style={{ padding: '28px', background: '#ffffff', border: '1px solid rgba(24, 27, 24, 0.09)' }}>
           <div style={{
             width: '42px', height: '42px', borderRadius: '10px',
             background: '#FEE2E2', display: 'flex', alignItems: 'center', justifyContent: 'center',
@@ -927,35 +871,35 @@ export default function LandingView({ onRoleSwitch, onLoginSuccess, onOpenLogin 
           }}>
             <ShieldCheck size={20} color="#EF4444" />
           </div>
-          <h3 style={{ fontSize: '1.18rem', color: '#246B43', fontWeight: 700, marginBottom: '8px' }}>Vision Disease Scanner</h3>
+          <h3 style={{ fontSize: '1.18rem', color: '#1D221B', fontWeight: 700, marginBottom: '8px' }}>Vision Disease Scanner</h3>
           <p style={{ fontSize: '0.86rem', color: '#374151', lineHeight: 1.5 }}>
             Rapid leaf pathology identification with organic biocontrol remedies and chemical intervention schedules.
           </p>
         </div>
 
-        <div className="glass-card" style={{ padding: '28px', background: '#ffffff', border: '1px solid rgba(36, 107, 67, 0.10)' }}>
+        <div className="glass-card" style={{ padding: '28px', background: '#ffffff', border: '1px solid rgba(24, 27, 24, 0.09)' }}>
           <div style={{
             width: '42px', height: '42px', borderRadius: '10px',
-            background: '#FEF3C7', display: 'flex', alignItems: 'center', justifyContent: 'center',
+            background: '#FDF5DF', display: 'flex', alignItems: 'center', justifyContent: 'center',
             marginBottom: '16px'
           }}>
-            <CloudSun size={20} color="#F59E0B" />
+            <CloudSun size={20} color="#C98A1A" />
           </div>
-          <h3 style={{ fontSize: '1.18rem', color: '#246B43', fontWeight: 700, marginBottom: '8px' }}>Weather &amp; Rakshak AI</h3>
+          <h3 style={{ fontSize: '1.18rem', color: '#1D221B', fontWeight: 700, marginBottom: '8px' }}>Weather &amp; Rakshak AI</h3>
           <p style={{ fontSize: '0.86rem', color: '#374151', lineHeight: 1.5 }}>
             Micro-climate agricultural advisories plus Rakshak, our intelligent AI assistant citing verified agronomy manuals.
           </p>
         </div>
 
-        <div className="glass-card" style={{ padding: '28px', background: '#ffffff', border: '1px solid rgba(36, 107, 67, 0.10)' }}>
+        <div className="glass-card" style={{ padding: '28px', background: '#ffffff', border: '1px solid rgba(24, 27, 24, 0.09)' }}>
           <div style={{
             width: '42px', height: '42px', borderRadius: '10px',
-            background: '#F2FAF4', display: 'flex', alignItems: 'center', justifyContent: 'center',
+            background: '#F6F8F1', display: 'flex', alignItems: 'center', justifyContent: 'center',
             marginBottom: '16px'
           }}>
-            <ShoppingBag size={20} color="#38A169" />
+            <ShoppingBag size={20} color="#4B915C" />
           </div>
-          <h3 style={{ fontSize: '1.18rem', color: '#246B43', fontWeight: 700, marginBottom: '8px' }}>Direct Mandi Marketplace</h3>
+          <h3 style={{ fontSize: '1.18rem', color: '#1D221B', fontWeight: 700, marginBottom: '8px' }}>Direct Mandi Marketplace</h3>
           <p style={{ fontSize: '0.86rem', color: '#374151', lineHeight: 1.5 }}>
             Disintermediate produce sales, track 90-day demand corridors, and fulfill purchase orders directly with institutional buyers.
           </p>
@@ -969,10 +913,10 @@ export default function LandingView({ onRoleSwitch, onLoginSuccess, onOpenLogin 
         padding: '0 16px'
       }}>
         <div style={{ textAlign: 'center', marginBottom: '36px' }}>
-          <div style={{ fontSize: '0.78rem', fontWeight: 800, letterSpacing: '0.14em', color: '#38A169', textTransform: 'uppercase', marginBottom: '8px' }}>
+          <div style={{ fontSize: '0.78rem', fontWeight: 800, letterSpacing: '0.14em', color: '#4B915C', textTransform: 'uppercase', marginBottom: '8px' }}>
             Ground Realities &amp; Impact
           </div>
-          <h2 style={{ fontSize: 'clamp(1.8rem, 3.2vw, 2.5rem)', color: '#246B43', fontWeight: 800, letterSpacing: '-0.02em' }}>
+          <h2 style={{ fontSize: 'clamp(1.8rem, 3.2vw, 2.5rem)', color: '#1D221B', fontWeight: 800, letterSpacing: '-0.02em' }}>
             Trusted by Growers &amp; FPOs Across India
           </h2>
         </div>
@@ -989,8 +933,8 @@ export default function LandingView({ onRoleSwitch, onLoginSuccess, onOpenLogin 
                 background: '#ffffff',
                 borderRadius: '20px',
                 padding: '28px',
-                border: '1px solid rgba(36, 107, 67, 0.12)',
-                boxShadow: '0 8px 24px rgba(36, 107, 67, 0.04)',
+                border: '1px solid rgba(24, 27, 24, 0.10)',
+                boxShadow: '0 8px 24px rgba(24, 27, 24, 0.03)',
                 display: 'flex',
                 flexDirection: 'column',
                 justifyContent: 'space-between'
@@ -1000,7 +944,7 @@ export default function LandingView({ onRoleSwitch, onLoginSuccess, onOpenLogin 
                 {/* 5 Amber Stars */}
                 <div style={{ display: 'flex', gap: '4px', marginBottom: '14px' }}>
                   {[...Array(item.stars)].map((_, i) => (
-                    <Star key={i} size={16} fill="#F59E0B" color="#F59E0B" />
+                    <Star key={i} size={16} fill="#C98A1A" color="#C98A1A" />
                   ))}
                 </div>
 
@@ -1012,8 +956,8 @@ export default function LandingView({ onRoleSwitch, onLoginSuccess, onOpenLogin 
               <div>
                 <div style={{
                   display: 'inline-block',
-                  background: '#F2FAF4',
-                  color: '#246B43',
+                  background: '#F6F8F1',
+                  color: '#4B915C',
                   fontWeight: 700,
                   fontSize: '0.74rem',
                   padding: '3px 10px',
@@ -1028,8 +972,8 @@ export default function LandingView({ onRoleSwitch, onLoginSuccess, onOpenLogin 
                     width: '38px',
                     height: '38px',
                     borderRadius: '50%',
-                    background: '#246B43',
-                    color: '#ffffff',
+                    background: '#CBEAD1',
+                    color: '#1D2B20',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
@@ -1039,7 +983,7 @@ export default function LandingView({ onRoleSwitch, onLoginSuccess, onOpenLogin 
                     {item.name[0]}
                   </div>
                   <div>
-                    <div style={{ fontSize: '0.94rem', fontWeight: 800, color: '#246B43' }}>{item.name}</div>
+                    <div style={{ fontSize: '0.94rem', fontWeight: 800, color: '#4B915C' }}>{item.name}</div>
                     <div style={{ fontSize: '0.74rem', color: '#6B7280' }}>{item.role} • {item.location}</div>
                   </div>
                 </div>
@@ -1059,40 +1003,40 @@ export default function LandingView({ onRoleSwitch, onLoginSuccess, onOpenLogin 
           background: '#ffffff',
           borderRadius: '20px',
           padding: '24px 32px',
-          border: '1px solid rgba(36, 107, 67, 0.12)',
+          border: '1px solid rgba(24, 27, 24, 0.10)',
           display: 'grid',
           gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
           gap: '20px',
           alignItems: 'center'
         }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-            <ShieldCheck size={24} color="#38A169" />
+            <ShieldCheck size={24} color="#4B915C" />
             <div>
-              <div style={{ fontSize: '0.84rem', fontWeight: 700, color: '#246B43' }}>ICAR &amp; IMD Aligned</div>
+              <div style={{ fontSize: '0.84rem', fontWeight: 700, color: '#4B915C' }}>ICAR &amp; IMD Aligned</div>
               <div style={{ fontSize: '0.72rem', color: '#6B7280' }}>Verified agronomy datasets</div>
             </div>
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-            <Lock size={22} color="#38A169" />
+            <Lock size={22} color="#4B915C" />
             <div>
-              <div style={{ fontSize: '0.84rem', fontWeight: 700, color: '#246B43' }}>Bank-Grade Security</div>
+              <div style={{ fontSize: '0.84rem', fontWeight: 700, color: '#4B915C' }}>Bank-Grade Security</div>
               <div style={{ fontSize: '0.72rem', color: '#6B7280' }}>256-bit encrypted records</div>
             </div>
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-            <Users size={22} color="#38A169" />
+            <Users size={22} color="#4B915C" />
             <div>
-              <div style={{ fontSize: '0.84rem', fontWeight: 700, color: '#246B43' }}>APMC Verified Traders</div>
+              <div style={{ fontSize: '0.84rem', fontWeight: 700, color: '#4B915C' }}>APMC Verified Traders</div>
               <div style={{ fontSize: '0.72rem', color: '#6B7280' }}>KYC certified institutional buyers</div>
             </div>
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-            <Globe size={22} color="#38A169" />
+            <Globe size={22} color="#4B915C" />
             <div>
-              <div style={{ fontSize: '0.84rem', fontWeight: 700, color: '#246B43' }}>Rural Offline PWA</div>
+              <div style={{ fontSize: '0.84rem', fontWeight: 700, color: '#4B915C' }}>Rural Offline PWA</div>
               <div style={{ fontSize: '0.72rem', color: '#6B7280' }}>Reliable in 2G/3G conditions</div>
             </div>
           </div>
@@ -1106,88 +1050,75 @@ export default function LandingView({ onRoleSwitch, onLoginSuccess, onOpenLogin 
         padding: '0 16px'
       }}>
         <div style={{
-          background: 'linear-gradient(135deg, #246B43 0%, #1E5C3A 50%, #17492D 100%)',
-          borderRadius: '28px',
-          padding: '60px 32px',
+          background: '#EAF6EC',
+          border: '1px solid #B5DFBE',
+          borderRadius: '16px',
+          padding: '48px 32px',
           textAlign: 'center',
-          color: '#ffffff',
+          color: '#1D2B20',
           position: 'relative',
           overflow: 'hidden',
-          boxShadow: '0 20px 50px rgba(36, 107, 67, 0.25)'
+          boxShadow: '0 4px 16px rgba(29, 43, 32, 0.06)'
         }}>
-          {/* Subtle glow background */}
-          <div style={{
-            position: 'absolute',
-            top: '-50%',
-            right: '-10%',
-            width: '400px',
-            height: '400px',
-            borderRadius: '50%',
-            background: 'rgba(56, 161, 105, 0.15)',
-            filter: 'blur(80px)',
-            pointerEvents: 'none'
-          }} />
-
           <div style={{
             display: 'inline-flex',
             alignItems: 'center',
             gap: '8px',
-            background: 'rgba(56, 161, 105, 0.20)',
-            border: '1px solid rgba(56, 161, 105, 0.40)',
-            borderRadius: '999px',
-            padding: '6px 14px',
-            fontSize: '0.78rem',
+            background: '#FBF0D6',
+            border: '1px solid #EAD094',
+            borderRadius: '8px',
+            padding: '5px 12px',
+            fontSize: '0.76rem',
             fontWeight: 700,
-            letterSpacing: '0.08em',
-            color: '#B7E4C7',
+            letterSpacing: '0.04em',
+            color: '#7C4A27',
             textTransform: 'uppercase',
-            marginBottom: '20px'
+            marginBottom: '18px'
           }}>
-            <Sprout size={14} color="#38A169" />
-            <span>Join India's Modern Agricultural Revolution</span>
+            <Sprout size={14} color="#4B915C" />
+            <span>Join India's Modern Agricultural Network</span>
           </div>
 
-          <h2 style={{ fontSize: 'clamp(2rem, 3.8vw, 3rem)', fontWeight: 800, letterSpacing: '-0.02em', marginBottom: '16px' }}>
+          <h2 style={{ fontSize: 'clamp(1.8rem, 3.4vw, 2.6rem)', fontWeight: 800, letterSpacing: '-0.02em', marginBottom: '14px', color: '#1D221B' }}>
             Empower Your Farm with Actionable Intelligence
           </h2>
 
-          <p style={{ fontSize: '1.05rem', color: '#B7E4C7', maxWidth: '600px', margin: '0 auto 32px', lineHeight: 1.6 }}>
-            Access computer vision disease diagnosis, real-time APMC price forecasts, and direct buyer fulfillment — free for all Indian farmers.
+          <p style={{ fontSize: '1.0rem', color: '#3E5242', maxWidth: '600px', margin: '0 auto 28px', lineHeight: 1.6 }}>
+            Access computer vision disease diagnosis, real-time APMC price forecasts, and direct buyer fulfillment — built for Indian farmers.
           </p>
 
-          <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '16px', flexWrap: 'wrap' }}>
+          <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '14px', flexWrap: 'wrap' }}>
             <button 
               className="btn-primary"
               onClick={() => onOpenLogin ? onOpenLogin() : onRoleSwitch('Farmer')}
               style={{
-                background: '#38A169',
-                color: '#246B43',
+                background: '#CBEAD1',
+                border: '1px solid #8FD19E',
+                color: '#1D2B20',
                 fontWeight: 800,
-                padding: '16px 36px',
-                fontSize: '1rem',
-                borderRadius: '999px',
-                boxShadow: '0 8px 24px rgba(56, 161, 105, 0.35)',
+                padding: '13px 28px',
+                fontSize: '0.96rem',
+                borderRadius: '8px',
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '8px'
               }}
             >
               <span>{t('landing.ctaFarmer', 'Launch Farmer Dashboard')}</span>
-              <ArrowRight size={18} color="#246B43" />
+              <ArrowRight size={18} color="#1D2B20" />
             </button>
 
             <button 
               onClick={() => onOpenLogin && onOpenLogin()}
               style={{
-                background: 'rgba(255, 255, 255, 0.10)',
-                border: '1.5px solid rgba(255, 255, 255, 0.25)',
-                color: '#ffffff',
+                background: '#FFFFFF',
+                border: '1px solid #C68314',
+                color: '#7C4A27',
                 fontWeight: 700,
-                padding: '15px 30px',
-                fontSize: '0.96rem',
-                borderRadius: '999px',
-                cursor: 'pointer',
-                backdropFilter: 'blur(6px)'
+                padding: '12px 26px',
+                fontSize: '0.94rem',
+                borderRadius: '8px',
+                cursor: 'pointer'
               }}
             >
               Custom Sign-in / Register

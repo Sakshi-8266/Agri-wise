@@ -91,91 +91,93 @@ export default function FarmerDashboard({ onNavigate }) {
       {/* 1. TOP WELCOME & TELEMETRY HEADER BANNER */}
       <div style={{
         background: '#ffffff',
-        border: '1.5px solid rgba(36, 107, 67, 0.12)',
-        borderRadius: '24px',
-        padding: '28px 32px',
-        marginBottom: '20px',
-        boxShadow: '0 8px 24px rgba(36, 107, 67, 0.05)',
+        border: '1px solid #E4DDD0',
+        borderTop: '4px solid #6EC081',
+        borderRadius: '12px',
+        padding: '24px 28px',
+        marginBottom: '18px',
+        boxShadow: '0 1px 3px rgba(29, 34, 27, 0.05)',
         position: 'relative'
       }}>
-        {/* Top Badges Row */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap', marginBottom: '14px' }}>
+        {/* Top Metadata Row */}
+        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap', marginBottom: '12px' }}>
           <span style={{
-            background: '#246B43',
-            color: '#ffffff',
-            fontSize: '0.74rem',
-            fontWeight: 800,
-            padding: '4px 12px',
-            borderRadius: '999px',
+            background: '#E7F2E9',
+            border: '1px solid #CCE2D0',
+            color: '#4B915C',
+            fontSize: '0.73rem',
+            fontWeight: 700,
+            padding: '4px 10px',
+            borderRadius: '6px',
             display: 'inline-flex',
             alignItems: 'center',
             gap: '6px',
-            letterSpacing: '0.04em'
+            letterSpacing: '0.02em'
           }}>
-            <ShieldCheck size={14} color="#38A169" />
-            <span>BHARAT AGRI-STACK ID: KID-2026-GJ-0002</span>
+            <ShieldCheck size={14} color="#4B915C" />
+            <span>Agri-Stack ID: KID-2026-GJ-0002</span>
           </span>
 
           <span 
             onClick={() => setShowLocationModal(true)}
             style={{
-              background: '#F2FAF4',
-              border: '1px solid rgba(56, 161, 105, 0.25)',
-              color: '#246B43',
-              fontSize: '0.74rem',
+              background: '#FBF0D6',
+              border: '1px solid #EAD094',
+              color: '#7C4A27',
+              fontSize: '0.73rem',
               fontWeight: 700,
-              padding: '4px 12px',
-              borderRadius: '999px',
+              padding: '4px 10px',
+              borderRadius: '6px',
               display: 'inline-flex',
               alignItems: 'center',
               gap: '6px',
               cursor: 'pointer'
             }}
           >
-            <MapPin size={13} color="#EF4444" />
+            <MapPin size={13} color="#C68314" />
             <span>{currentCity}, {location.state || 'Delhi'} ({currentZone})</span>
           </span>
 
           <span style={{
-            background: '#F2FAF4',
-            border: '1px solid #B7E4C7',
-            color: '#246B43',
-            fontSize: '0.74rem',
-            fontWeight: 700,
-            padding: '4px 12px',
-            borderRadius: '999px',
+            background: '#F5EAE0',
+            border: '1px solid #DFC8B4',
+            color: '#7C4A27',
+            fontSize: '0.73rem',
+            fontWeight: 600,
+            padding: '4px 10px',
+            borderRadius: '6px',
             display: 'inline-flex',
             alignItems: 'center',
             gap: '6px'
           }}>
-            <span style={{ width: '7px', height: '7px', borderRadius: '50%', background: '#38A169', boxShadow: '0 0 6px #38A169' }}></span>
-            <span>Live Network Synced</span>
+            <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#CBEAD1' }}></span>
+            <span>Telemetry Synced</span>
           </span>
         </div>
 
         {/* Heading */}
         <h1 style={{
-          fontSize: 'clamp(1.8rem, 3vw, 2.3rem)',
-          fontWeight: 900,
-          color: '#246B43',
+          fontSize: 'clamp(1.6rem, 2.6vw, 2.05rem)',
+          fontWeight: 800,
+          color: '#1D221B',
           letterSpacing: '-0.02em',
-          marginBottom: '8px'
+          marginBottom: '6px'
         }}>
-          Welcome Farmer Friend, Ramesh Patel
+          Welcome back, Ramesh Patel
         </h1>
 
         <p style={{
-          fontSize: '0.92rem',
-          color: '#374151',
-          maxWidth: '820px',
-          lineHeight: 1.5,
-          marginBottom: '22px'
+          fontSize: '0.90rem',
+          color: '#4D5348',
+          maxWidth: '780px',
+          lineHeight: 1.55,
+          marginBottom: '20px'
         }}>
-          Your centralized agricultural intelligence console: standing crop health, upcoming weather early warnings, and APMC market demand.
+          Field operations overview: standing crop health, weather advisories, and regional mandi demand.
         </p>
 
         {/* Action Buttons Row */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
           <button 
             type="button"
             onClick={detectGPS}
@@ -183,20 +185,19 @@ export default function FarmerDashboard({ onNavigate }) {
             style={{
               display: 'inline-flex',
               alignItems: 'center',
-              gap: '8px',
-              padding: '10px 18px',
-              borderRadius: '12px',
-              fontSize: '0.86rem',
-              fontWeight: 700,
+              gap: '7px',
+              padding: '8px 14px',
+              borderRadius: '8px',
+              fontSize: '0.84rem',
+              fontWeight: 600,
               background: '#ffffff',
-              border: '1.5px solid rgba(36, 107, 67, 0.18)',
-              color: '#246B43',
-              cursor: 'pointer',
-              boxShadow: '0 2px 6px rgba(36, 107, 67, 0.04)'
+              border: '1px solid #D8CEBC',
+              color: '#1D221B',
+              cursor: 'pointer'
             }}
           >
-            <MapPin size={16} color="#38A169" />
-            <span>{isDetectingGPS ? 'Detecting GPS...' : 'Sync Live GPS'}</span>
+            <MapPin size={15} color="#4B915C" />
+            <span>{isDetectingGPS ? 'Detecting GPS...' : 'Sync GPS'}</span>
           </button>
 
           <button 
@@ -205,20 +206,19 @@ export default function FarmerDashboard({ onNavigate }) {
             style={{
               display: 'inline-flex',
               alignItems: 'center',
-              gap: '8px',
-              padding: '10px 20px',
-              borderRadius: '12px',
-              fontSize: '0.86rem',
-              fontWeight: 800,
-              background: '#246B43',
-              border: 'none',
-              color: '#ffffff',
-              cursor: 'pointer',
-              boxShadow: '0 4px 14px rgba(36, 107, 67, 0.20)'
+              gap: '7px',
+              padding: '8px 16px',
+              borderRadius: '8px',
+              fontSize: '0.84rem',
+              fontWeight: 700,
+              background: '#CBEAD1',
+              border: '1px solid #8FD19E',
+              color: '#1D2B20',
+              cursor: 'pointer'
             }}
           >
-            <Plus size={16} color="#ffffff" strokeWidth={3} />
-            <span>Add a Product</span>
+            <Plus size={15} color="#1D2B20" strokeWidth={2.5} />
+            <span>Add Produce Listing</span>
           </button>
 
           <button 
@@ -227,18 +227,18 @@ export default function FarmerDashboard({ onNavigate }) {
             style={{
               display: 'inline-flex',
               alignItems: 'center',
-              gap: '8px',
-              padding: '10px 18px',
-              borderRadius: '12px',
-              fontSize: '0.86rem',
-              fontWeight: 700,
-              background: '#F2FAF4',
-              border: '1.5px solid rgba(56, 161, 105, 0.25)',
-              color: '#246B43',
+              gap: '7px',
+              padding: '8px 14px',
+              borderRadius: '8px',
+              fontSize: '0.84rem',
+              fontWeight: 600,
+              background: '#C68314',
+              border: 'none',
+              color: '#ffffff',
               cursor: 'pointer'
             }}
           >
-            <Zap size={16} color="#38A169" />
+            <Leaf size={15} color="#ffffff" />
             <span>Crop Advisory</span>
           </button>
 
@@ -249,241 +249,223 @@ export default function FarmerDashboard({ onNavigate }) {
             style={{
               display: 'inline-flex',
               alignItems: 'center',
-              gap: '8px',
-              padding: '10px 18px',
-              borderRadius: '12px',
-              fontSize: '0.86rem',
-              fontWeight: 700,
-              background: '#ffffff',
-              border: '1.5px solid rgba(36, 107, 67, 0.18)',
-              color: '#246B43',
+              gap: '7px',
+              padding: '8px 14px',
+              borderRadius: '8px',
+              fontSize: '0.84rem',
+              fontWeight: 600,
+              background: '#F5EAE0',
+              border: '1px solid #DFC8B4',
+              color: '#7C4A27',
               cursor: 'pointer'
             }}
           >
-            <RefreshCw size={15} color="#246B43" className={refreshing ? 'animate-spin' : ''} />
-            <span>{refreshing ? 'Updating Radar...' : 'Sync Radar'}</span>
+            <RefreshCw size={14} color="#7C4A27" className={refreshing ? 'animate-spin' : ''} />
+            <span>{refreshing ? 'Updating...' : 'Refresh'}</span>
           </button>
         </div>
       </div>
 
-      {/* 2. RAKSHAK AI • EXECUTIVE FARM BRIEFING (Dark Forest Bar) */}
+      {/* 2. EXECUTIVE FARM BRIEFING */}
       <div style={{
-        background: '#246B43',
-        borderRadius: '20px',
-        padding: '20px 26px',
-        marginBottom: '24px',
-        color: '#ffffff',
-        boxShadow: '0 10px 28px rgba(36, 107, 67, 0.18)',
+        background: '#EAF6EC',
+        borderRadius: '12px',
+        padding: '18px 22px',
+        marginBottom: '20px',
+        color: '#1D2B20',
+        border: '1px solid #CBEAD1',
+        borderLeft: '5px solid #C68314',
+        boxShadow: '0 1px 3px rgba(29, 34, 27, 0.05)',
         position: 'relative'
       }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px', flexWrap: 'wrap', gap: '8px' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px', flexWrap: 'wrap', gap: '8px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <ShieldCheck size={18} color="#38A169" />
-            <span style={{ fontSize: '0.80rem', fontWeight: 800, letterSpacing: '0.08em', textTransform: 'uppercase' }}>
-              RAKSHAK AI • EXECUTIVE FARM BRIEFING
+            <ShieldCheck size={16} color="#4B915C" />
+            <span style={{ fontSize: '0.78rem', fontWeight: 700, letterSpacing: '0.04em', textTransform: 'uppercase', color: '#2B5B37' }}>
+              Field Operations Briefing
             </span>
           </div>
 
           <span style={{
             fontSize: '0.70rem',
-            fontWeight: 800,
-            background: '#38A169',
-            color: '#246B43',
-            padding: '3px 10px',
-            borderRadius: '999px',
-            letterSpacing: '0.06em'
+            fontWeight: 700,
+            background: '#FBF0D6',
+            color: '#7C4A27',
+            border: '1px solid #EAD094',
+            padding: '2px 9px',
+            borderRadius: '6px'
           }}>
-            LIVE SATELLITE SYNC
+            Updated Today
           </span>
         </div>
 
         <p style={{
-          fontSize: '0.90rem',
+          fontSize: '0.88rem',
           lineHeight: 1.6,
-          color: '#F2FAF4',
+          color: '#253828',
           margin: 0
         }}>
-          <strong>🌾 Active Farm Status:</strong> You have 2 monitored holdings (<strong>8.0 Acres Sharbati Wheat</strong> &amp; <strong>2.5 Acres Hybrid Tomato</strong>) in {currentCity}. 1 proactive harvest window is active for Wheat in <strong>~12 days</strong> (advance listing recommended to lock in forward APMC contracts). Mandi rates for Wheat are trending <strong>+8.4% above government MSP</strong>. <strong>🌧️ Upcoming Weather:</strong> Rain is predicted in 4 days (~19.4 mm) — postpone scheduled irrigation and complete foliar sprays before Sunday.
+          <strong>Active Farm Status:</strong> 2 monitored holdings (<strong>8.0 Acres Sharbati Wheat</strong> &amp; <strong>2.5 Acres Hybrid Tomato</strong>) in {currentCity}. Wheat harvest window opens in <strong>~12 days</strong> with mandi rates trending <strong>+8.4% above MSP</strong>. <strong>Weather Note:</strong> Rain predicted in 4 days (~19.4 mm) — defer irrigation and finish foliar sprays beforehand.
         </p>
       </div>
 
-      {/* 3. FOUR CORE METRICS ROW */}
+      {/* 3. FOUR CORE METRICS ROW (Distinct Agricultural Domain Accents) */}
       <div style={{
         display: 'grid',
         gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))',
-        gap: '16px',
-        marginBottom: '26px'
+        gap: '14px',
+        marginBottom: '24px'
       }}>
-        {/* Metric 1: Monitored Holdings */}
+        {/* Metric 1: Monitored Holdings (Crop Leaf Green) */}
         <div 
           onClick={() => onNavigate('farms')}
           style={{
             background: '#ffffff',
-            borderRadius: '18px',
-            padding: '22px 24px',
-            border: '1.5px solid rgba(36, 107, 67, 0.12)',
-            boxShadow: '0 4px 16px rgba(36, 107, 67, 0.04)',
+            borderRadius: '10px',
+            padding: '18px 20px',
+            border: '1px solid #E4DDD0',
+            borderTop: '3px solid #6EC081',
+            boxShadow: '0 1px 2px rgba(29, 34, 27, 0.04)',
             cursor: 'pointer',
-            transition: 'all 0.2s ease'
+            transition: 'border-color 0.16s ease'
           }}
-          onMouseOver={e => {
-            e.currentTarget.style.borderColor = '#38A169';
-            e.currentTarget.style.transform = 'translateY(-2px)';
-          }}
-          onMouseOut={e => {
-            e.currentTarget.style.borderColor = 'rgba(36, 107, 67, 0.12)';
-            e.currentTarget.style.transform = 'translateY(0)';
-          }}
+          onMouseOver={e => { e.currentTarget.style.borderColor = '#6EC081'; }}
+          onMouseOut={e => { e.currentTarget.style.borderColor = '#E4DDD0'; e.currentTarget.style.borderTopColor = '#6EC081'; }}
         >
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
-            <span style={{ fontSize: '0.74rem', fontWeight: 800, color: '#4B5563', letterSpacing: '0.04em', textTransform: 'uppercase' }}>
-              MONITORED HOLDINGS
+            <span style={{ fontSize: '0.72rem', fontWeight: 700, color: '#4B915C', letterSpacing: '0.04em', textTransform: 'uppercase' }}>
+              Monitored Holdings
             </span>
-            <div style={{ width: '32px', height: '32px', borderRadius: '8px', background: '#F2FAF4', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              <Leaf size={16} color="#38A169" />
+            <div style={{ width: '30px', height: '30px', borderRadius: '7px', background: '#E7F2E9', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              <Leaf size={15} color="#4B915C" />
             </div>
           </div>
-          <div style={{ fontSize: '2rem', fontWeight: 900, color: '#246B43' }}>
-            10.5 <span style={{ fontSize: '1rem', fontWeight: 600, color: '#6B7280' }}>Acres</span>
+          <div style={{ fontSize: '1.85rem', fontWeight: 800, color: '#1D221B' }}>
+            10.5 <span style={{ fontSize: '0.95rem', fontWeight: 500, color: '#767A6E' }}>Acres</span>
           </div>
-          <p style={{ fontSize: '0.78rem', color: '#374151', marginTop: '6px' }}>
+          <p style={{ fontSize: '0.78rem', color: '#4D5348', marginTop: '6px' }}>
             2 Active Plots • Deep Alluvial Loam (pH 7.4)
           </p>
         </div>
 
-        {/* Metric 2: Standing Crops */}
+        {/* Metric 2: Standing Crops (Harvest Wheat Gold) */}
         <div 
           onClick={() => onNavigate('farms')}
           style={{
             background: '#ffffff',
-            borderRadius: '18px',
-            padding: '22px 24px',
-            border: '1.5px solid rgba(36, 107, 67, 0.12)',
-            boxShadow: '0 4px 16px rgba(36, 107, 67, 0.04)',
+            borderRadius: '10px',
+            padding: '18px 20px',
+            border: '1px solid #E4DDD0',
+            borderTop: '3px solid #C68314',
+            boxShadow: '0 1px 2px rgba(29, 34, 27, 0.04)',
             cursor: 'pointer',
-            transition: 'all 0.2s ease'
+            transition: 'border-color 0.16s ease'
           }}
-          onMouseOver={e => {
-            e.currentTarget.style.borderColor = '#38A169';
-            e.currentTarget.style.transform = 'translateY(-2px)';
-          }}
-          onMouseOut={e => {
-            e.currentTarget.style.borderColor = 'rgba(36, 107, 67, 0.12)';
-            e.currentTarget.style.transform = 'translateY(0)';
-          }}
+          onMouseOver={e => { e.currentTarget.style.borderColor = '#C68314'; }}
+          onMouseOut={e => { e.currentTarget.style.borderColor = '#E4DDD0'; e.currentTarget.style.borderTopColor = '#C68314'; }}
         >
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
-            <span style={{ fontSize: '0.74rem', fontWeight: 800, color: '#4B5563', letterSpacing: '0.04em', textTransform: 'uppercase' }}>
-              STANDING CROPS
+            <span style={{ fontSize: '0.72rem', fontWeight: 700, color: '#9E650B', letterSpacing: '0.04em', textTransform: 'uppercase' }}>
+              Standing Crops
             </span>
-            <div style={{ width: '32px', height: '32px', borderRadius: '8px', background: '#F2FAF4', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              <Activity size={16} color="#38A169" />
+            <div style={{ width: '30px', height: '30px', borderRadius: '7px', background: '#FBF0D6', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              <Activity size={15} color="#C68314" />
             </div>
           </div>
-          <div style={{ fontSize: '2rem', fontWeight: 900, color: '#246B43' }}>
-            3 <span style={{ fontSize: '1rem', fontWeight: 600, color: '#6B7280' }}>Varieties</span>
+          <div style={{ fontSize: '1.85rem', fontWeight: 800, color: '#1D221B' }}>
+            3 <span style={{ fontSize: '0.95rem', fontWeight: 500, color: '#767A6E' }}>Varieties</span>
           </div>
-          <p style={{ fontSize: '0.78rem', color: '#374151', marginTop: '6px' }}>
+          <p style={{ fontSize: '0.78rem', color: '#4D5348', marginTop: '6px' }}>
             Wheat, Tomato &amp; Cotton • 98% Normal Canopy
           </p>
         </div>
 
-        {/* Metric 3: Weather Radar */}
+        {/* Metric 3: Weather Radar (Canal Sky Blue) */}
         <div 
           onClick={() => onNavigate('weather')}
           style={{
             background: '#ffffff',
-            borderRadius: '18px',
-            padding: '22px 24px',
-            border: '1.5px solid rgba(36, 107, 67, 0.12)',
-            boxShadow: '0 4px 16px rgba(36, 107, 67, 0.04)',
+            borderRadius: '10px',
+            padding: '18px 20px',
+            border: '1px solid #E4DDD0',
+            borderTop: '3px solid #1E6B99',
+            boxShadow: '0 1px 2px rgba(29, 34, 27, 0.04)',
             cursor: 'pointer',
-            transition: 'all 0.2s ease'
+            transition: 'border-color 0.16s ease'
           }}
-          onMouseOver={e => {
-            e.currentTarget.style.borderColor = '#0284c7';
-            e.currentTarget.style.transform = 'translateY(-2px)';
-          }}
-          onMouseOut={e => {
-            e.currentTarget.style.borderColor = 'rgba(36, 107, 67, 0.12)';
-            e.currentTarget.style.transform = 'translateY(0)';
-          }}
+          onMouseOver={e => { e.currentTarget.style.borderColor = '#1E6B99'; }}
+          onMouseOut={e => { e.currentTarget.style.borderColor = '#E4DDD0'; e.currentTarget.style.borderTopColor = '#1E6B99'; }}
         >
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
-            <span style={{ fontSize: '0.74rem', fontWeight: 800, color: '#0284c7', letterSpacing: '0.04em', textTransform: 'uppercase' }}>
-              WEATHER RADAR (4-DAY RAIN ALERT)
+            <span style={{ fontSize: '0.72rem', fontWeight: 700, color: '#1E6B99', letterSpacing: '0.04em', textTransform: 'uppercase' }}>
+              Weather Forecast (4-Day Rain)
             </span>
-            <div style={{ width: '32px', height: '32px', borderRadius: '8px', background: '#E0F2FE', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              <CloudSun size={16} color="#0284c7" />
+            <div style={{ width: '30px', height: '30px', borderRadius: '7px', background: '#E6F2F8', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              <CloudSun size={15} color="#1E6B99" />
             </div>
           </div>
-          <div style={{ fontSize: '1.75rem', fontWeight: 900, color: '#246B43' }}>
-            15.1°C <span style={{ fontSize: '0.90rem', color: '#EF4444', fontWeight: 800 }}>🌧️ Rain in 4 Days</span>
+          <div style={{ fontSize: '1.65rem', fontWeight: 800, color: '#1D221B' }}>
+            15.1°C <span style={{ fontSize: '0.88rem', color: '#C53030', fontWeight: 700 }}>Rain in 4 Days</span>
           </div>
-          <p style={{ fontSize: '0.78rem', color: '#374151', marginTop: '6px' }}>
+          <p style={{ fontSize: '0.78rem', color: '#4D5348', marginTop: '6px' }}>
             {currentCity}: 19.4 mm on Tuesday • Spray Window Safe Today
           </p>
         </div>
 
-        {/* Metric 4: Live Mandi Corridor */}
+        {/* Metric 4: Live Mandi Corridor (Fertile Terracotta Soil) */}
         <div 
           onClick={() => onNavigate('market')}
           style={{
             background: '#ffffff',
-            borderRadius: '18px',
-            padding: '22px 24px',
-            border: '1.5px solid rgba(36, 107, 67, 0.12)',
-            boxShadow: '0 4px 16px rgba(36, 107, 67, 0.04)',
+            borderRadius: '10px',
+            padding: '18px 20px',
+            border: '1px solid #E4DDD0',
+            borderTop: '3px solid #7C4A27',
+            boxShadow: '0 1px 2px rgba(29, 34, 27, 0.04)',
             cursor: 'pointer',
-            transition: 'all 0.2s ease'
+            transition: 'border-color 0.16s ease'
           }}
-          onMouseOver={e => {
-            e.currentTarget.style.borderColor = '#F59E0B';
-            e.currentTarget.style.transform = 'translateY(-2px)';
-          }}
-          onMouseOut={e => {
-            e.currentTarget.style.borderColor = 'rgba(36, 107, 67, 0.12)';
-            e.currentTarget.style.transform = 'translateY(0)';
-          }}
+          onMouseOver={e => { e.currentTarget.style.borderColor = '#7C4A27'; }}
+          onMouseOut={e => { e.currentTarget.style.borderColor = '#E4DDD0'; e.currentTarget.style.borderTopColor = '#7C4A27'; }}
         >
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
-            <span style={{ fontSize: '0.74rem', fontWeight: 800, color: '#4B5563', letterSpacing: '0.04em', textTransform: 'uppercase' }}>
-              LIVE MANDI CORRIDOR
+            <span style={{ fontSize: '0.72rem', fontWeight: 700, color: '#7C4A27', letterSpacing: '0.04em', textTransform: 'uppercase' }}>
+              Live Mandi Corridor
             </span>
-            <div style={{ width: '32px', height: '32px', borderRadius: '8px', background: '#FEF3C7', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              <TrendingUp size={16} color="#F59E0B" />
+            <div style={{ width: '30px', height: '30px', borderRadius: '7px', background: '#F5EAE0', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              <TrendingUp size={15} color="#7C4A27" />
             </div>
           </div>
-          <div style={{ fontSize: '2rem', fontWeight: 900, color: '#246B43' }}>
-            ₹2,425 <span style={{ fontSize: '1rem', fontWeight: 600, color: '#6B7280' }}>/ Qtl</span>
+          <div style={{ fontSize: '1.85rem', fontWeight: 800, color: '#1D221B' }}>
+            ₹2,425 <span style={{ fontSize: '0.95rem', fontWeight: 500, color: '#767A6E' }}>/ Qtl</span>
           </div>
-          <p style={{ fontSize: '0.78rem', color: '#38A169', marginTop: '6px', fontWeight: 700 }}>
+          <p style={{ fontSize: '0.78rem', color: '#4B915C', marginTop: '6px', fontWeight: 700 }}>
             Wheat Meerut: +₹150 (+6.6% over MSP)
           </p>
         </div>
       </div>
 
-      {/* 4. PRE-LISTING OPPORTUNITY (AMBER ALERT BOX) */}
+      {/* 4. PRE-LISTING OPPORTUNITY */}
       <div style={{
         background: '#FFFDF7',
-        border: '2px solid #F59E0B',
-        borderRadius: '20px',
-        padding: '26px 30px',
-        marginBottom: '32px',
-        boxShadow: '0 8px 24px rgba(245, 158, 11, 0.10)'
+        border: '1.5px solid #C68314',
+        borderRadius: '10px',
+        padding: '22px 26px',
+        marginBottom: '28px',
+        boxShadow: '0 2px 6px rgba(198, 131, 20, 0.08)'
       }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', marginBottom: '14px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', marginBottom: '12px' }}>
           <span style={{
-            background: '#FEF3C7',
-            color: '#92400E',
-            fontSize: '0.74rem',
+            background: '#FBF0D6',
+            color: '#7C4A27',
+            fontSize: '0.73rem',
             fontWeight: 800,
             padding: '3px 10px',
-            borderRadius: '999px',
-            border: '1px solid #FDE68A',
-            letterSpacing: '0.04em'
+            borderRadius: '6px',
+            border: '1px solid #EAD094',
+            letterSpacing: '0.03em'
           }}>
-            🌾 1.5 WEEKS TO HARVEST: PRE-LISTING OPPORTUNITY
+            1.5 WEEKS TO HARVEST: PRE-LISTING OPPORTUNITY
           </span>
           <span style={{ fontSize: '0.80rem', color: '#6B7280', fontWeight: 600 }}>
             Plot: <strong>North Block Holding (8.0 Acres)</strong>
@@ -495,7 +477,7 @@ export default function FarmerDashboard({ onNavigate }) {
             width: '46px',
             height: '46px',
             borderRadius: '12px',
-            background: '#FEF3C7',
+            background: '#FDF5DF',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -505,7 +487,7 @@ export default function FarmerDashboard({ onNavigate }) {
           </div>
 
           <div style={{ flex: 1, minWidth: '280px' }}>
-            <h3 style={{ fontSize: '1.35rem', fontWeight: 800, color: '#246B43', margin: '0 0 6px' }}>
+            <h3 style={{ fontSize: '1.35rem', fontWeight: 800, color: '#1D221B', margin: '0 0 6px' }}>
               Sharbati Wheat (HD-3226) Expected Harvest in ~12 Days
             </h3>
             <p style={{ fontSize: '0.88rem', color: '#374151', margin: '0 0 16px', lineHeight: 1.5 }}>
@@ -517,8 +499,8 @@ export default function FarmerDashboard({ onNavigate }) {
                 type="button"
                 onClick={() => handlePrepareListing('Sharbati Wheat (HD-3226)')}
                 style={{
-                  background: '#246B43',
-                  color: '#ffffff',
+                  background: '#CBEAD1',
+                  color: '#1D2B20',
                   border: 'none',
                   borderRadius: '12px',
                   padding: '12px 24px',
@@ -528,7 +510,7 @@ export default function FarmerDashboard({ onNavigate }) {
                   alignItems: 'center',
                   gap: '8px',
                   cursor: 'pointer',
-                  boxShadow: '0 4px 14px rgba(36, 107, 67, 0.20)'
+                  boxShadow: '0 4px 14px rgba(45, 106, 62, 0.20)'
                 }}
               >
                 <span>Prepare Advance Produce Listing Now</span>
@@ -547,7 +529,7 @@ export default function FarmerDashboard({ onNavigate }) {
       <div style={{ marginBottom: '36px' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px', flexWrap: 'wrap', gap: '8px' }}>
           <div>
-            <h3 style={{ fontSize: '1.35rem', fontWeight: 800, color: '#246B43' }}>
+            <h3 style={{ fontSize: '1.35rem', fontWeight: 800, color: '#1D221B' }}>
               Monitored Farm Plots &amp; Standing Crop Health
             </h3>
             <p style={{ fontSize: '0.84rem', color: '#6B7280', marginTop: '2px' }}>
@@ -559,9 +541,9 @@ export default function FarmerDashboard({ onNavigate }) {
             type="button"
             onClick={() => onNavigate('farms')}
             style={{
-              background: '#F2FAF4',
-              border: '1.5px solid rgba(56, 161, 105, 0.3)',
-              color: '#246B43',
+              background: '#F6F8F1',
+              border: '1.5px solid rgba(72, 142, 86, 0.3)',
+              color: '#4B915C',
               borderRadius: '999px',
               padding: '6px 16px',
               fontSize: '0.80rem',
@@ -587,13 +569,13 @@ export default function FarmerDashboard({ onNavigate }) {
           <div style={{
             background: '#ffffff',
             borderRadius: '20px',
-            border: '1.5px solid rgba(36, 107, 67, 0.12)',
+            border: '1.5px solid rgba(24, 27, 24, 0.10)',
             overflow: 'hidden',
-            boxShadow: '0 6px 20px rgba(36, 107, 67, 0.05)'
+            boxShadow: '0 6px 20px rgba(24, 27, 24, 0.04)'
           }}>
             <div style={{
               height: '160px',
-              background: 'linear-gradient(135deg, #FDE68A 0%, #D97706 100%)',
+              background: 'linear-gradient(135deg, #F2DC9B 0%, #D97706 100%)',
               position: 'relative',
               overflow: 'hidden'
             }}>
@@ -603,22 +585,22 @@ export default function FarmerDashboard({ onNavigate }) {
                 style={{ width: '100%', height: '100%', objectFit: 'cover' }}
               />
               <div style={{ position: 'absolute', top: '12px', left: '12px', display: 'flex', gap: '6px' }}>
-                <span style={{ background: '#ffffff', color: '#246B43', fontSize: '0.72rem', fontWeight: 800, padding: '3px 8px', borderRadius: '6px' }}>
+                <span style={{ background: '#ffffff', color: '#4B915C', fontSize: '0.72rem', fontWeight: 800, padding: '3px 8px', borderRadius: '6px' }}>
                   Cereals
                 </span>
-                <span style={{ background: '#246B43', color: '#ffffff', fontSize: '0.72rem', fontWeight: 800, padding: '3px 8px', borderRadius: '6px' }}>
+                <span style={{ background: '#CBEAD1', color: '#1D2B20', fontSize: '0.72rem', fontWeight: 800, padding: '3px 8px', borderRadius: '6px' }}>
                   8.0 Acres
                 </span>
               </div>
               <div style={{ position: 'absolute', bottom: '10px', right: '12px' }}>
-                <span style={{ background: '#F2FAF4', color: '#246B43', fontSize: '0.72rem', fontWeight: 800, padding: '3px 8px', borderRadius: '6px', border: '1px solid #B7E4C7' }}>
+                <span style={{ background: '#F6F8F1', color: '#4B915C', fontSize: '0.72rem', fontWeight: 800, padding: '3px 8px', borderRadius: '6px', border: '1px solid #C7DFC2' }}>
                   ✓ 99% Optimal Growth
                 </span>
               </div>
             </div>
 
             <div style={{ padding: '18px 20px' }}>
-              <h4 style={{ fontSize: '1.15rem', fontWeight: 800, color: '#246B43', margin: '0 0 4px' }}>
+              <h4 style={{ fontSize: '1.15rem', fontWeight: 800, color: '#1D221B', margin: '0 0 4px' }}>
                 Sharbati Wheat (HD-3226)
               </h4>
               <p style={{ fontSize: '0.78rem', color: '#6B7280', margin: '0 0 14px' }}>
@@ -626,12 +608,12 @@ export default function FarmerDashboard({ onNavigate }) {
               </p>
 
               <div>
-                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.76rem', fontWeight: 700, color: '#246B43', marginBottom: '4px' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.76rem', fontWeight: 700, color: '#4B915C', marginBottom: '4px' }}>
                   <span>Ripening &amp; Grain Filling</span>
-                  <span style={{ color: '#38A169' }}>88% Complete</span>
+                  <span style={{ color: '#4B915C' }}>88% Complete</span>
                 </div>
-                <div style={{ height: '7px', background: '#F2FAF4', borderRadius: '999px', overflow: 'hidden' }}>
-                  <div style={{ width: '88%', height: '100%', background: 'linear-gradient(90deg, #38A169 0%, #246B43 100%)', borderRadius: '999px' }} />
+                <div style={{ height: '7px', background: '#F6F8F1', borderRadius: '999px', overflow: 'hidden' }}>
+                  <div style={{ width: '88%', height: '100%', background: 'linear-gradient(90deg, #CBEAD1 0%, #CBEAD1 100%)', borderRadius: '999px' }} />
                 </div>
               </div>
             </div>
@@ -641,9 +623,9 @@ export default function FarmerDashboard({ onNavigate }) {
           <div style={{
             background: '#ffffff',
             borderRadius: '20px',
-            border: '1.5px solid rgba(36, 107, 67, 0.12)',
+            border: '1.5px solid rgba(24, 27, 24, 0.10)',
             overflow: 'hidden',
-            boxShadow: '0 6px 20px rgba(36, 107, 67, 0.05)'
+            boxShadow: '0 6px 20px rgba(24, 27, 24, 0.04)'
           }}>
             <div style={{
               height: '160px',
@@ -657,22 +639,22 @@ export default function FarmerDashboard({ onNavigate }) {
                 style={{ width: '100%', height: '100%', objectFit: 'cover' }}
               />
               <div style={{ position: 'absolute', top: '12px', left: '12px', display: 'flex', gap: '6px' }}>
-                <span style={{ background: '#ffffff', color: '#246B43', fontSize: '0.72rem', fontWeight: 800, padding: '3px 8px', borderRadius: '6px' }}>
+                <span style={{ background: '#ffffff', color: '#4B915C', fontSize: '0.72rem', fontWeight: 800, padding: '3px 8px', borderRadius: '6px' }}>
                   Vegetables
                 </span>
-                <span style={{ background: '#246B43', color: '#ffffff', fontSize: '0.72rem', fontWeight: 800, padding: '3px 8px', borderRadius: '6px' }}>
+                <span style={{ background: '#CBEAD1', color: '#1D2B20', fontSize: '0.72rem', fontWeight: 800, padding: '3px 8px', borderRadius: '6px' }}>
                   2.5 Acres
                 </span>
               </div>
               <div style={{ position: 'absolute', bottom: '10px', right: '12px' }}>
-                <span style={{ background: '#FEF3C7', color: '#B45309', fontSize: '0.72rem', fontWeight: 800, padding: '3px 8px', borderRadius: '6px', border: '1px solid #FDE68A' }}>
+                <span style={{ background: '#FDF5DF', color: '#B45309', fontSize: '0.72rem', fontWeight: 800, padding: '3px 8px', borderRadius: '6px', border: '1px solid #F2DC9B' }}>
                   ⚠️ Blight Caution
                 </span>
               </div>
             </div>
 
             <div style={{ padding: '18px 20px' }}>
-              <h4 style={{ fontSize: '1.15rem', fontWeight: 800, color: '#246B43', margin: '0 0 4px' }}>
+              <h4 style={{ fontSize: '1.15rem', fontWeight: 800, color: '#1D221B', margin: '0 0 4px' }}>
                 Hybrid Tomato (Abhinav F1)
               </h4>
               <p style={{ fontSize: '0.78rem', color: '#6B7280', margin: '0 0 14px' }}>
@@ -680,7 +662,7 @@ export default function FarmerDashboard({ onNavigate }) {
               </p>
 
               <div>
-                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.76rem', fontWeight: 700, color: '#246B43', marginBottom: '4px' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.76rem', fontWeight: 700, color: '#4B915C', marginBottom: '4px' }}>
                   <span>Fruiting &amp; Ripening</span>
                   <span style={{ color: '#0284c7' }}>75% Harvested</span>
                 </div>
@@ -695,9 +677,9 @@ export default function FarmerDashboard({ onNavigate }) {
           <div style={{
             background: '#ffffff',
             borderRadius: '20px',
-            border: '1.5px solid rgba(36, 107, 67, 0.12)',
+            border: '1.5px solid rgba(24, 27, 24, 0.10)',
             overflow: 'hidden',
-            boxShadow: '0 6px 20px rgba(36, 107, 67, 0.05)'
+            boxShadow: '0 6px 20px rgba(24, 27, 24, 0.04)'
           }}>
             <div style={{
               height: '160px',
@@ -711,10 +693,10 @@ export default function FarmerDashboard({ onNavigate }) {
                 style={{ width: '100%', height: '100%', objectFit: 'cover' }}
               />
               <div style={{ position: 'absolute', top: '12px', left: '12px', display: 'flex', gap: '6px' }}>
-                <span style={{ background: '#ffffff', color: '#246B43', fontSize: '0.72rem', fontWeight: 800, padding: '3px 8px', borderRadius: '6px' }}>
+                <span style={{ background: '#ffffff', color: '#4B915C', fontSize: '0.72rem', fontWeight: 800, padding: '3px 8px', borderRadius: '6px' }}>
                   Cash Crops
                 </span>
-                <span style={{ background: '#246B43', color: '#ffffff', fontSize: '0.72rem', fontWeight: 800, padding: '3px 8px', borderRadius: '6px' }}>
+                <span style={{ background: '#CBEAD1', color: '#1D2B20', fontSize: '0.72rem', fontWeight: 800, padding: '3px 8px', borderRadius: '6px' }}>
                   5.0 Acres
                 </span>
               </div>
@@ -726,7 +708,7 @@ export default function FarmerDashboard({ onNavigate }) {
             </div>
 
             <div style={{ padding: '18px 20px' }}>
-              <h4 style={{ fontSize: '1.15rem', fontWeight: 800, color: '#246B43', margin: '0 0 4px' }}>
+              <h4 style={{ fontSize: '1.15rem', fontWeight: 800, color: '#1D221B', margin: '0 0 4px' }}>
                 Bt Cotton (Bollgard II)
               </h4>
               <p style={{ fontSize: '0.78rem', color: '#6B7280', margin: '0 0 14px' }}>
@@ -734,7 +716,7 @@ export default function FarmerDashboard({ onNavigate }) {
               </p>
 
               <div>
-                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.76rem', fontWeight: 700, color: '#246B43', marginBottom: '4px' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.76rem', fontWeight: 700, color: '#4B915C', marginBottom: '4px' }}>
                   <span>Boll Maturation</span>
                   <span style={{ color: '#7E22CE' }}>60% Mature</span>
                 </div>
@@ -751,22 +733,22 @@ export default function FarmerDashboard({ onNavigate }) {
       <div style={{
         background: '#ffffff',
         borderRadius: '24px',
-        border: '1.5px solid rgba(36, 107, 67, 0.12)',
+        border: '1.5px solid rgba(24, 27, 24, 0.10)',
         padding: '28px',
         marginBottom: '32px',
-        boxShadow: '0 8px 24px rgba(36, 107, 67, 0.05)'
+        boxShadow: '0 8px 24px rgba(24, 27, 24, 0.04)'
       }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px', flexWrap: 'wrap', gap: '10px' }}>
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
-              <span style={{ fontSize: '0.72rem', fontWeight: 800, background: '#F2FAF4', color: '#246B43', border: '1px solid #B7E4C7', padding: '2px 8px', borderRadius: '4px' }}>
+              <span style={{ fontSize: '0.72rem', fontWeight: 800, background: '#F6F8F1', color: '#4B915C', border: '1px solid #C7DFC2', padding: '2px 8px', borderRadius: '4px' }}>
                 Agmarknet Verified
               </span>
               <span style={{ fontSize: '0.72rem', color: '#6B7280', fontWeight: 600 }}>
                 Live APMC Price Corridors
               </span>
             </div>
-            <h3 style={{ fontSize: '1.30rem', fontWeight: 800, color: '#246B43', margin: 0 }}>
+            <h3 style={{ fontSize: '1.30rem', fontWeight: 800, color: '#1D221B', margin: 0 }}>
               Regional Mandi Rates vs Government MSP (2025–26)
             </h3>
           </div>
@@ -775,9 +757,9 @@ export default function FarmerDashboard({ onNavigate }) {
             type="button"
             onClick={() => onNavigate('market')}
             style={{
-              background: '#F2FAF4',
-              border: '1.5px solid rgba(56, 161, 105, 0.3)',
-              color: '#246B43',
+              background: '#F6F8F1',
+              border: '1.5px solid rgba(72, 142, 86, 0.3)',
+              color: '#4B915C',
               borderRadius: '999px',
               padding: '7px 16px',
               fontSize: '0.82rem',
@@ -810,19 +792,19 @@ export default function FarmerDashboard({ onNavigate }) {
             <tbody>
               {/* Row 1: Sharbati Wheat */}
               <tr style={{ borderBottom: '1px solid #F3F4F6' }}>
-                <td style={{ padding: '14px', fontWeight: 700, color: '#246B43' }}>
+                <td style={{ padding: '14px', fontWeight: 700, color: '#4B915C' }}>
                   🌾 Sharbati Wheat (HD-3226)
                 </td>
                 <td style={{ padding: '14px', color: '#4B5563' }}>
                   Meerut Mandi (Sardhana)
                 </td>
-                <td style={{ padding: '14px', fontWeight: 800, color: '#246B43' }}>
+                <td style={{ padding: '14px', fontWeight: 800, color: '#4B915C' }}>
                   ₹2,425 / Qtl
                 </td>
                 <td style={{ padding: '14px', color: '#6B7280' }}>
                   ₹2,275 / Qtl
                 </td>
-                <td style={{ padding: '14px', fontWeight: 800, color: '#38A169' }}>
+                <td style={{ padding: '14px', fontWeight: 800, color: '#4B915C' }}>
                   +₹150 (+6.6%)
                 </td>
                 <td style={{ padding: '14px', color: '#4B5563' }}>
@@ -833,9 +815,9 @@ export default function FarmerDashboard({ onNavigate }) {
                     type="button"
                     onClick={() => handlePrepareListing('Sharbati Wheat (HD-3226)')}
                     style={{
-                      background: '#F2FAF4',
-                      border: '1px solid #B7E4C7',
-                      color: '#246B43',
+                      background: '#F6F8F1',
+                      border: '1px solid #C7DFC2',
+                      color: '#4B915C',
                       fontWeight: 700,
                       padding: '6px 14px',
                       borderRadius: '8px',
@@ -850,19 +832,19 @@ export default function FarmerDashboard({ onNavigate }) {
 
               {/* Row 2: Hybrid Tomato */}
               <tr style={{ borderBottom: '1px solid #F3F4F6' }}>
-                <td style={{ padding: '14px', fontWeight: 700, color: '#246B43' }}>
+                <td style={{ padding: '14px', fontWeight: 700, color: '#4B915C' }}>
                   🍅 Hybrid Tomato
                 </td>
                 <td style={{ padding: '14px', color: '#4B5563' }}>
                   Meerut Mandi Samiti
                 </td>
-                <td style={{ padding: '14px', fontWeight: 800, color: '#246B43' }}>
+                <td style={{ padding: '14px', fontWeight: 800, color: '#4B915C' }}>
                   ₹2,800 / Qtl (₹28/kg)
                 </td>
                 <td style={{ padding: '14px', color: '#6B7280' }}>
                   N/A (Perishable)
                 </td>
-                <td style={{ padding: '14px', fontWeight: 800, color: '#38A169' }}>
+                <td style={{ padding: '14px', fontWeight: 800, color: '#4B915C' }}>
                   +12.4% this week
                 </td>
                 <td style={{ padding: '14px', color: '#4B5563' }}>
@@ -873,9 +855,9 @@ export default function FarmerDashboard({ onNavigate }) {
                     type="button"
                     onClick={() => handlePrepareListing('Hybrid Tomato')}
                     style={{
-                      background: '#F2FAF4',
-                      border: '1px solid #B7E4C7',
-                      color: '#246B43',
+                      background: '#F6F8F1',
+                      border: '1px solid #C7DFC2',
+                      color: '#4B915C',
                       fontWeight: 700,
                       padding: '6px 14px',
                       borderRadius: '8px',
@@ -890,19 +872,19 @@ export default function FarmerDashboard({ onNavigate }) {
 
               {/* Row 3: Bt Cotton */}
               <tr style={{ borderBottom: '1px solid #F3F4F6' }}>
-                <td style={{ padding: '14px', fontWeight: 700, color: '#246B43' }}>
+                <td style={{ padding: '14px', fontWeight: 700, color: '#4B915C' }}>
                   🌿 Long Staple Bt Cotton
                 </td>
                 <td style={{ padding: '14px', color: '#4B5563' }}>
                   Bathinda / Sirsa Market
                 </td>
-                <td style={{ padding: '14px', fontWeight: 800, color: '#246B43' }}>
+                <td style={{ padding: '14px', fontWeight: 800, color: '#4B915C' }}>
                   ₹7,150 / Qtl
                 </td>
                 <td style={{ padding: '14px', color: '#6B7280' }}>
                   ₹6,620 / Qtl
                 </td>
-                <td style={{ padding: '14px', fontWeight: 800, color: '#38A169' }}>
+                <td style={{ padding: '14px', fontWeight: 800, color: '#4B915C' }}>
                   +₹530 (+8.0%)
                 </td>
                 <td style={{ padding: '14px', color: '#4B5563' }}>
@@ -913,9 +895,9 @@ export default function FarmerDashboard({ onNavigate }) {
                     type="button"
                     onClick={() => onNavigate('market')}
                     style={{
-                      background: '#F2FAF4',
-                      border: '1px solid #B7E4C7',
-                      color: '#246B43',
+                      background: '#F6F8F1',
+                      border: '1px solid #C7DFC2',
+                      color: '#4B915C',
                       fontWeight: 700,
                       padding: '6px 14px',
                       borderRadius: '8px',
@@ -930,13 +912,13 @@ export default function FarmerDashboard({ onNavigate }) {
 
               {/* Row 4: Mustard */}
               <tr>
-                <td style={{ padding: '14px', fontWeight: 700, color: '#246B43' }}>
+                <td style={{ padding: '14px', fontWeight: 700, color: '#4B915C' }}>
                   🌱 Mustard (Pusa Bold)
                 </td>
                 <td style={{ padding: '14px', color: '#4B5563' }}>
                   Bharatpur Oilseeds Yard
                 </td>
-                <td style={{ padding: '14px', fontWeight: 800, color: '#246B43' }}>
+                <td style={{ padding: '14px', fontWeight: 800, color: '#4B915C' }}>
                   ₹5,450 / Qtl
                 </td>
                 <td style={{ padding: '14px', color: '#6B7280' }}>
@@ -976,13 +958,13 @@ export default function FarmerDashboard({ onNavigate }) {
       <div style={{
         background: '#ffffff',
         borderRadius: '24px',
-        border: '1.5px solid rgba(36, 107, 67, 0.12)',
+        border: '1.5px solid rgba(24, 27, 24, 0.10)',
         padding: '28px',
         marginBottom: '24px',
-        boxShadow: '0 8px 24px rgba(36, 107, 67, 0.05)'
+        boxShadow: '0 8px 24px rgba(24, 27, 24, 0.04)'
       }}>
         <div style={{ marginBottom: '20px' }}>
-          <h3 style={{ fontSize: '1.30rem', fontWeight: 800, color: '#246B43', margin: '0 0 4px' }}>
+          <h3 style={{ fontSize: '1.30rem', fontWeight: 800, color: '#1D221B', margin: '0 0 4px' }}>
             7-Day Farm Operations &amp; Action Schedule
           </h3>
           <p style={{ fontSize: '0.84rem', color: '#6B7280', margin: 0 }}>
@@ -1008,10 +990,10 @@ export default function FarmerDashboard({ onNavigate }) {
           }}>
             <div>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
-                <span style={{ fontSize: '0.82rem', fontWeight: 800, color: '#246B43' }}>
+                <span style={{ fontSize: '0.82rem', fontWeight: 800, color: '#4B915C' }}>
                   Today (Saturday)
                 </span>
-                <span style={{ fontSize: '0.68rem', fontWeight: 800, background: '#F2FAF4', color: '#246B43', border: '1px solid #B7E4C7', padding: '2px 6px', borderRadius: '4px' }}>
+                <span style={{ fontSize: '0.68rem', fontWeight: 800, background: '#F6F8F1', color: '#4B915C', border: '1px solid #C7DFC2', padding: '2px 6px', borderRadius: '4px' }}>
                   SAFE WINDOW
                 </span>
               </div>
@@ -1033,10 +1015,10 @@ export default function FarmerDashboard({ onNavigate }) {
           }}>
             <div>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
-                <span style={{ fontSize: '0.82rem', fontWeight: 800, color: '#246B43' }}>
+                <span style={{ fontSize: '0.82rem', fontWeight: 800, color: '#4B915C' }}>
                   Tomorrow (Sunday)
                 </span>
-                <span style={{ fontSize: '0.68rem', fontWeight: 800, background: '#FEF3C7', color: '#B45309', border: '1px solid #FDE68A', padding: '2px 6px', borderRadius: '4px' }}>
+                <span style={{ fontSize: '0.68rem', fontWeight: 800, background: '#FDF5DF', color: '#B45309', border: '1px solid #F2DC9B', padding: '2px 6px', borderRadius: '4px' }}>
                   HARVEST TODAY
                 </span>
               </div>
@@ -1058,7 +1040,7 @@ export default function FarmerDashboard({ onNavigate }) {
           }}>
             <div>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
-                <span style={{ fontSize: '0.82rem', fontWeight: 800, color: '#246B43' }}>
+                <span style={{ fontSize: '0.82rem', fontWeight: 800, color: '#4B915C' }}>
                   Monday (Day 3)
                 </span>
                 <span style={{ fontSize: '0.68rem', fontWeight: 800, background: '#E0F2FE', color: '#0369A1', border: '1px solid #BAE6FD', padding: '2px 6px', borderRadius: '4px' }}>
@@ -1083,7 +1065,7 @@ export default function FarmerDashboard({ onNavigate }) {
           }}>
             <div>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
-                <span style={{ fontSize: '0.82rem', fontWeight: 800, color: '#246B43' }}>
+                <span style={{ fontSize: '0.82rem', fontWeight: 800, color: '#4B915C' }}>
                   Tuesday (Day 4)
                 </span>
                 <span style={{ fontSize: '0.68rem', fontWeight: 800, background: '#FEE2E2', color: '#B91C1C', border: '1px solid #FCA5A5', padding: '2px 6px', borderRadius: '4px' }}>
@@ -1108,7 +1090,7 @@ export default function FarmerDashboard({ onNavigate }) {
           }}>
             <div>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
-                <span style={{ fontSize: '0.82rem', fontWeight: 800, color: '#246B43' }}>
+                <span style={{ fontSize: '0.82rem', fontWeight: 800, color: '#4B915C' }}>
                   Thursday (Post-Rain)
                 </span>
                 <span style={{ fontSize: '0.68rem', fontWeight: 800, background: '#F3E8FF', color: '#7E22CE', border: '1px solid #E9D5FF', padding: '2px 6px', borderRadius: '4px' }}>
@@ -1127,7 +1109,7 @@ export default function FarmerDashboard({ onNavigate }) {
       <div style={{
         background: '#ffffff',
         borderRadius: '14px',
-        border: '1px solid rgba(36, 107, 67, 0.12)',
+        border: '1px solid rgba(24, 27, 24, 0.10)',
         padding: '12px 20px',
         marginBottom: '32px',
         display: 'flex',
@@ -1137,12 +1119,12 @@ export default function FarmerDashboard({ onNavigate }) {
         fontSize: '0.78rem',
         color: '#4B5563'
       }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontWeight: 800, color: '#246B43' }}>
-          <Info size={15} color="#38A169" />
+        <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontWeight: 800, color: '#4B915C' }}>
+          <Info size={15} color="#4B915C" />
           <span>Status Legend:</span>
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-          <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#38A169' }}></span>
+          <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#CBEAD1' }}></span>
           <span>Green: Healthy / Safe Operations</span>
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
@@ -1154,7 +1136,7 @@ export default function FarmerDashboard({ onNavigate }) {
           <span>Blue: Meteorology &amp; Irrigation</span>
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-          <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#F59E0B' }}></span>
+          <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#C98A1A' }}></span>
           <span>Amber: Harvest &amp; Mandi Window</span>
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
@@ -1165,7 +1147,7 @@ export default function FarmerDashboard({ onNavigate }) {
 
       {/* 9. QUICK ACTIONPAD & FARM WORKSPACES (6 CARDS) */}
       <div style={{ marginBottom: '36px' }}>
-        <h3 style={{ fontSize: '1.30rem', fontWeight: 800, color: '#246B43', marginBottom: '16px' }}>
+        <h3 style={{ fontSize: '1.30rem', fontWeight: 800, color: '#1D221B', marginBottom: '16px' }}>
           Quick Actionpad &amp; Farm Workspaces
         </h3>
 
@@ -1179,26 +1161,26 @@ export default function FarmerDashboard({ onNavigate }) {
             onClick={() => onNavigate('create-product')}
             style={{
               background: '#ffffff',
-              border: '1.5px solid rgba(36, 107, 67, 0.12)',
+              border: '1.5px solid rgba(24, 27, 24, 0.10)',
               borderRadius: '18px',
               padding: '22px 18px',
               cursor: 'pointer',
               transition: 'all 0.2s ease',
-              boxShadow: '0 4px 14px rgba(36, 107, 67, 0.04)'
+              boxShadow: '0 4px 14px rgba(24, 27, 24, 0.03)'
             }}
             onMouseOver={e => {
-              e.currentTarget.style.borderColor = '#38A169';
+              e.currentTarget.style.borderColor = '#6EC081';
               e.currentTarget.style.transform = 'translateY(-2px)';
             }}
             onMouseOut={e => {
-              e.currentTarget.style.borderColor = 'rgba(36, 107, 67, 0.12)';
+              e.currentTarget.style.borderColor = 'rgba(24, 27, 24, 0.10)';
               e.currentTarget.style.transform = 'translateY(0)';
             }}
           >
-            <div style={{ width: '38px', height: '38px', borderRadius: '10px', background: '#F2FAF4', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '12px' }}>
-              <Plus size={20} color="#38A169" />
+            <div style={{ width: '38px', height: '38px', borderRadius: '10px', background: '#F6F8F1', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '12px' }}>
+              <Plus size={20} color="#4B915C" />
             </div>
-            <div style={{ fontSize: '0.96rem', fontWeight: 800, color: '#246B43' }}>Add a Product</div>
+            <div style={{ fontSize: '0.96rem', fontWeight: 800, color: '#4B915C' }}>Add a Product</div>
             <div style={{ fontSize: '0.74rem', color: '#6B7280', marginTop: '4px' }}>Publish harvest batch to buyers</div>
           </div>
 
@@ -1207,26 +1189,26 @@ export default function FarmerDashboard({ onNavigate }) {
             onClick={() => onNavigate('crops-recommend')}
             style={{
               background: '#ffffff',
-              border: '1.5px solid rgba(36, 107, 67, 0.12)',
+              border: '1.5px solid rgba(24, 27, 24, 0.10)',
               borderRadius: '18px',
               padding: '22px 18px',
               cursor: 'pointer',
               transition: 'all 0.2s ease',
-              boxShadow: '0 4px 14px rgba(36, 107, 67, 0.04)'
+              boxShadow: '0 4px 14px rgba(24, 27, 24, 0.03)'
             }}
             onMouseOver={e => {
-              e.currentTarget.style.borderColor = '#38A169';
+              e.currentTarget.style.borderColor = '#6EC081';
               e.currentTarget.style.transform = 'translateY(-2px)';
             }}
             onMouseOut={e => {
-              e.currentTarget.style.borderColor = 'rgba(36, 107, 67, 0.12)';
+              e.currentTarget.style.borderColor = 'rgba(24, 27, 24, 0.10)';
               e.currentTarget.style.transform = 'translateY(0)';
             }}
           >
             <div style={{ width: '38px', height: '38px', borderRadius: '10px', background: '#F3E8FF', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '12px' }}>
               <Zap size={20} color="#7E22CE" />
             </div>
-            <div style={{ fontSize: '0.96rem', fontWeight: 800, color: '#246B43' }}>Crop Advisory</div>
+            <div style={{ fontSize: '0.96rem', fontWeight: 800, color: '#4B915C' }}>Crop Advisory</div>
             <div style={{ fontSize: '0.74rem', color: '#6B7280', marginTop: '4px' }}>Soil map &amp; climate recommendations</div>
           </div>
 
@@ -1235,26 +1217,26 @@ export default function FarmerDashboard({ onNavigate }) {
             onClick={() => onNavigate('weather')}
             style={{
               background: '#ffffff',
-              border: '1.5px solid rgba(36, 107, 67, 0.12)',
+              border: '1.5px solid rgba(24, 27, 24, 0.10)',
               borderRadius: '18px',
               padding: '22px 18px',
               cursor: 'pointer',
               transition: 'all 0.2s ease',
-              boxShadow: '0 4px 14px rgba(36, 107, 67, 0.04)'
+              boxShadow: '0 4px 14px rgba(24, 27, 24, 0.03)'
             }}
             onMouseOver={e => {
               e.currentTarget.style.borderColor = '#0284c7';
               e.currentTarget.style.transform = 'translateY(-2px)';
             }}
             onMouseOut={e => {
-              e.currentTarget.style.borderColor = 'rgba(36, 107, 67, 0.12)';
+              e.currentTarget.style.borderColor = 'rgba(24, 27, 24, 0.10)';
               e.currentTarget.style.transform = 'translateY(0)';
             }}
           >
             <div style={{ width: '38px', height: '38px', borderRadius: '10px', background: '#E0F2FE', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '12px' }}>
               <CloudSun size={20} color="#0284c7" />
             </div>
-            <div style={{ fontSize: '0.96rem', fontWeight: 800, color: '#246B43' }}>Weather Center</div>
+            <div style={{ fontSize: '0.96rem', fontWeight: 800, color: '#4B915C' }}>Weather Center</div>
             <div style={{ fontSize: '0.74rem', color: '#6B7280', marginTop: '4px' }}>7-day radar &amp; crop protection</div>
           </div>
 
@@ -1263,26 +1245,26 @@ export default function FarmerDashboard({ onNavigate }) {
             onClick={() => onNavigate('market')}
             style={{
               background: '#ffffff',
-              border: '1.5px solid rgba(36, 107, 67, 0.12)',
+              border: '1.5px solid rgba(24, 27, 24, 0.10)',
               borderRadius: '18px',
               padding: '22px 18px',
               cursor: 'pointer',
               transition: 'all 0.2s ease',
-              boxShadow: '0 4px 14px rgba(36, 107, 67, 0.04)'
+              boxShadow: '0 4px 14px rgba(24, 27, 24, 0.03)'
             }}
             onMouseOver={e => {
-              e.currentTarget.style.borderColor = '#F59E0B';
+              e.currentTarget.style.borderColor = '#C98A1A';
               e.currentTarget.style.transform = 'translateY(-2px)';
             }}
             onMouseOut={e => {
-              e.currentTarget.style.borderColor = 'rgba(36, 107, 67, 0.12)';
+              e.currentTarget.style.borderColor = 'rgba(24, 27, 24, 0.10)';
               e.currentTarget.style.transform = 'translateY(0)';
             }}
           >
-            <div style={{ width: '38px', height: '38px', borderRadius: '10px', background: '#FEF3C7', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '12px' }}>
+            <div style={{ width: '38px', height: '38px', borderRadius: '10px', background: '#FDF5DF', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '12px' }}>
               <TrendingUp size={20} color="#D97706" />
             </div>
-            <div style={{ fontSize: '0.96rem', fontWeight: 800, color: '#246B43' }}>Live Mandi Bhav &amp; Prices</div>
+            <div style={{ fontSize: '0.96rem', fontWeight: 800, color: '#4B915C' }}>Live Mandi Bhav &amp; Prices</div>
             <div style={{ fontSize: '0.74rem', color: '#6B7280', marginTop: '4px' }}>Live APMC market rates across India</div>
           </div>
 
@@ -1291,26 +1273,26 @@ export default function FarmerDashboard({ onNavigate }) {
             onClick={() => onNavigate('orders')}
             style={{
               background: '#ffffff',
-              border: '1.5px solid rgba(36, 107, 67, 0.12)',
+              border: '1.5px solid rgba(24, 27, 24, 0.10)',
               borderRadius: '18px',
               padding: '22px 18px',
               cursor: 'pointer',
               transition: 'all 0.2s ease',
-              boxShadow: '0 4px 14px rgba(36, 107, 67, 0.04)'
+              boxShadow: '0 4px 14px rgba(24, 27, 24, 0.03)'
             }}
             onMouseOver={e => {
-              e.currentTarget.style.borderColor = '#38A169';
+              e.currentTarget.style.borderColor = '#6EC081';
               e.currentTarget.style.transform = 'translateY(-2px)';
             }}
             onMouseOut={e => {
-              e.currentTarget.style.borderColor = 'rgba(36, 107, 67, 0.12)';
+              e.currentTarget.style.borderColor = 'rgba(24, 27, 24, 0.10)';
               e.currentTarget.style.transform = 'translateY(0)';
             }}
           >
-            <div style={{ width: '38px', height: '38px', borderRadius: '10px', background: '#F2FAF4', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '12px' }}>
-              <Package size={20} color="#38A169" />
+            <div style={{ width: '38px', height: '38px', borderRadius: '10px', background: '#F6F8F1', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '12px' }}>
+              <Package size={20} color="#4B915C" />
             </div>
-            <div style={{ fontSize: '0.96rem', fontWeight: 800, color: '#246B43' }}>Orders Received</div>
+            <div style={{ fontSize: '0.96rem', fontWeight: 800, color: '#4B915C' }}>Orders Received</div>
             <div style={{ fontSize: '0.74rem', color: '#6B7280', marginTop: '4px' }}>Track buyer dispatch &amp; payouts</div>
           </div>
 
@@ -1319,26 +1301,26 @@ export default function FarmerDashboard({ onNavigate }) {
             onClick={() => onNavigate('farms')}
             style={{
               background: '#ffffff',
-              border: '1.5px solid rgba(36, 107, 67, 0.12)',
+              border: '1.5px solid rgba(24, 27, 24, 0.10)',
               borderRadius: '18px',
               padding: '22px 18px',
               cursor: 'pointer',
               transition: 'all 0.2s ease',
-              boxShadow: '0 4px 14px rgba(36, 107, 67, 0.04)'
+              boxShadow: '0 4px 14px rgba(24, 27, 24, 0.03)'
             }}
             onMouseOver={e => {
-              e.currentTarget.style.borderColor = '#38A169';
+              e.currentTarget.style.borderColor = '#6EC081';
               e.currentTarget.style.transform = 'translateY(-2px)';
             }}
             onMouseOut={e => {
-              e.currentTarget.style.borderColor = 'rgba(36, 107, 67, 0.12)';
+              e.currentTarget.style.borderColor = 'rgba(24, 27, 24, 0.10)';
               e.currentTarget.style.transform = 'translateY(0)';
             }}
           >
             <div style={{ width: '38px', height: '38px', borderRadius: '10px', background: '#F3F4F6', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '12px' }}>
-              <Layers size={20} color="#246B43" />
+              <Layers size={20} color="#4B915C" />
             </div>
-            <div style={{ fontSize: '0.96rem', fontWeight: 800, color: '#246B43' }}>Farms &amp; Crops</div>
+            <div style={{ fontSize: '0.96rem', fontWeight: 800, color: '#4B915C' }}>Farms &amp; Crops</div>
             <div style={{ fontSize: '0.74rem', color: '#6B7280', marginTop: '4px' }}>Manage plots &amp; soil records</div>
           </div>
         </div>
@@ -1348,12 +1330,12 @@ export default function FarmerDashboard({ onNavigate }) {
       <div style={{
         background: '#ffffff',
         borderRadius: '24px',
-        border: '1.5px solid rgba(36, 107, 67, 0.12)',
+        border: '1.5px solid rgba(24, 27, 24, 0.10)',
         padding: '28px',
-        boxShadow: '0 8px 24px rgba(36, 107, 67, 0.05)'
+        boxShadow: '0 8px 24px rgba(24, 27, 24, 0.04)'
       }}>
         <div style={{ marginBottom: '18px' }}>
-          <h3 style={{ fontSize: '1.25rem', color: '#246B43', fontWeight: 800, margin: '0 0 4px' }}>
+          <h3 style={{ fontSize: '1.25rem', color: '#1D221B', fontWeight: 800, margin: '0 0 4px' }}>
             Proactive Agricultural Action Signals &amp; Provenance
           </h3>
           <p style={{ fontSize: '0.84rem', color: '#6B7280', margin: 0 }}>
@@ -1387,11 +1369,11 @@ export default function FarmerDashboard({ onNavigate }) {
                   background: '#F9FAFB',
                   borderRadius: '14px',
                   border: '1px solid #E5E7EB',
-                  borderLeft: `5px solid ${isHigh ? '#EF4444' : isOpp ? '#F59E0B' : '#38A169'}`,
+                  borderLeft: `5px solid ${isHigh ? '#EF4444' : isOpp ? '#C98A1A' : '#6EC081'}`,
                   cursor: 'pointer',
                   transition: 'all 0.2s ease'
                 }}
-                onMouseOver={e => e.currentTarget.style.background = '#F2FAF4'}
+                onMouseOver={e => e.currentTarget.style.background = '#F6F8F1'}
                 onMouseOut={e => e.currentTarget.style.background = '#F9FAFB'}
               >
                 <div style={{ flex: 1, minWidth: '260px' }}>
@@ -1401,8 +1383,8 @@ export default function FarmerDashboard({ onNavigate }) {
                       fontWeight: 800,
                       padding: '2px 8px',
                       borderRadius: '4px',
-                      background: isHigh ? '#FEE2E2' : isOpp ? '#FEF3C7' : '#F2FAF4',
-                      color: isHigh ? '#B91C1C' : isOpp ? '#B45309' : '#246B43'
+                      background: isHigh ? '#FEE2E2' : isOpp ? '#FDF5DF' : '#F6F8F1',
+                      color: isHigh ? '#B91C1C' : isOpp ? '#B45309' : '#4B915C'
                     }}>
                       {sig.category}
                     </span>
@@ -1410,7 +1392,7 @@ export default function FarmerDashboard({ onNavigate }) {
                       SOURCE: {sig.data_source_label} • Conf: {sig.confidence}
                     </span>
                   </div>
-                  <h4 style={{ fontSize: '0.98rem', color: '#246B43', fontWeight: 700, margin: '0 0 2px' }}>
+                  <h4 style={{ fontSize: '0.98rem', color: '#1D221B', fontWeight: 700, margin: '0 0 2px' }}>
                     {sig.headline}
                   </h4>
                   <p style={{ fontSize: '0.82rem', color: '#4B5563', margin: 0 }}>
@@ -1426,8 +1408,8 @@ export default function FarmerDashboard({ onNavigate }) {
                   }}
                   style={{
                     background: '#ffffff',
-                    border: '1px solid rgba(36, 107, 67, 0.18)',
-                    color: '#246B43',
+                    border: '1px solid rgba(24, 27, 24, 0.14)',
+                    color: '#4B915C',
                     fontWeight: 700,
                     padding: '6px 14px',
                     borderRadius: '8px',

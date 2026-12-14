@@ -8,8 +8,8 @@ import React from 'react';
 export default function WavyProgressLoader({ 
   text = 'Processing agronomic telemetry...', 
   compact = false,
-  color = '#38A169',
-  accentColor = '#f59e0b'
+  color = '#6EC081',
+  accentColor = '#C98A1A'
 }) {
   return (
     <div className="wavy-loader-container" style={{ width: '100%', padding: compact ? '4px 0' : '16px 0' }}>
@@ -21,7 +21,7 @@ export default function WavyProgressLoader({
           marginBottom: '8px',
           fontSize: '0.82rem',
           fontWeight: 600,
-          color: '#246B43'
+          color: '#4B915C'
         }}>
           <span style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
             <span className="wavy-pulsing-dot" />
@@ -40,7 +40,7 @@ export default function WavyProgressLoader({
           position: 'relative',
           width: '100%',
           height: compact ? '4px' : '6px',
-          background: 'rgba(36, 107, 67, 0.10)',
+          background: 'rgba(24, 27, 24, 0.09)',
           borderRadius: '999px',
           overflow: 'hidden'
         }}
@@ -75,7 +75,7 @@ export default function WavyProgressLoader({
             width: '60%',
             background: `linear-gradient(90deg, 
               transparent 0%, 
-              #F59E0B 50%, 
+              #C98A1A 50%, 
               transparent 100%
             )`
           }}
@@ -102,10 +102,10 @@ export default function WavyProgressLoader({
             />
             <defs>
               <linearGradient id="playStoreWaveGrad" x1="0" y1="0" x2="800" y2="0" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stopColor="#38A169" />
-                <stop offset="30%" stopColor="#f59e0b" />
-                <stop offset="70%" stopColor="#38A169" />
-                <stop offset="100%" stopColor="#f59e0b" />
+                <stop offset="0%" stopColor="#6EC081" />
+                <stop offset="30%" stopColor="#C98A1A" />
+                <stop offset="70%" stopColor="#6EC081" />
+                <stop offset="100%" stopColor="#C98A1A" />
               </linearGradient>
             </defs>
           </svg>

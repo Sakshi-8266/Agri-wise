@@ -4,75 +4,81 @@
   --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
 
-  /* 1. Fresh Light Botanical Green (Meadow & Leaf) */
-  --bg-primary: #F3FAF5;       /* Background Canvas: Soft Meadow Mist */
-  --bg-secondary: #E6F4EB;     /* Soft Leaf Sage */
-  --bg-card: #FFFFFF;          /* Card Surface: Crisp White */
-  --bg-card-hover: #EDF8F0;
+  /* 1. Agricultural Palette with Very Light Green Shades */
+  --bg-primary: #FAF7EE;       /* Warm Harvest Ivory Canvas */
+  --bg-secondary: #EEF6EF;     /* Very Light Meadow Mist */
+  --bg-card: #FFFFFF;          /* Crisp Card Surface */
+  --bg-card-hover: #F5FAF6;
   --bg-input: #FFFFFF;
   
-  --border-subtle: rgba(36, 107, 67, 0.16);
-  --border-card: rgba(36, 107, 67, 0.10);    /* Soft Sage Card Border */
-  --border-focus: #38A169;                   /* Natural Leaf Accent */
+  --border-subtle: #D5E2D4;    /* Soft Light Sage Border */
+  --border-card: #E2E6DC;      /* Natural Linen-Sage Border */
+  --border-focus: #8AD09A;     /* Very Light Leaf Focus */
 
-  /* Natural Botanical Leaf Greens */
-  --primary-dark: #246B43;
-  --primary-dark-hover: #1D5937;
-  --forest-900: #17492D;
-  --forest-800: #246B43;
-  --forest-700: #2E8B57;
-  --forest-600: #38A169;
+  /* Very Light Leaf Greens */
+  --primary-dark: #CBEAD1;
+  --primary-dark-hover: #B8E1C0;
+  --forest-900: #1D2B20;
+  --forest-800: #254D31;
+  --forest-700: #66AD77;
+  --forest-600: #7EC38D;
 
-  /* Leaf Pulse: Growth & Fresh Accents */
-  --brand-primary: #38A169;
-  --brand-harvest: #38A169;
-  --brand-harvest-light: #EAF7EF;
-  --brand-harvest-dark: #246B43;
-  --emerald-pulse: #38A169;
-  --accent-emerald: #38A169;
-  --accent-emerald-light: #EAF7EF;
-  --accent-emerald-dark: #246B43;
+  /* Crop Growth & Golden Wheat Harvest */
+  --brand-primary: #7EC38D;
+  --brand-harvest: #C68314;
+  --brand-harvest-light: #FBF0D6;
+  --brand-harvest-dark: #9E650B;
+  --emerald-pulse: #8AD09A;
+  --accent-emerald: #8AD09A;
+  --accent-emerald-light: #ECF7EE;
+  --accent-emerald-dark: #4F9360;
 
-  /* Light Sage & Meadow Scales */
-  --sage-100: #E3F5E9;
-  --sage-200: #C5EAD3;
-  --sage-300: #95D5B2;
-  --sage-500: #40916C;
-  --sage-tint: #B7E4C7;
-  --mint-mist: #F2FAF4;
+  /* Light Meadow & Sage Tones */
+  --sage-100: #ECF7EE;
+  --sage-200: #D7EEDC;
+  --sage-300: #BEE4C6;
+  --sage-500: #6DB37D;
+  --sage-tint: #CBEAD1;
+  --mint-mist: #F3FAF4;
 
-  /* 2. Vibrant Red (Alerts & Risk) */
-  --crimson-alert: #EF4444;    /* Crimson Alert: Critical alerts, downward KPI (-3.8%), urgent actions */
-  --coral-rose: #FCA5A5;       /* Coral Rose: Risk warnings, alert borders */
-  --accent-rose: #EF4444;
-  --accent-rose-light: #FEE2E2;
-  --accent-earthy: #EF4444;
-  --accent-earthy-light: #FEE2E2;
-  --accent-earthy-dark: #B91C1C;
+  /* Fertile Soil & Terracotta Earth */
+  --soil-brown: #7C4A27;
+  --soil-light: #F5EAE0;
+  --soil-border: #DFC8B4;
 
-  /* 3. Warm Amber Gold (Third Color) */
-  --warm-amber: #F59E0B;       /* Warm Amber: Pending approvals, rating stars, priority callouts */
-  --soft-honey: #FDE68A;       /* Soft Honey: Warm highlights & badges */
-  --accent-amber: #F59E0B;
-  --accent-amber-light: #FEF3C7;
-  --accent-amber-dark: #D97706;
+  /* 2. Crop Risk & Alert Terracotta-Red */
+  --crimson-alert: #C53030;
+  --coral-rose: #FEB2B2;
+  --accent-rose: #C53030;
+  --accent-rose-light: #FFF5F5;
+  --accent-earthy: #9C4221;
+  --accent-earthy-light: #FBF0EA;
+  --accent-earthy-dark: #7B341E;
 
-  --accent-sky: #0284C7;
-  --accent-sky-light: #E0F2FE;
+  /* 3. Golden Wheat & Harvest Amber */
+  --warm-amber: #C68314;
+  --soft-honey: #EAD094;
+  --accent-amber: #C68314;
+  --accent-amber-light: #FBF0D6;
+  --accent-amber-dark: #9E650B;
 
-  /* Typography Colors */
-  --text-primary: #1B5233;       /* Natural Leaf Green for Headings */
-  --text-secondary: #3D5A47;     /* Soft Sage-Slate for Subtitles */
-  --text-muted: #688272;         /* Muted Sage */
+  /* 4. Canal Irrigation & Sky Blue */
+  --accent-sky: #1E6B99;
+  --accent-sky-light: #E6F2F8;
 
-  --shadow-sm: 0 2px 8px rgba(36, 107, 67, 0.05);
-  --shadow-md: 0 10px 28px rgba(36, 107, 67, 0.09);
-  --shadow-lg: 0 18px 42px rgba(36, 107, 67, 0.13);
-  --shadow-glow: 0 0 24px rgba(56, 161, 105, 0.22);
+  /* Grounded Ink Hierarchy */
+  --text-primary: #1D221B;
+  --text-secondary: #4D5348;
+  --text-muted: #767A6E;
 
-  --radius-sm: 8px;
-  --radius-md: 14px;
-  --radius-lg: 20px;
+  --shadow-sm: 0 1px 2px rgba(24, 27, 24, 0.04);
+  --shadow-md: 0 4px 12px rgba(24, 27, 24, 0.06);
+  --shadow-lg: 0 10px 24px rgba(24, 27, 24, 0.08);
+  --shadow-glow: 0 2px 8px rgba(24, 27, 24, 0.06);
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
   --radius-full: 9999px;
 }
 
@@ -117,10 +123,6 @@ body {
   line-height: 1.6;
   min-height: 100vh;
   overflow-x: hidden;
-  background-image: 
-    radial-gradient(circle at 12% 10%, rgba(56, 161, 105, 0.06) 0%, transparent 45%),
-    radial-gradient(circle at 88% 85%, rgba(36, 107, 67, 0.05) 0%, transparent 50%);
-  background-attachment: fixed;
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -163,103 +165,103 @@ button, input, select, textarea {
 }
 
 .interactive-metric-card:hover {
-  transform: translateY(-4px);
-  border-color: var(--brand-primary) !important;
-  box-shadow: 0 12px 28px rgba(36, 107, 67, 0.12), 0 2px 6px rgba(56, 161, 105, 0.24) !important;
+  border-color: var(--border-subtle) !important;
+  box-shadow: var(--shadow-md) !important;
 }
 
 /* Interactive Action Signals */
 .interactive-signal-card {
   background: var(--bg-card);
-  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
 }
 
 .interactive-signal-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 10px 26px rgba(36, 107, 67, 0.08) !important;
-  border-color: var(--sage-tint) !important;
+  box-shadow: var(--shadow-md) !important;
+  border-color: var(--border-subtle) !important;
 }
 
 /* Buttons */
 .btn-primary {
-  background: var(--primary-dark);
-  color: #ffffff;
-  border: none;
-  padding: 10px 22px;
-  border-radius: var(--radius-full);
+  background: #CBEAD1;
+  color: #1D2B20;
+  border: 1px solid #96CFA3;
+  padding: 9px 18px;
+  border-radius: 8px;
   font-weight: 700;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 0.88rem;
-  box-shadow: 0 4px 14px rgba(36, 107, 67, 0.22);
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  font-size: 0.86rem;
+  box-shadow: 0 1px 2px rgba(24, 27, 24, 0.05);
+  transition: background-color 0.16s ease, border-color 0.16s ease;
 }
 
 .btn-primary:hover {
-  background: var(--primary-dark-hover);
-  transform: translateY(-1px);
-  box-shadow: 0 6px 20px rgba(36, 107, 67, 0.30);
+  background: #B8E1C0;
+  border-color: #7EC38D;
 }
 
 .btn-harvest {
-  background: var(--brand-primary);
+  background: var(--brand-harvest);
   color: #ffffff;
   border: none;
-  padding: 10px 22px;
-  border-radius: var(--radius-full);
-  font-weight: 700;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 0.88rem;
-  box-shadow: 0 4px 14px rgba(56, 161, 105, 0.24);
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.btn-harvest:hover {
-  background: var(--forest-600);
-  transform: translateY(-1px);
-  box-shadow: 0 6px 20px rgba(56, 161, 105, 0.36);
-}
-
-.btn-secondary {
-  background: #ffffff;
-  color: var(--text-primary);
-  border: 1px solid var(--border-subtle);
   padding: 9px 18px;
-  border-radius: var(--radius-full);
+  border-radius: 8px;
   font-weight: 600;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   gap: 8px;
   font-size: 0.86rem;
+  box-shadow: 0 1px 2px rgba(24, 27, 24, 0.08);
+  transition: background-color 0.16s ease;
+}
+
+.btn-harvest:hover {
+  background: var(--brand-harvest-dark);
+}
+
+.btn-secondary {
+  background: #ffffff;
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
   box-shadow: var(--shadow-sm);
-  transition: all 0.2s ease;
+  transition: background-color 0.16s ease, border-color 0.16s ease;
 }
 
 .btn-secondary:hover {
-  background: #F2FAF4;
-  border-color: var(--brand-primary);
-  color: var(--brand-primary);
+  background: var(--bg-secondary);
+  border-color: #BFC3B6;
+  color: var(--text-primary);
 }
 
 .btn-outline {
   background: transparent;
-  color: var(--primary-dark);
-  border: 1px solid var(--primary-dark);
-  padding: 7px 16px;
-  border-radius: var(--radius-full);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  padding: 8px 16px;
+  border-radius: 8px;
   font-weight: 600;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   gap: 6px;
   font-size: 0.84rem;
-  transition: all 0.2s ease;
+  transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.btn-outline:hover {
+  background: var(--bg-secondary);
+  border-color: #BFC3B6;
 }
 
 .btn-outline:hover {
@@ -279,9 +281,9 @@ button, input, select, textarea {
 }
 
 .badge-emerald {
-  background: #F2FAF4;
-  color: #237448;
-  border: 1px solid #B7E4C7;
+  background: #E9F6EB;
+  color: #254D31;
+  border: 1px solid #B5DFBE;
 }
 
 .badge-amber {

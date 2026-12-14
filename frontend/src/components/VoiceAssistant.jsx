@@ -548,15 +548,15 @@ export default function VoiceAssistant({ variant = 'compact' }) {
       background: '#FFFFFF',
       borderRadius: variant === 'full' ? '18px' : '0px',
       overflow: 'hidden',
-      border: variant === 'full' ? '1px solid rgba(36, 107, 67, 0.10)' : 'none',
+      border: variant === 'full' ? '1px solid rgba(24, 27, 24, 0.09)' : 'none',
       boxShadow: variant === 'full' ? 'var(--shadow-sm)' : 'none'
     }}>
       {/* 1. Compact Header (Gemini & Sarvam AI Engine) */}
       <div style={{
-        background: variant === 'full' ? 'linear-gradient(135deg, #246B43 0%, #2E8B57 100%)' : '#F8FBF9',
-        color: variant === 'full' ? '#FFFFFF' : '#246B43',
+        background: variant === 'full' ? '#EAF6EC' : '#F8FBF9',
+        color: variant === 'full' ? '#1D221B' : '#254D31',
         padding: variant === 'full' ? '12px 18px' : '8px 14px',
-        borderBottom: variant === 'full' ? 'none' : '1px solid rgba(36, 107, 67, 0.08)',
+        borderBottom: '1px solid #C6E3CB',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'space-between',
@@ -564,12 +564,13 @@ export default function VoiceAssistant({ variant = 'compact' }) {
         gap: '8px'
       }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', minWidth: 0 }}>
-          <Sparkles size={15} color={variant === 'full' ? '#F59E0B' : '#38A169'} />
+          <Sparkles size={15} color={variant === 'full' ? '#B45309' : '#2F6B3E'} />
           <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
-            <span style={{ fontSize: '0.86rem', fontWeight: 800 }}>Gemini & Sarvam Voice</span>
+            <span style={{ fontSize: '0.86rem', fontWeight: 800, color: '#1D221B' }}>Gemini & Sarvam Voice</span>
             <span style={{
-              background: (hasGeminiBrain || hasSarvamVoice) ? '#38A169' : '#F59E0B',
-              color: '#FFFFFF',
+              background: (hasGeminiBrain || hasSarvamVoice) ? '#FFFFFF' : '#FDF3D7',
+              border: (hasGeminiBrain || hasSarvamVoice) ? '1px solid #96CFA3' : '1px solid #E9C46A',
+              color: '#1D2B20',
               fontSize: '0.6rem',
               fontWeight: 800,
               padding: '1px 7px',
@@ -582,8 +583,8 @@ export default function VoiceAssistant({ variant = 'compact' }) {
 
         <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
           <div style={{
-            background: variant === 'full' ? 'rgba(255, 255, 255, 0.14)' : '#FFFFFF',
-            border: variant === 'full' ? '1px solid rgba(255,255,255,0.2)' : '1px solid rgba(36, 107, 67, 0.14)',
+            background: '#FFFFFF',
+            border: '1px solid #C6E3CB',
             borderRadius: '999px',
             padding: '2px',
             display: 'flex'
@@ -596,8 +597,8 @@ export default function VoiceAssistant({ variant = 'compact' }) {
                   type="button"
                   onClick={() => setSelectedLanguage(code)}
                   style={{
-                    background: active ? '#246B43' : 'transparent',
-                    color: active ? '#FFFFFF' : (variant === 'full' ? '#E5E7EB' : '#4B5563'),
+                    background: active ? '#CBEAD1' : 'transparent',
+                    color: active ? '#1D221B' : '#4B5563',
                     border: 'none',
                     borderRadius: '999px',
                     padding: '2px 8px',
@@ -617,9 +618,9 @@ export default function VoiceAssistant({ variant = 'compact' }) {
             onClick={() => setIsMuted(!isMuted)}
             title={isMuted ? 'Unmute voice' : 'Mute voice'}
             style={{
-              background: variant === 'full' ? 'rgba(255, 255, 255, 0.14)' : '#FFFFFF',
-              color: isMuted ? '#EF4444' : (variant === 'full' ? '#FFFFFF' : '#246B43'),
-              border: variant === 'full' ? 'none' : '1px solid rgba(36, 107, 67, 0.14)',
+              background: '#FFFFFF',
+              color: isMuted ? '#DC2626' : '#254D31',
+              border: '1px solid #C6E3CB',
               borderRadius: '8px',
               padding: '5px',
               cursor: 'pointer',
@@ -634,9 +635,9 @@ export default function VoiceAssistant({ variant = 'compact' }) {
             onClick={() => setShowConfigDrawer(!showConfigDrawer)}
             title="Configure Gemini & Sarvam AI Keys"
             style={{
-              background: showConfigDrawer ? '#F59E0B' : (variant === 'full' ? 'rgba(255, 255, 255, 0.14)' : '#FFFFFF'),
-              color: showConfigDrawer ? '#246B43' : (variant === 'full' ? '#FFFFFF' : '#246B43'),
-              border: variant === 'full' ? 'none' : '1px solid rgba(36, 107, 67, 0.14)',
+              background: showConfigDrawer ? '#FDF3D7' : '#FFFFFF',
+              color: showConfigDrawer ? '#9A6309' : '#254D31',
+              border: showConfigDrawer ? '1px solid #E9C46A' : '1px solid #C6E3CB',
               borderRadius: '8px',
               padding: '5px',
               cursor: 'pointer',
@@ -651,8 +652,8 @@ export default function VoiceAssistant({ variant = 'compact' }) {
       {/* 2. Synced Telemetry Strip (full mode) */}
       {variant === 'full' && (
         <div style={{
-          background: '#F2FAF4',
-          borderBottom: '1px solid rgba(36, 107, 67, 0.08)',
+          background: '#F6F8F1',
+          borderBottom: '1px solid rgba(24, 27, 24, 0.06)',
           padding: '7px 16px',
           display: 'flex',
           alignItems: 'center',
@@ -665,12 +666,12 @@ export default function VoiceAssistant({ variant = 'compact' }) {
         }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
-              <MapPin size={12} color="#38A169" />
+              <MapPin size={12} color="#4B915C" />
               <strong>{location?.city ? `${location.city}, ${location.state}` : (farmerContext?.location || 'Meerut, Uttar Pradesh')}</strong>
             </span>
             <span style={{ color: '#9CA3AF' }}>•</span>
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
-              <Sprout size={12} color="#38A169" />
+              <Sprout size={12} color="#4B915C" />
               <strong>{farmerContext?.dynamic_variables?.primary_crops || 'ICAR Advisory'}</strong>
             </span>
           </div>
@@ -685,7 +686,7 @@ export default function VoiceAssistant({ variant = 'compact' }) {
       {showConfigDrawer && (
         <div style={{
           background: '#FFFBEB',
-          borderBottom: '1px solid #FDE68A',
+          borderBottom: '1px solid #F2DC9B',
           padding: '10px 14px',
           fontSize: '0.74rem',
           color: '#78350F',
@@ -693,7 +694,7 @@ export default function VoiceAssistant({ variant = 'compact' }) {
         }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px', gap: '8px', flexWrap: 'wrap' }}>
             <span style={{ fontWeight: 800 }}>Gemini AI, Sarvam AI & Backend Settings</span>
-            <span style={{ fontSize: '0.68rem', color: voiceConfig ? '#38A169' : '#B45309', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+            <span style={{ fontSize: '0.68rem', color: voiceConfig ? '#4B915C' : '#B45309', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
               <CheckCircle2 size={12} /> {voiceConfig ? 'Backend Linked' : `API: ${api.getEffectiveApiBase()}`}
             </span>
           </div>
@@ -706,7 +707,7 @@ export default function VoiceAssistant({ variant = 'compact' }) {
               style={{
                 padding: '6px 9px',
                 borderRadius: '8px',
-                border: '1px solid #F59E0B',
+                border: '1px solid #C98A1A',
                 background: '#FFFFFF',
                 fontSize: '0.73rem'
               }}
@@ -719,7 +720,7 @@ export default function VoiceAssistant({ variant = 'compact' }) {
               style={{
                 padding: '6px 9px',
                 borderRadius: '8px',
-                border: '1px solid #F59E0B',
+                border: '1px solid #C98A1A',
                 background: '#FFFFFF',
                 fontSize: '0.73rem'
               }}
@@ -735,7 +736,7 @@ export default function VoiceAssistant({ variant = 'compact' }) {
                   minWidth: '140px',
                   padding: '6px 9px',
                   borderRadius: '8px',
-                  border: '1px solid #F59E0B',
+                  border: '1px solid #C98A1A',
                   background: '#FFFFFF',
                   fontSize: '0.73rem'
                 }}
@@ -746,7 +747,7 @@ export default function VoiceAssistant({ variant = 'compact' }) {
                 style={{
                   padding: '6px 8px',
                   borderRadius: '8px',
-                  border: '1px solid #F59E0B',
+                  border: '1px solid #C98A1A',
                   background: '#FFFFFF',
                   fontSize: '0.72rem',
                   fontWeight: 600
@@ -760,8 +761,8 @@ export default function VoiceAssistant({ variant = 'compact' }) {
                 type="button"
                 onClick={handleSaveVoiceKeys}
                 style={{
-                  background: '#246B43',
-                  color: '#FFFFFF',
+                  background: '#CBEAD1',
+                  color: '#1D2B20',
                   border: 'none',
                   borderRadius: '8px',
                   padding: '6px 12px',
@@ -781,10 +782,10 @@ export default function VoiceAssistant({ variant = 'compact' }) {
       {showVoiceDock && (
       <div style={{
         background: voiceSessionActive
-          ? 'linear-gradient(180deg, #F2FAF4 0%, #FFFFFF 100%)'
+          ? 'linear-gradient(180deg, #F6F8F1 0%, #FFFFFF 100%)'
           : 'linear-gradient(180deg, #F8FBF9 0%, #FFFFFF 100%)',
         padding: variant === 'compact' ? '10px 14px' : '16px 20px',
-        borderBottom: '1px solid rgba(36, 107, 67, 0.08)',
+        borderBottom: '1px solid rgba(24, 27, 24, 0.06)',
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',
@@ -815,9 +816,9 @@ export default function VoiceAssistant({ variant = 'compact' }) {
                   height: `${dynamicH}px`,
                   borderRadius: '999px',
                   background: isSpeaking
-                    ? 'linear-gradient(180deg, #F59E0B 0%, #EF4444 100%)'
+                    ? 'linear-gradient(180deg, #C98A1A 0%, #EF4444 100%)'
                     : voiceSessionActive
-                      ? 'linear-gradient(180deg, #38A169 0%, #246B43 100%)'
+                      ? 'linear-gradient(180deg, #6EC081 0%, #6EC081 100%)'
                       : '#CBD5E1',
                   transition: 'height 0.08s ease',
                   animation: isSpeaking
@@ -861,8 +862,8 @@ export default function VoiceAssistant({ variant = 'compact' }) {
               width: '38px',
               height: '38px',
               borderRadius: '50%',
-              background: !lastAiResponseText || isSpeaking ? '#E5E7EB' : '#38A169',
-              color: '#FFFFFF',
+              background: !lastAiResponseText || isSpeaking ? '#E5E7EB' : '#CBEAD1',
+              color: '#1D2B20',
               border: '2px solid #FFFFFF',
               cursor: !lastAiResponseText || isSpeaking ? 'not-allowed' : 'pointer',
               display: 'flex',
@@ -884,11 +885,11 @@ export default function VoiceAssistant({ variant = 'compact' }) {
               borderRadius: '50%',
               background: voiceSessionActive
                 ? 'linear-gradient(135deg, #EF4444 0%, #DC2626 100%)'
-                : 'linear-gradient(135deg, #246B43 0%, #38A169 100%)',
-              border: '3px solid #FFFFFF',
+                : '#CBEAD1',
+              border: voiceSessionActive ? '3px solid #FFFFFF' : '2px solid #7EC38D',
               boxShadow: voiceSessionActive
                 ? '0 6px 16px rgba(239, 68, 68, 0.35)'
-                : '0 6px 16px rgba(56, 161, 105, 0.32)',
+                : '0 6px 14px rgba(45, 106, 62, 0.22)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -896,11 +897,11 @@ export default function VoiceAssistant({ variant = 'compact' }) {
             }}
           >
             {transcribing || loading ? (
-              <RefreshCw size={19} color="#FFFFFF" className="animate-spin" />
+              <RefreshCw size={19} color={voiceSessionActive ? '#FFFFFF' : '#1D2B20'} className="animate-spin" />
             ) : voiceSessionActive ? (
               <PhoneOff size={19} color="#FFFFFF" />
             ) : (
-              <Mic size={20} color="#FFFFFF" />
+              <Mic size={20} color="#1D2B20" />
             )}
           </button>
 
@@ -926,7 +927,7 @@ export default function VoiceAssistant({ variant = 'compact' }) {
           </button>
         </div>
 
-        <div style={{ marginTop: '7px', textAlign: 'center', fontSize: '0.74rem', fontWeight: 700, color: voiceSessionActive ? '#DC2626' : '#246B43' }}>
+        <div style={{ marginTop: '7px', textAlign: 'center', fontSize: '0.74rem', fontWeight: 700, color: voiceSessionActive ? '#DC2626' : '#4B915C' }}>
           {transcribing
             ? 'Transcribing voice via Sarvam AI...'
             : loading
@@ -1006,9 +1007,9 @@ export default function VoiceAssistant({ variant = 'compact' }) {
               <div key={m.id} style={{
                 textAlign: 'center',
                 fontSize: '0.68rem',
-                color: '#237448',
-                background: '#F2FAF4',
-                border: '1px solid #B7E4C7',
+                color: '#4B915C',
+                background: '#F6F8F1',
+                border: '1px solid #C7DFC2',
                 padding: '3px 10px',
                 borderRadius: '999px',
                 alignSelf: 'center',
@@ -1031,7 +1032,7 @@ export default function VoiceAssistant({ variant = 'compact' }) {
             }}>
               {!isUser && (
                 <div style={{
-                  width: '26px', height: '26px', borderRadius: '8px', background: '#246B43',
+                  width: '26px', height: '26px', borderRadius: '8px', background: '#CBEAD1',
                   display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, marginTop: '2px'
                 }}>
                   <CustomAgriLogo size={15} variant="icon" />
@@ -1039,17 +1040,17 @@ export default function VoiceAssistant({ variant = 'compact' }) {
               )}
 
               <div style={{
-                background: isUser ? 'linear-gradient(135deg, #246B43 0%, #2E8B57 100%)' : '#FFFFFF',
-                color: isUser ? '#FFFFFF' : '#1F2937',
+                background: isUser ? '#CBEAD1' : '#FFFFFF',
+                color: isUser ? '#1D221B' : '#1F2937',
                 padding: '9px 12px',
                 borderRadius: isUser ? '14px 4px 14px 14px' : '4px 14px 14px 14px',
-                border: isUser ? 'none' : '1px solid rgba(36, 107, 67, 0.10)',
-                boxShadow: '0 2px 6px rgba(36, 107, 67, 0.04)',
+                border: isUser ? '1px solid #96CFA3' : '1px solid rgba(24, 27, 24, 0.09)',
+                boxShadow: '0 2px 6px rgba(24, 27, 24, 0.03)',
                 fontSize: '0.81rem'
               }}>
                 <AiMessageContent text={m.text} inverted={isUser} />
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '5px', gap: '8px' }}>
-                  <span style={{ fontSize: '0.62rem', color: isUser ? '#B7E4C7' : '#9CA3AF' }}>{m.timestamp}</span>
+                  <span style={{ fontSize: '0.62rem', color: isUser ? '#2F6B3E' : '#6B7280', fontWeight: isUser ? 600 : 400 }}>{m.timestamp}</span>
                   {!isUser && (
                     <button
                       type="button"
@@ -1058,9 +1059,9 @@ export default function VoiceAssistant({ variant = 'compact' }) {
                         isSpeaking ? handleStopSpeaking() : playAiVoiceReply(m.text);
                       }}
                       style={{
-                        background: isSpeaking ? '#FEE2E2' : '#F2FAF4',
-                        border: isSpeaking ? '1px solid #FCA5A5' : '1px solid #B7E4C7',
-                        color: isSpeaking ? '#B91C1C' : '#237448',
+                        background: isSpeaking ? '#FEE2E2' : '#F6F8F1',
+                        border: isSpeaking ? '1px solid #FCA5A5' : '1px solid #C7DFC2',
+                        color: isSpeaking ? '#B91C1C' : '#4B915C',
                         borderRadius: '999px',
                         padding: '2px 7px',
                         fontSize: '0.64rem',
@@ -1080,10 +1081,10 @@ export default function VoiceAssistant({ variant = 'compact' }) {
 
               {isUser && (
                 <div style={{
-                  width: '26px', height: '26px', borderRadius: '8px', background: '#38A169',
+                  width: '26px', height: '26px', borderRadius: '8px', background: '#CBEAD1',
                   display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, marginTop: '2px'
                 }}>
-                  <User size={14} color="#FFFFFF" />
+                  <User size={14} color="#1D2B20" />
                 </div>
               )}
             </div>
@@ -1096,14 +1097,14 @@ export default function VoiceAssistant({ variant = 'compact' }) {
             background: '#FFFFFF',
             padding: '8px 12px',
             borderRadius: '12px',
-            border: '1px solid rgba(36, 107, 67, 0.10)',
+            border: '1px solid rgba(24, 27, 24, 0.09)',
             fontSize: '0.78rem',
             color: '#4B5563',
             display: 'inline-flex',
             alignItems: 'center',
             gap: '6px'
           }}>
-            <RefreshCw size={13} className="animate-spin" color="#38A169" />
+            <RefreshCw size={13} className="animate-spin" color="#4B915C" />
             <span>{transcribing ? 'Converting your speech via Sarvam AI...' : 'Thinking and generating voice reply...'}</span>
           </div>
         )}
@@ -1115,7 +1116,7 @@ export default function VoiceAssistant({ variant = 'compact' }) {
       <div style={{
         padding: '6px 12px',
         background: '#FFFFFF',
-        borderTop: '1px solid rgba(36, 107, 67, 0.06)',
+        borderTop: '1px solid rgba(24, 27, 24, 0.04)',
         display: 'flex',
         gap: '6px',
         overflowX: 'auto',
@@ -1128,12 +1129,12 @@ export default function VoiceAssistant({ variant = 'compact' }) {
             type="button"
             onClick={() => handleSendTextMessage(item.q)}
             style={{
-              background: '#F2FAF4',
-              border: '1px solid #B7E4C7',
+              background: '#F6F8F1',
+              border: '1px solid #C7DFC2',
               borderRadius: '999px',
               padding: '3px 9px',
               fontSize: '0.7rem',
-              color: '#246B43',
+              color: '#4B915C',
               cursor: 'pointer',
               fontWeight: 600,
               flexShrink: 0
@@ -1145,13 +1146,13 @@ export default function VoiceAssistant({ variant = 'compact' }) {
       </div>
 
       {/* 7. Bottom Input Bar */}
-      <div style={{ padding: '9px 12px', background: '#FFFFFF', borderTop: '1px solid rgba(36, 107, 67, 0.08)', flexShrink: 0 }}>
+      <div style={{ padding: '9px 12px', background: '#FFFFFF', borderTop: '1px solid rgba(24, 27, 24, 0.06)', flexShrink: 0 }}>
         <div style={{
           display: 'flex',
           alignItems: 'center',
           gap: '6px',
           background: '#F9FAFB',
-          border: '1.5px solid rgba(36, 107, 67, 0.14)',
+          border: '1.5px solid rgba(24, 27, 24, 0.12)',
           borderRadius: '14px',
           padding: '4px 6px'
         }}>
@@ -1167,7 +1168,7 @@ export default function VoiceAssistant({ variant = 'compact' }) {
               border: 'none',
               fontSize: '0.82rem',
               outline: 'none',
-              color: '#246B43',
+              color: '#4B915C',
               background: 'transparent'
             }}
           />
@@ -1179,9 +1180,9 @@ export default function VoiceAssistant({ variant = 'compact' }) {
             style={{
               width: '32px',
               height: '32px',
-              background: voiceSessionActive ? '#EF4444' : '#F2FAF4',
-              color: voiceSessionActive ? '#FFFFFF' : '#246B43',
-              border: voiceSessionActive ? 'none' : '1px solid rgba(36, 107, 67, 0.16)',
+              background: voiceSessionActive ? '#EF4444' : '#F6F8F1',
+              color: voiceSessionActive ? '#FFFFFF' : '#4B915C',
+              border: voiceSessionActive ? 'none' : '1px solid rgba(45, 106, 62, 0.16)',
               borderRadius: '9px',
               cursor: transcribing || loading ? 'wait' : 'pointer',
               display: 'flex',
@@ -1199,8 +1200,8 @@ export default function VoiceAssistant({ variant = 'compact' }) {
             style={{
               width: '32px',
               height: '32px',
-              background: textInput.trim() && !loading ? '#246B43' : '#D1D5DB',
-              color: '#FFFFFF',
+              background: textInput.trim() && !loading ? '#CBEAD1' : '#D1D5DB',
+              color: '#1D2B20',
               border: 'none',
               borderRadius: '9px',
               cursor: textInput.trim() && !loading ? 'pointer' : 'not-allowed',
@@ -1224,12 +1225,12 @@ export default function VoiceAssistant({ variant = 'compact' }) {
           0% {
             opacity: 0;
             transform: translateY(8px) scale(0.985);
-            filter: drop-shadow(0 0 10px rgba(56, 161, 105, 0.35));
+            filter: drop-shadow(0 0 10px rgba(72, 142, 86, 0.35));
           }
           50% {
             opacity: 1;
             transform: translateY(0) scale(1.005);
-            filter: drop-shadow(0 0 8px rgba(56, 161, 105, 0.2));
+            filter: drop-shadow(0 0 8px rgba(72, 142, 86, 0.2));
           }
           100% {
             opacity: 1;

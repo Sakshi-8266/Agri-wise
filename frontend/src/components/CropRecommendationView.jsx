@@ -104,11 +104,11 @@ export default function CropRecommendationView() {
       {/* 1. TOP HEADER BANNER (From Video) */}
       <div style={{
         background: '#ffffff',
-        border: '1.5px solid rgba(36, 107, 67, 0.12)',
+        border: '1.5px solid rgba(24, 27, 24, 0.10)',
         borderRadius: '24px',
         padding: '28px 32px',
         marginBottom: '24px',
-        boxShadow: '0 8px 24px rgba(36, 107, 67, 0.05)',
+        boxShadow: '0 8px 24px rgba(24, 27, 24, 0.04)',
         display: 'flex',
         justifyContent: 'space-between',
         alignItems: 'center',
@@ -118,8 +118,8 @@ export default function CropRecommendationView() {
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', marginBottom: '10px' }}>
             <span style={{
-              background: '#246B43',
-              color: '#ffffff',
+              background: '#CBEAD1',
+              color: '#1D2B20',
               fontSize: '0.72rem',
               fontWeight: 800,
               padding: '3px 10px',
@@ -129,14 +129,14 @@ export default function CropRecommendationView() {
               gap: '6px',
               letterSpacing: '0.04em'
             }}>
-              <ShieldCheck size={14} color="#38A169" />
+              <ShieldCheck size={14} color="#4B915C" />
               <span>ZERO MANUAL SLIDERS • AUTOMATED AGRONOMY</span>
             </span>
 
             <span style={{
-              background: '#FEF3C7',
+              background: '#FDF5DF',
               color: '#92400E',
-              border: '1px solid #FDE68A',
+              border: '1px solid #F2DC9B',
               fontSize: '0.72rem',
               fontWeight: 700,
               padding: '3px 10px',
@@ -149,7 +149,7 @@ export default function CropRecommendationView() {
           <h1 style={{
             fontSize: 'clamp(1.8rem, 3vw, 2.4rem)',
             fontWeight: 900,
-            color: '#246B43',
+            color: '#1D221B',
             letterSpacing: '-0.02em',
             margin: '0 0 6px'
           }}>
@@ -167,8 +167,8 @@ export default function CropRecommendationView() {
           onClick={detectLocation}
           disabled={detecting}
           style={{
-            background: '#246B43',
-            color: '#ffffff',
+            background: '#CBEAD1',
+            color: '#1D2B20',
             border: 'none',
             borderRadius: '12px',
             padding: '12px 22px',
@@ -178,10 +178,10 @@ export default function CropRecommendationView() {
             alignItems: 'center',
             gap: '8px',
             cursor: 'pointer',
-            boxShadow: '0 4px 14px rgba(36, 107, 67, 0.20)'
+            boxShadow: '0 4px 14px rgba(45, 106, 62, 0.20)'
           }}
         >
-          <Compass size={16} color="#38A169" className={detecting ? 'animate-spin' : ''} />
+          <Compass size={16} color="#4B915C" className={detecting ? 'animate-spin' : ''} />
           <span>{detecting ? 'Syncing...' : `Sync GPS (${currentCity})`}</span>
         </button>
       </div>
@@ -199,16 +199,16 @@ export default function CropRecommendationView() {
           <div style={{
             background: '#ffffff',
             borderRadius: '24px',
-            border: '1.5px solid rgba(36, 107, 67, 0.12)',
+            border: '1.5px solid rgba(24, 27, 24, 0.10)',
             padding: '24px',
-            boxShadow: '0 8px 24px rgba(36, 107, 67, 0.05)'
+            boxShadow: '0 8px 24px rgba(24, 27, 24, 0.04)'
           }}>
             {/* Header */}
             <div style={{ marginBottom: '16px' }}>
-              <div style={{ fontSize: '0.74rem', fontWeight: 800, color: '#38A169', letterSpacing: '0.12em', textTransform: 'uppercase', marginBottom: '4px' }}>
+              <div style={{ fontSize: '0.74rem', fontWeight: 800, color: '#4B915C', letterSpacing: '0.12em', textTransform: 'uppercase', marginBottom: '4px' }}>
                 INTERACTIVE LOCATION &amp; SOIL ATLAS
               </div>
-              <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#246B43', margin: 0 }}>
+              <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#1D221B', margin: 0 }}>
                 Pan-India Map &amp; Pinpoint Selector
               </h3>
             </div>
@@ -227,9 +227,9 @@ export default function CropRecommendationView() {
                   fontSize: '0.78rem',
                   fontWeight: 700,
                   cursor: 'pointer',
-                  border: activeMode === 'pinpoint' ? '1.5px solid #246B43' : '1px solid #E5E7EB',
-                  background: activeMode === 'pinpoint' ? '#246B43' : '#ffffff',
-                  color: activeMode === 'pinpoint' ? '#ffffff' : '#4B5563'
+                  border: activeMode === 'pinpoint' ? '1.5px solid #6EC081' : '1px solid #E5E7EB',
+                  background: activeMode === 'pinpoint' ? '#CBEAD1' : '#ffffff',
+                  color: activeMode === 'pinpoint' ? '#1D2B20' : '#4B5563'
                 }}
               >
                 <span>📍 Rapido Pinpoint</span>
@@ -247,9 +247,9 @@ export default function CropRecommendationView() {
                   fontSize: '0.78rem',
                   fontWeight: 700,
                   cursor: 'pointer',
-                  border: activeMode === 'belts' ? '1.5px solid #246B43' : '1px solid #E5E7EB',
-                  background: activeMode === 'belts' ? '#246B43' : '#ffffff',
-                  color: activeMode === 'belts' ? '#ffffff' : '#4B5563'
+                  border: activeMode === 'belts' ? '1.5px solid #6EC081' : '1px solid #E5E7EB',
+                  background: activeMode === 'belts' ? '#CBEAD1' : '#ffffff',
+                  color: activeMode === 'belts' ? '#1D2B20' : '#4B5563'
                 }}
               >
                 <span>🌾 Soil Belts</span>
@@ -262,7 +262,7 @@ export default function CropRecommendationView() {
                 display: 'flex',
                 alignItems: 'center',
                 background: '#ffffff',
-                border: '1.5px solid rgba(36, 107, 67, 0.18)',
+                border: '1.5px solid rgba(24, 27, 24, 0.14)',
                 borderRadius: '12px',
                 padding: '10px 14px',
                 gap: '10px'
@@ -283,7 +283,7 @@ export default function CropRecommendationView() {
                     fontSize: '0.84rem',
                     width: '100%',
                     background: 'transparent',
-                    color: '#246B43'
+                    color: '#4B915C'
                   }}
                 />
                 <span style={{ fontSize: '0.70rem', color: '#6B7280', whiteSpace: 'nowrap' }}>
@@ -300,7 +300,7 @@ export default function CropRecommendationView() {
                   right: 0,
                   marginTop: '4px',
                   background: '#ffffff',
-                  border: '1px solid rgba(36, 107, 67, 0.15)',
+                  border: '1px solid rgba(24, 27, 24, 0.12)',
                   borderRadius: '10px',
                   boxShadow: '0 10px 28px rgba(0,0,0,0.14)',
                   zIndex: 100,
@@ -320,15 +320,15 @@ export default function CropRecommendationView() {
                         justifyContent: 'space-between',
                         fontSize: '0.82rem'
                       }}
-                      onMouseEnter={(e) => e.currentTarget.style.background = '#F2FAF4'}
+                      onMouseEnter={(e) => e.currentTarget.style.background = '#F6F8F1'}
                       onMouseLeave={(e) => e.currentTarget.style.background = '#ffffff'}
                     >
                       <div>
-                        <strong style={{ color: '#246B43' }}>{item.city}</strong>
+                        <strong style={{ color: '#4B915C' }}>{item.city}</strong>
                         <span style={{ color: '#6B7280', marginLeft: '6px' }}>({item.state})</span>
-                        <div style={{ fontSize: '0.72rem', color: '#38A169' }}>{item.mandiHub}</div>
+                        <div style={{ fontSize: '0.72rem', color: '#4B915C' }}>{item.mandiHub}</div>
                       </div>
-                      <MapPin size={14} color="#38A169" />
+                      <MapPin size={14} color="#4B915C" />
                     </div>
                   ))}
                 </div>
@@ -348,7 +348,7 @@ export default function CropRecommendationView() {
             }}>
               {/* 1. State Selector */}
               <div>
-                <label style={{ fontSize: '0.74rem', fontWeight: 800, color: '#246B43', display: 'block', marginBottom: '4px' }}>
+                <label style={{ fontSize: '0.74rem', fontWeight: 800, color: '#4B915C', display: 'block', marginBottom: '4px' }}>
                   🌱 1. SELECT STATE (31 STATES / UTS)
                 </label>
                 <select
@@ -358,10 +358,10 @@ export default function CropRecommendationView() {
                     width: '100%',
                     padding: '9px 12px',
                     borderRadius: '8px',
-                    border: '1px solid rgba(36, 107, 67, 0.18)',
+                    border: '1px solid rgba(24, 27, 24, 0.14)',
                     background: '#ffffff',
                     fontSize: '0.82rem',
-                    color: '#246B43',
+                    color: '#4B915C',
                     fontWeight: 700,
                     cursor: 'pointer'
                   }}
@@ -374,7 +374,7 @@ export default function CropRecommendationView() {
 
               {/* 2. City Selector */}
               <div>
-                <label style={{ fontSize: '0.74rem', fontWeight: 800, color: '#246B43', display: 'block', marginBottom: '4px' }}>
+                <label style={{ fontSize: '0.74rem', fontWeight: 800, color: '#4B915C', display: 'block', marginBottom: '4px' }}>
                   📍 2. SELECT CITY / DISTRICT / MANDI
                 </label>
                 <select
@@ -384,10 +384,10 @@ export default function CropRecommendationView() {
                     width: '100%',
                     padding: '9px 12px',
                     borderRadius: '8px',
-                    border: '1px solid rgba(36, 107, 67, 0.18)',
+                    border: '1px solid rgba(24, 27, 24, 0.14)',
                     background: '#ffffff',
                     fontSize: '0.82rem',
-                    color: '#246B43',
+                    color: '#4B915C',
                     fontWeight: 700,
                     cursor: 'pointer'
                   }}
@@ -402,7 +402,7 @@ export default function CropRecommendationView() {
 
               {/* 3. Locate Me GPS Button */}
               <div>
-                <label style={{ fontSize: '0.74rem', fontWeight: 800, color: '#246B43', display: 'block', marginBottom: '4px' }}>
+                <label style={{ fontSize: '0.74rem', fontWeight: 800, color: '#4B915C', display: 'block', marginBottom: '4px' }}>
                   🧭 3. PINPOINT LIVE GPS
                 </label>
                 <button
@@ -414,8 +414,8 @@ export default function CropRecommendationView() {
                     padding: '11px',
                     borderRadius: '8px',
                     border: 'none',
-                    background: '#246B43',
-                    color: '#ffffff',
+                    background: '#CBEAD1',
+                    color: '#1D2B20',
                     fontSize: '0.84rem',
                     fontWeight: 800,
                     cursor: 'pointer',
@@ -423,10 +423,10 @@ export default function CropRecommendationView() {
                     alignItems: 'center',
                     justifyContent: 'center',
                     gap: '8px',
-                    boxShadow: '0 2px 8px rgba(36, 107, 67, 0.2)'
+                    boxShadow: '0 2px 8px rgba(45, 106, 62, 0.2)'
                   }}
                 >
-                  <Compass size={16} color="#38A169" className={detecting ? 'animate-spin' : ''} />
+                  <Compass size={16} color="#4B915C" className={detecting ? 'animate-spin' : ''} />
                   <span>{detecting ? 'Locking GPS Coordinates...' : 'Locate Me (GPS)'}</span>
                 </button>
               </div>
@@ -459,7 +459,7 @@ export default function CropRecommendationView() {
             <div style={{
               background: '#ffffff',
               borderRadius: '16px',
-              border: '1.5px solid rgba(36, 107, 67, 0.12)',
+              border: '1.5px solid rgba(24, 27, 24, 0.10)',
               padding: '16px',
               display: 'flex',
               alignItems: 'center',
@@ -470,24 +470,24 @@ export default function CropRecommendationView() {
                 width: '42px',
                 height: '42px',
                 borderRadius: '10px',
-                background: '#246B43',
+                background: '#CBEAD1',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
                 flexShrink: 0
               }}>
-                <MapPin size={20} color="#F59E0B" />
+                <MapPin size={20} color="#C98A1A" />
               </div>
 
               <div>
-                <span style={{ fontSize: '0.68rem', fontWeight: 800, color: '#38A169', letterSpacing: '0.04em' }}>
+                <span style={{ fontSize: '0.68rem', fontWeight: 800, color: '#4B915C', letterSpacing: '0.04em' }}>
                   • LIVE GPS LOCK {location.latitude?.toFixed(4) || '28.6519'}° N, {location.longitude?.toFixed(4) || '77.2315'}° E
                 </span>
-                <div style={{ fontSize: '1.05rem', fontWeight: 800, color: '#246B43', marginTop: '2px' }}>
+                <div style={{ fontSize: '1.05rem', fontWeight: 800, color: '#4B915C', marginTop: '2px' }}>
                   {currentCity}, {currentState}
                 </div>
                 <div style={{ fontSize: '0.72rem', color: '#6B7280', marginTop: '2px' }}>
-                  Mandi Hub: <strong>{currentMandi}</strong> • Soil: <strong>{activeAdvisory.soilType}</strong></div><div style={{ fontSize: '0.72rem', color: '#246B43', fontWeight: 700, marginTop: '2px' }}>🌾 Agro Belt: {activeAdvisory.zoneName}
+                  Mandi Hub: <strong>{currentMandi}</strong> • Soil: <strong>{activeAdvisory.soilType}</strong></div><div style={{ fontSize: '0.72rem', color: '#4B915C', fontWeight: 700, marginTop: '2px' }}>🌾 Agro Belt: {activeAdvisory.zoneName}
                 </div>
               </div>
             </div>
@@ -499,7 +499,7 @@ export default function CropRecommendationView() {
               borderRadius: '16px',
               padding: '16px'
             }}>
-              <div style={{ fontSize: '0.78rem', fontWeight: 800, color: '#246B43', marginBottom: '12px' }}>
+              <div style={{ fontSize: '0.78rem', fontWeight: 800, color: '#4B915C', marginBottom: '12px' }}>
                 Auto-Inferred Regional Soil Profile:
               </div>
 
@@ -508,7 +508,7 @@ export default function CropRecommendationView() {
                   <div style={{ fontSize: '0.68rem', color: '#6B7280', textTransform: 'uppercase', fontWeight: 700 }}>
                     SOIL TYPE
                   </div>
-                  <div style={{ fontSize: '0.84rem', fontWeight: 800, color: '#246B43', marginTop: '2px' }}>
+                  <div style={{ fontSize: '0.84rem', fontWeight: 800, color: '#4B915C', marginTop: '2px' }}>
                     {activeAdvisory.soilType}
                   </div>
                 </div>
@@ -517,7 +517,7 @@ export default function CropRecommendationView() {
                   <div style={{ fontSize: '0.68rem', color: '#6B7280', textTransform: 'uppercase', fontWeight: 700 }}>
                     NATURAL pH RANGE
                   </div>
-                  <div style={{ fontSize: '0.88rem', fontWeight: 800, color: '#38A169', marginTop: '2px' }}>
+                  <div style={{ fontSize: '0.88rem', fontWeight: 800, color: '#4B915C', marginTop: '2px' }}>
                     pH {activeAdvisory.phRange}
                   </div>
                 </div>
@@ -526,7 +526,7 @@ export default function CropRecommendationView() {
                   <div style={{ fontSize: '0.68rem', color: '#6B7280', textTransform: 'uppercase', fontWeight: 700 }}>
                     FERTILITY INDEX
                   </div>
-                  <div style={{ fontSize: '0.84rem', fontWeight: 800, color: '#246B43', marginTop: '2px' }}>
+                  <div style={{ fontSize: '0.84rem', fontWeight: 800, color: '#4B915C', marginTop: '2px' }}>
                     {activeAdvisory.fertilityRating}
                   </div>
                 </div>
@@ -535,7 +535,7 @@ export default function CropRecommendationView() {
                   <div style={{ fontSize: '0.68rem', color: '#6B7280', textTransform: 'uppercase', fontWeight: 700 }}>
                     LIVE TEMPERATURE
                   </div>
-                  <div style={{ fontSize: '0.88rem', fontWeight: 800, color: '#38A169', marginTop: '2px' }}>
+                  <div style={{ fontSize: '0.88rem', fontWeight: 800, color: '#4B915C', marginTop: '2px' }}>
                     {activeAdvisory.temperature}
                   </div>
                 </div>
@@ -548,7 +548,7 @@ export default function CropRecommendationView() {
                 style={{
                   background: 'none',
                   border: 'none',
-                  color: '#246B43',
+                  color: '#4B915C',
                   fontSize: '0.74rem',
                   fontWeight: 700,
                   cursor: 'pointer',
@@ -614,23 +614,24 @@ export default function CropRecommendationView() {
         <div>
           {/* Top Forest Green Banner */}
           <div style={{
-            background: '#246B43',
-            borderRadius: '20px',
-            padding: '20px 28px',
-            color: '#ffffff',
+            background: '#EAF6EC',
+            border: '1px solid #B5DFBE',
+            borderRadius: '14px',
+            padding: '18px 24px',
+            color: '#1D2B20',
             display: 'flex',
             justifyContent: 'space-between',
             alignItems: 'center',
             marginBottom: '20px',
-            boxShadow: '0 8px 24px rgba(36, 107, 67, 0.18)',
+            boxShadow: '0 1px 3px rgba(24, 27, 24, 0.05)',
             flexWrap: 'wrap',
             gap: '12px'
           }}>
             <div>
-              <div style={{ fontSize: '0.72rem', fontWeight: 800, color: '#B7E4C7', letterSpacing: '0.08em', textTransform: 'uppercase' }}>
+              <div style={{ fontSize: '0.72rem', fontWeight: 800, color: '#4B915C', letterSpacing: '0.06em', textTransform: 'uppercase' }}>
                 AI RECOMMENDATIONS GENERATED FOR:
               </div>
-              <h2 style={{ fontSize: '1.30rem', fontWeight: 800, color: '#ffffff', margin: '4px 0 0' }}>
+              <h2 style={{ fontSize: '1.30rem', fontWeight: 800, color: '#1D2B20', margin: '4px 0 0' }}>
                 {currentCity}, {currentState} ({activeAdvisory.zoneName})
               </h2>
             </div>
@@ -638,11 +639,12 @@ export default function CropRecommendationView() {
             <span style={{
               fontSize: '0.74rem',
               fontWeight: 800,
-              background: '#38A169',
-              color: '#246B43',
+              background: '#CBEAD1',
+              border: '1px solid #8FD19E',
+              color: '#1D2B20',
               padding: '6px 14px',
-              borderRadius: '999px',
-              letterSpacing: '0.04em'
+              borderRadius: '8px',
+              letterSpacing: '0.03em'
             }}>
               Top 5 Suitable Crops
             </span>
@@ -656,19 +658,19 @@ export default function CropRecommendationView() {
                 style={{
                   background: '#ffffff',
                   borderRadius: '20px',
-                  border: '1.5px solid rgba(36, 107, 67, 0.12)',
+                  border: '1.5px solid rgba(24, 27, 24, 0.10)',
                   padding: '24px 28px',
-                  boxShadow: '0 6px 20px rgba(36, 107, 67, 0.04)',
+                  boxShadow: '0 6px 20px rgba(24, 27, 24, 0.03)',
                   transition: 'all 0.2s ease',
                   position: 'relative'
                 }}
                 onMouseOver={e => {
-                  e.currentTarget.style.borderColor = '#38A169';
-                  e.currentTarget.style.boxShadow = '0 10px 28px rgba(36, 107, 67, 0.08)';
+                  e.currentTarget.style.borderColor = '#6EC081';
+                  e.currentTarget.style.boxShadow = '0 10px 28px rgba(24, 27, 24, 0.06)';
                 }}
                 onMouseOut={e => {
-                  e.currentTarget.style.borderColor = 'rgba(36, 107, 67, 0.12)';
-                  e.currentTarget.style.boxShadow = '0 6px 20px rgba(36, 107, 67, 0.04)';
+                  e.currentTarget.style.borderColor = 'rgba(24, 27, 24, 0.10)';
+                  e.currentTarget.style.boxShadow = '0 6px 20px rgba(24, 27, 24, 0.03)';
                 }}
               >
                 {/* Header Row: Rank + Crop Name + Tag vs Price + Yield */}
@@ -679,8 +681,8 @@ export default function CropRecommendationView() {
                       width: '36px',
                       height: '36px',
                       borderRadius: '10px',
-                      background: '#246B43',
-                      color: '#ffffff',
+                      background: '#CBEAD1',
+                      color: '#1D2B20',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
@@ -692,7 +694,7 @@ export default function CropRecommendationView() {
 
                     <div>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-                        <h3 style={{ fontSize: '1.35rem', fontWeight: 800, color: '#246B43', margin: 0 }}>
+                        <h3 style={{ fontSize: '1.35rem', fontWeight: 800, color: '#1D221B', margin: 0 }}>
                           {crop.name}
                         </h3>
                         <span style={{
@@ -702,7 +704,7 @@ export default function CropRecommendationView() {
                           color: crop.tagColor,
                           padding: '3px 10px',
                           borderRadius: '6px',
-                          border: '1px solid rgba(56, 161, 105, 0.25)'
+                          border: '1px solid rgba(72, 142, 86, 0.25)'
                         }}>
                           {crop.tag}
                         </span>
@@ -715,7 +717,7 @@ export default function CropRecommendationView() {
 
                   {/* Price & Estimated Yield (Right Aligned) */}
                   <div style={{ textAlign: 'right' }}>
-                    <div style={{ fontSize: '1.15rem', fontWeight: 900, color: '#246B43' }}>
+                    <div style={{ fontSize: '1.15rem', fontWeight: 900, color: '#4B915C' }}>
                       {crop.price}
                     </div>
                     <div style={{ fontSize: '0.76rem', fontWeight: 600, color: '#4B5563', marginTop: '2px' }}>
@@ -727,7 +729,7 @@ export default function CropRecommendationView() {
                 {/* Agronomy Advisory Box */}
                 <div style={{
                   background: '#F9FAFB',
-                  border: '1px solid rgba(36, 107, 67, 0.08)',
+                  border: '1px solid rgba(24, 27, 24, 0.06)',
                   borderRadius: '12px',
                   padding: '12px 16px',
                   display: 'flex',
@@ -735,7 +737,7 @@ export default function CropRecommendationView() {
                   gap: '10px',
                   marginBottom: '14px'
                 }}>
-                  <Leaf size={16} color="#38A169" style={{ flexShrink: 0, marginTop: '2px' }} />
+                  <Leaf size={16} color="#4B915C" style={{ flexShrink: 0, marginTop: '2px' }} />
                   <p style={{ fontSize: '0.82rem', color: '#374151', lineHeight: 1.5, margin: 0 }}>
                     {crop.advisory}
                   </p>

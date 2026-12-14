@@ -190,7 +190,7 @@ export default function App() {
   return (
     <ToastProvider>
       {isLanding ? (
-        <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', background: '#F2FAF4' }}>
+        <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', background: 'var(--bg-primary)' }}>
           {/* Landing Top Navbar */}
           <Navbar 
             isLanding={true}
@@ -214,7 +214,7 @@ export default function App() {
 
           {/* Platform Footer */}
           <footer style={{
-            borderTop: '1px solid rgba(36, 107, 67, 0.10)',
+            borderTop: '1px solid rgba(24, 27, 24, 0.09)',
             padding: '24px',
             textAlign: 'center',
             fontSize: '0.8rem',
@@ -223,7 +223,7 @@ export default function App() {
           }}>
             <div style={{ maxWidth: '1200px', margin: '0 auto', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px' }}>
               <div>
-                <strong style={{ color: '#246B43' }}>agriwise FIELD DESK</strong> • Smart Agriculture, Farm Records & Market Intelligence
+                <strong style={{ color: '#4B915C' }}>agriwise FIELD DESK</strong> • Smart Agriculture, Farm Records & Market Intelligence
               </div>
               <div>
                 Enterprise Agricultural Intelligence Platform
@@ -233,7 +233,7 @@ export default function App() {
         </div>
       ) : (
         /* Logged-in App Layout: Dedicated Sidebar Navigation on the Left */
-        <div style={{ display: 'flex', minHeight: '100vh', width: '100%', maxWidth: '100vw', overflowX: 'hidden', background: '#F2FAF4' }}>
+        <div style={{ display: 'flex', minHeight: '100vh', width: '100%', maxWidth: '100vw', overflowX: 'hidden', background: 'var(--bg-primary)' }}>
           {/* Sidebar Navigation */}
           <Sidebar 
             currentUser={currentUser}
@@ -292,7 +292,7 @@ export default function App() {
             </main>
 
             <footer style={{
-              borderTop: '1px solid rgba(36, 107, 67, 0.10)',
+              borderTop: '1px solid rgba(24, 27, 24, 0.09)',
               padding: '16px 32px',
               fontSize: '0.78rem',
               color: '#374151',
@@ -302,10 +302,10 @@ export default function App() {
               alignItems: 'center'
             }}>
               <div>
-                <strong style={{ color: '#246B43' }}>agriwise FIELD DESK</strong> • Real-time Agronomy & Telemetry Network
+                <strong style={{ color: '#4B915C' }}>agriwise FIELD DESK</strong> • Real-time Agronomy & Telemetry Network
               </div>
               <div style={{ color: '#78716C' }}>
-                Role: <strong style={{ color: '#38A169' }}>{currentRole}</strong> • Session Active
+                Role: <strong style={{ color: '#4B915C' }}>{currentRole}</strong> • Session Active
               </div>
             </footer>
           </div>

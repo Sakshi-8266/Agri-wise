@@ -154,9 +154,9 @@ export default function BuyerOrdersView({ onNavigate }) {
               borderRadius: '999px',
               fontSize: '0.82rem',
               fontWeight: filter === tab.key ? 700 : 500,
-              background: filter === tab.key ? '#246B43' : 'transparent',
-              color: filter === tab.key ? '#ffffff' : 'var(--text-secondary)',
-              border: filter === tab.key ? 'none' : '1px solid var(--border-color)',
+              background: filter === tab.key ? '#CBEAD1' : 'transparent',
+              color: filter === tab.key ? '#1D2B20' : 'var(--text-secondary)',
+              border: filter === tab.key ? '1px solid #96CFA3' : '1px solid var(--border-color)',
               cursor: 'pointer',
               transition: 'all 0.15s ease'
             }}
@@ -247,7 +247,7 @@ export default function BuyerOrdersView({ onNavigate }) {
                               height: '32px',
                               borderRadius: '50%',
                               background: isDone 
-                                ? '#246B43' 
+                                ? '#6EC081' 
                                 : 'var(--bg-secondary)',
                               border: isDone ? 'none' : '1px solid var(--border-color)',
                               display: 'flex',
@@ -301,11 +301,12 @@ export default function BuyerOrdersView({ onNavigate }) {
                         width: '46px',
                         height: '46px',
                         borderRadius: '12px',
-                        background: hasDriver ? '#246B43' : '#e2e8e4',
+                        background: hasDriver ? '#CBEAD1' : '#e2e8e4',
+                        border: hasDriver ? '1px solid #96CFA3' : 'none',
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
-                        color: hasDriver ? '#dcfce7' : '#657a6e',
+                        color: hasDriver ? '#1D2B20' : '#657a6e',
                         flexShrink: 0
                       }}>
                         <Truck size={24} />
@@ -330,7 +331,7 @@ export default function BuyerOrdersView({ onNavigate }) {
                           {hasDriver && o.delivery_partner_phone && (
                             <a 
                               href={`tel:${o.delivery_partner_phone}`} 
-                              style={{ color: '#246B43', fontWeight: 700, textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '4px' }}
+                              style={{ color: '#4B915C', fontWeight: 700, textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '4px' }}
                             >
                               <Phone size={11} /> {o.delivery_partner_phone}
                             </a>
@@ -351,7 +352,7 @@ export default function BuyerOrdersView({ onNavigate }) {
                         gap: '12px',
                         boxShadow: '0 2px 8px rgba(0,0,0,0.03)'
                       }}>
-                        <div style={{ width: '32px', height: '32px', borderRadius: '8px', background: '#F2FAF4', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#15803d' }}>
+                        <div style={{ width: '32px', height: '32px', borderRadius: '8px', background: '#F6F8F1', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#4B915C' }}>
                           <ShieldCheck size={18} />
                         </div>
                         <div>
@@ -359,15 +360,15 @@ export default function BuyerOrdersView({ onNavigate }) {
                             Delivery Verification PIN
                           </div>
                           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginTop: '1px' }}>
-                            <span style={{ fontSize: '1.25rem', fontWeight: 900, letterSpacing: '0.12em', color: '#246B43', fontFamily: 'monospace' }}>
+                            <span style={{ fontSize: '1.25rem', fontWeight: 900, letterSpacing: '0.12em', color: '#4B915C', fontFamily: 'monospace' }}>
                               {o.delivery_otp || '4829'}
                             </span>
                             <button
                               onClick={() => copyToClipboard(o.delivery_otp || '4829', o.id)}
                               style={{
-                                background: copiedOtp === o.id ? '#246B43' : '#f0f4f1',
-                                color: copiedOtp === o.id ? '#fff' : '#246B43',
-                                border: 'none',
+                                background: copiedOtp === o.id ? '#CBEAD1' : '#f0f4f1',
+                                color: copiedOtp === o.id ? '#1D2B20' : '#2F6B3E',
+                                border: copiedOtp === o.id ? '1px solid #96CFA3' : 'none',
                                 padding: '3px 8px',
                                 borderRadius: '6px',
                                 fontSize: '0.72rem',
@@ -391,8 +392,8 @@ export default function BuyerOrdersView({ onNavigate }) {
                         className="btn-primary"
                         onClick={() => openLiveTracking(o)}
                         style={{
-                          background: '#246B43',
-                          color: '#ffffff',
+                          background: '#CBEAD1',
+                          color: '#1D2B20',
                           display: 'flex',
                           alignItems: 'center',
                           gap: '8px',
@@ -418,7 +419,7 @@ export default function BuyerOrdersView({ onNavigate }) {
                       </div>
                     ))}
                     <p style={{ fontSize: '0.76rem', color: 'var(--text-secondary)', marginTop: '6px', display: 'flex', alignItems: 'center', gap: '4px' }}>
-                      <MapPin size={12} color="#15803d" /> Delivery Destination: <strong>{o.delivery_address}</strong>
+                      <MapPin size={12} color="#4B915C" /> Delivery Destination: <strong>{o.delivery_address}</strong>
                     </p>
                     {o.pickup_address && (
                       <p style={{ fontSize: '0.74rem', color: 'var(--text-muted)', marginTop: '2px', display: 'flex', alignItems: 'center', gap: '4px' }}>
@@ -439,7 +440,7 @@ export default function BuyerOrdersView({ onNavigate }) {
                     )}
 
                     {isDelivered && (
-                      <span style={{ fontSize: '0.82rem', color: '#15803d', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '4px' }}>
+                      <span style={{ fontSize: '0.82rem', color: '#4B915C', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '4px' }}>
                         <CheckCheck size={16} /> Verified Fulfilled
                       </span>
                     )}
@@ -504,50 +505,50 @@ export default function BuyerOrdersView({ onNavigate }) {
 
             {trackingLoading ? (
               <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '260px' }}>
-                <RefreshCw className="animate-spin" size={32} color="#246B43" />
+                <RefreshCw className="animate-spin" size={32} color="#4B915C" />
               </div>
             ) : (
               <div style={{ marginTop: '20px', display: 'flex', flexDirection: 'column', gap: '20px' }}>
                 {/* Live Telemetry KPI Cards */}
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: '12px' }}>
-                  <div style={{ padding: '14px', borderRadius: '12px', background: '#F2FAF4', border: '1px solid rgba(22, 51, 38, 0.08)' }}>
+                  <div style={{ padding: '14px', borderRadius: '12px', background: '#F6F8F1', border: '1px solid rgba(22, 51, 38, 0.08)' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#688273', fontSize: '0.74rem', fontWeight: 700 }}>
                       <Gauge size={14} /> LIVE GPS SPEED
                     </div>
-                    <div style={{ fontSize: '1.35rem', fontWeight: 800, color: '#246B43', marginTop: '4px' }}>
+                    <div style={{ fontSize: '1.35rem', fontWeight: 800, color: '#4B915C', marginTop: '4px' }}>
                       {routeData?.current_position?.speed_kmh || trackingOrder.gps_speed_kmh || 38.5} <span style={{ fontSize: '0.8rem', fontWeight: 500 }}>km/h</span>
                     </div>
-                    <span style={{ fontSize: '0.68rem', color: '#15803d', fontWeight: 600 }}>Cruise Optimal</span>
+                    <span style={{ fontSize: '0.68rem', color: '#4B915C', fontWeight: 600 }}>Cruise Optimal</span>
                   </div>
 
-                  <div style={{ padding: '14px', borderRadius: '12px', background: '#F2FAF4', border: '1px solid rgba(22, 51, 38, 0.08)' }}>
+                  <div style={{ padding: '14px', borderRadius: '12px', background: '#F6F8F1', border: '1px solid rgba(22, 51, 38, 0.08)' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#688273', fontSize: '0.74rem', fontWeight: 700 }}>
                       <Navigation size={14} /> REMAINING DISTANCE
                     </div>
-                    <div style={{ fontSize: '1.35rem', fontWeight: 800, color: '#246B43', marginTop: '4px' }}>
+                    <div style={{ fontSize: '1.35rem', fontWeight: 800, color: '#4B915C', marginTop: '4px' }}>
                       {routeData?.remaining_distance_km || Math.round((trackingOrder.estimated_distance_km || 24.8) * 0.45)} <span style={{ fontSize: '0.8rem', fontWeight: 500 }}>km</span>
                     </div>
                     <span style={{ fontSize: '0.68rem', color: '#688273' }}>Total: {trackingOrder.estimated_distance_km || 24.8} km</span>
                   </div>
 
-                  <div style={{ padding: '14px', borderRadius: '12px', background: '#F2FAF4', border: '1px solid rgba(22, 51, 38, 0.08)' }}>
+                  <div style={{ padding: '14px', borderRadius: '12px', background: '#F6F8F1', border: '1px solid rgba(22, 51, 38, 0.08)' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#688273', fontSize: '0.74rem', fontWeight: 700 }}>
                       <Clock size={14} /> ESTIMATED ARRIVAL
                     </div>
-                    <div style={{ fontSize: '1.35rem', fontWeight: 800, color: '#246B43', marginTop: '4px' }}>
+                    <div style={{ fontSize: '1.35rem', fontWeight: 800, color: '#4B915C', marginTop: '4px' }}>
                       {routeData?.remaining_duration_mins || 19} <span style={{ fontSize: '0.8rem', fontWeight: 500 }}>mins</span>
                     </div>
-                    <span style={{ fontSize: '0.68rem', color: '#15803d', fontWeight: 600 }}>On-Time Schedule</span>
+                    <span style={{ fontSize: '0.68rem', color: '#4B915C', fontWeight: 600 }}>On-Time Schedule</span>
                   </div>
 
-                  <div style={{ padding: '14px', borderRadius: '12px', background: '#F2FAF4', border: '1px solid rgba(22, 51, 38, 0.08)' }}>
+                  <div style={{ padding: '14px', borderRadius: '12px', background: '#F6F8F1', border: '1px solid rgba(22, 51, 38, 0.08)' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#688273', fontSize: '0.74rem', fontWeight: 700 }}>
                       <Snowflake size={14} /> COLD-CHAIN TEMP
                     </div>
-                    <div style={{ fontSize: '1.35rem', fontWeight: 800, color: '#15803d', marginTop: '4px' }}>
+                    <div style={{ fontSize: '1.35rem', fontWeight: 800, color: '#4B915C', marginTop: '4px' }}>
                       18.2°C
                     </div>
-                    <span style={{ fontSize: '0.68rem', color: '#15803d', fontWeight: 600 }}>Moisture Protected</span>
+                    <span style={{ fontSize: '0.68rem', color: '#4B915C', fontWeight: 600 }}>Moisture Protected</span>
                   </div>
                 </div>
 
@@ -555,7 +556,7 @@ export default function BuyerOrdersView({ onNavigate }) {
                 <div style={{
                   padding: '16px 20px',
                   borderRadius: '14px',
-                  background: 'rgba(56, 161, 105, 0.08)',
+                  background: 'rgba(72, 142, 86, 0.08)',
                   border: '1px solid #bbf7d0',
                   display: 'flex',
                   alignItems: 'center',
@@ -564,27 +565,27 @@ export default function BuyerOrdersView({ onNavigate }) {
                   gap: '12px'
                 }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                    <div style={{ width: '40px', height: '40px', borderRadius: '10px', background: '#dcfce7', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#15803d' }}>
+                    <div style={{ width: '40px', height: '40px', borderRadius: '10px', background: '#dcfce7', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#4B915C' }}>
                       <Key size={20} />
                     </div>
                     <div>
-                      <div style={{ fontSize: '0.75rem', fontWeight: 700, color: '#166534', textTransform: 'uppercase' }}>
+                      <div style={{ fontSize: '0.75rem', fontWeight: 700, color: '#4B915C', textTransform: 'uppercase' }}>
                         Your 4-Digit Delivery Verification PIN
                       </div>
-                      <div style={{ fontSize: '1.5rem', fontWeight: 900, color: '#246B43', letterSpacing: '0.15em', fontFamily: 'monospace' }}>
+                      <div style={{ fontSize: '1.5rem', fontWeight: 900, color: '#4B915C', letterSpacing: '0.15em', fontFamily: 'monospace' }}>
                         {trackingOrder.delivery_otp || '4829'}
                       </div>
                     </div>
                   </div>
 
-                  <div style={{ fontSize: '0.8rem', color: '#166534', maxWidth: '300px', lineHeight: 1.3 }}>
+                  <div style={{ fontSize: '0.8rem', color: '#4B915C', maxWidth: '300px', lineHeight: 1.3 }}>
                     The delivery driver ({trackingOrder.delivery_partner_name || 'Vikram Singh'}) will request this code upon arrival to confirm produce handover and unlock settlement.
                   </div>
                 </div>
 
                 {/* Simulated Waypoints & Checkpoints */}
                 <div>
-                  <h4 style={{ fontSize: '0.96rem', fontWeight: 700, color: '#246B43', marginBottom: '12px' }}>
+                  <h4 style={{ fontSize: '0.96rem', fontWeight: 700, color: '#1D221B', marginBottom: '12px' }}>
                     Multi-Stage Agricultural Route Waypoints
                   </h4>
 
@@ -608,8 +609,8 @@ export default function BuyerOrdersView({ onNavigate }) {
                           width: '28px',
                           height: '28px',
                           borderRadius: '50%',
-                          background: idx === 0 ? '#15803d' : idx === 1 ? '#246B43' : '#cbd5e1',
-                          color: '#ffffff',
+                          background: idx === 0 ? '#CBEAD1' : idx === 1 ? '#CBEAD1' : '#cbd5e1',
+                          color: '#1D2B20',
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'center',
@@ -622,8 +623,8 @@ export default function BuyerOrdersView({ onNavigate }) {
 
                         <div style={{ flex: 1 }}>
                           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                            <strong style={{ fontSize: '0.86rem', color: '#246B43' }}>{wp.name}</strong>
-                            <span style={{ fontSize: '0.7rem', color: '#15803d', fontWeight: 600 }}>{wp.traffic || 'CLEAR'} TRAFFIC</span>
+                            <strong style={{ fontSize: '0.86rem', color: '#4B915C' }}>{wp.name}</strong>
+                            <span style={{ fontSize: '0.7rem', color: '#4B915C', fontWeight: 600 }}>{wp.traffic || 'CLEAR'} TRAFFIC</span>
                           </div>
                           <div style={{ fontSize: '0.78rem', color: '#687e72', marginTop: '2px' }}>{wp.location}</div>
                           <div style={{ fontSize: '0.76rem', color: '#334155', marginTop: '4px', fontStyle: 'italic' }}>{wp.action}</div>
@@ -636,7 +637,7 @@ export default function BuyerOrdersView({ onNavigate }) {
                 {/* Audit Checkpoint logs from database */}
                 {checkpoints.length > 0 && (
                   <div style={{ borderTop: '1px solid var(--border-color)', paddingTop: '16px' }}>
-                    <h4 style={{ fontSize: '0.88rem', fontWeight: 700, color: '#246B43', marginBottom: '8px' }}>
+                    <h4 style={{ fontSize: '0.88rem', fontWeight: 700, color: '#1D221B', marginBottom: '8px' }}>
                       Verified Checkpoint Telemetry Log
                     </h4>
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>

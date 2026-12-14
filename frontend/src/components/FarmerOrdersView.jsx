@@ -194,11 +194,11 @@ export default function FarmerOrdersView() {
                   gap: '12px'
                 }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                    <div style={{ width: '36px', height: '36px', borderRadius: '8px', background: hasDriver ? '#246B43' : '#e2e8e4', display: 'flex', alignItems: 'center', justifyContent: 'center', color: hasDriver ? '#fff' : '#64748b' }}>
+                    <div style={{ width: '36px', height: '36px', borderRadius: '8px', background: hasDriver ? '#CBEAD1' : '#e2e8e4', border: hasDriver ? '1px solid #96CFA3' : 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', color: hasDriver ? '#1D2B20' : '#64748b' }}>
                       <Truck size={18} />
                     </div>
                     <div>
-                      <div style={{ fontSize: '0.78rem', fontWeight: 700, color: '#246B43' }}>
+                      <div style={{ fontSize: '0.78rem', fontWeight: 700, color: '#4B915C' }}>
                         {hasDriver ? `Agri-Truck: ${o.delivery_partner_name || 'Vikram Singh'}` : 'Delivery Pool: Unassigned (Broadcasted)'}
                       </div>
                       <div style={{ fontSize: '0.72rem', color: '#667d70' }}>
@@ -221,7 +221,7 @@ export default function FarmerOrdersView() {
                 {/* Delivery Address & Status Action Buttons */}
                 <div style={{ marginTop: '16px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.78rem', color: 'var(--text-muted)' }}>
-                    <MapPin size={14} color="#15803d" />
+                    <MapPin size={14} color="#4B915C" />
                     <span>Destination APMC/Warehouse: <strong>{o.delivery_address}</strong></span>
                   </div>
 
@@ -257,13 +257,13 @@ export default function FarmerOrdersView() {
                     )}
 
                     {isShipped && (
-                      <span style={{ fontSize: '0.82rem', color: '#15803d', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '4px' }}>
+                      <span style={{ fontSize: '0.82rem', color: '#4B915C', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '4px' }}>
                         <Truck size={15} /> Consignment In Transit to Buyer
                       </span>
                     )}
 
                     {isDelivered && (
-                      <span style={{ fontSize: '0.82rem', color: '#15803d', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '4px' }}>
+                      <span style={{ fontSize: '0.82rem', color: '#4B915C', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '4px' }}>
                         <CheckCheck size={16} /> Delivered & Completed
                       </span>
                     )}
@@ -322,33 +322,33 @@ export default function FarmerOrdersView() {
 
             {trackingLoading ? (
               <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '200px' }}>
-                <RefreshCw className="animate-spin" size={28} color="#246B43" />
+                <RefreshCw className="animate-spin" size={28} color="#4B915C" />
               </div>
             ) : (
               <div style={{ marginTop: '18px', display: 'flex', flexDirection: 'column', gap: '16px' }}>
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '10px' }}>
-                  <div style={{ padding: '12px', background: '#F2FAF4', borderRadius: '10px', border: '1px solid rgba(36, 107, 67, 0.10)' }}>
+                  <div style={{ padding: '12px', background: '#F6F8F1', borderRadius: '10px', border: '1px solid rgba(24, 27, 24, 0.09)' }}>
                     <span style={{ fontSize: '0.7rem', color: '#374151', fontWeight: 700 }}>SPEED</span>
-                    <div style={{ fontSize: '1.2rem', fontWeight: 800, color: '#246B43' }}>
+                    <div style={{ fontSize: '1.2rem', fontWeight: 800, color: '#4B915C' }}>
                       {routeData?.current_position?.speed_kmh || trackingOrder.gps_speed_kmh || 38.5} km/h
                     </div>
                   </div>
-                  <div style={{ padding: '12px', background: '#F2FAF4', borderRadius: '10px', border: '1px solid rgba(36, 107, 67, 0.10)' }}>
+                  <div style={{ padding: '12px', background: '#F6F8F1', borderRadius: '10px', border: '1px solid rgba(24, 27, 24, 0.09)' }}>
                     <span style={{ fontSize: '0.7rem', color: '#374151', fontWeight: 700 }}>DISTANCE TO BUYER</span>
-                    <div style={{ fontSize: '1.2rem', fontWeight: 800, color: '#246B43' }}>
+                    <div style={{ fontSize: '1.2rem', fontWeight: 800, color: '#4B915C' }}>
                       {routeData?.remaining_distance_km || 11.2} km
                     </div>
                   </div>
-                  <div style={{ padding: '12px', background: '#F2FAF4', borderRadius: '10px', border: '1px solid rgba(36, 107, 67, 0.10)' }}>
+                  <div style={{ padding: '12px', background: '#F6F8F1', borderRadius: '10px', border: '1px solid rgba(24, 27, 24, 0.09)' }}>
                     <span style={{ fontSize: '0.7rem', color: '#374151', fontWeight: 700 }}>ESTIMATED TRAVEL</span>
-                    <div style={{ fontSize: '1.2rem', fontWeight: 800, color: '#246B43' }}>
+                    <div style={{ fontSize: '1.2rem', fontWeight: 800, color: '#4B915C' }}>
                       {routeData?.remaining_duration_mins || 19} mins
                     </div>
                   </div>
                 </div>
 
                 <div>
-                  <h4 style={{ fontSize: '0.9rem', fontWeight: 700, color: '#246B43', marginBottom: '8px' }}>
+                  <h4 style={{ fontSize: '0.9rem', fontWeight: 700, color: '#1D221B', marginBottom: '8px' }}>
                     Dispatch Checkpoints Timeline
                   </h4>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>

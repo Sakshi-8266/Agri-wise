@@ -319,10 +319,10 @@ export default function RakshakFabWidget() {
             width: '56px',
             height: '56px',
             borderRadius: '50%',
-            background: 'linear-gradient(135deg, #246B43 0%, #2E8B57 100%)',
-            color: '#FFFFFF',
-            border: '2px solid #38A169',
-            boxShadow: '0 10px 28px rgba(36, 107, 67, 0.38)',
+            background: '#CBEAD1',
+            color: '#1D2B20',
+            border: '2px solid #7EC38D',
+            boxShadow: '0 10px 28px rgba(45, 106, 62, 0.24)',
             cursor: 'pointer',
             display: 'flex',
             alignItems: 'center',
@@ -333,11 +333,11 @@ export default function RakshakFabWidget() {
           }}
           onMouseEnter={(e) => {
             e.currentTarget.style.transform = 'scale(1.08) translateY(-2px)';
-            e.currentTarget.style.boxShadow = '0 14px 32px rgba(36, 107, 67, 0.45), 0 0 18px rgba(56, 161, 105, 0.35)';
+            e.currentTarget.style.boxShadow = '0 14px 32px rgba(45, 106, 62, 0.32), 0 0 18px rgba(72, 142, 86, 0.25)';
           }}
           onMouseLeave={(e) => {
             e.currentTarget.style.transform = 'scale(1) translateY(0)';
-            e.currentTarget.style.boxShadow = '0 10px 28px rgba(36, 107, 67, 0.38)';
+            e.currentTarget.style.boxShadow = '0 10px 28px rgba(45, 106, 62, 0.24)';
           }}
         >
           <CustomAgriLogo size={28} variant="icon" />
@@ -345,13 +345,13 @@ export default function RakshakFabWidget() {
             position: 'absolute',
             top: '-3px',
             right: '-3px',
-            background: '#38A169',
-            color: '#FFFFFF',
+            background: '#FFFFFF',
+            color: '#1D2B20',
             fontSize: '0.58rem',
             fontWeight: 900,
             padding: '1px 5px',
             borderRadius: '999px',
-            border: '2px solid #FFFFFF',
+            border: '1.5px solid #7EC38D',
             letterSpacing: '0.04em'
           }}>
             AI
@@ -370,19 +370,20 @@ export default function RakshakFabWidget() {
             maxHeight: 'calc(100vh - 76px)',
             background: '#FFFFFF',
             borderRadius: '20px',
-            border: '1px solid rgba(36, 107, 67, 0.14)',
-            boxShadow: '0 20px 50px rgba(36, 107, 67, 0.24), 0 4px 16px rgba(0, 0, 0, 0.08)',
+            border: '1px solid rgba(24, 27, 24, 0.12)',
+            boxShadow: '0 20px 50px rgba(45, 106, 62, 0.24), 0 4px 16px rgba(0, 0, 0, 0.08)',
             display: 'flex',
             flexDirection: 'column',
             overflow: 'hidden',
             transition: 'all 0.22s cubic-bezier(0.16, 1, 0.3, 1)'
           }}
         >
-          {/* Unified Deep Forest Header */}
+          {/* Unified Light Meadow Header */}
           <div style={{
-            background: 'linear-gradient(135deg, #246B43 0%, #2E8B57 100%)',
+            background: '#EAF6EC',
+            borderBottom: '1px solid #C6E3CB',
             padding: '12px 14px',
-            color: '#FFFFFF',
+            color: '#1D2B20',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
@@ -393,7 +394,8 @@ export default function RakshakFabWidget() {
                 width: '34px',
                 height: '34px',
                 borderRadius: '10px',
-                background: 'rgba(255, 255, 255, 0.10)',
+                background: '#FFFFFF',
+                border: '1px solid #C6E3CB',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -402,20 +404,21 @@ export default function RakshakFabWidget() {
                 <CustomAgriLogo size={22} variant="icon" />
               </div>
               <div style={{ minWidth: 0 }}>
-                <div style={{ fontSize: '0.92rem', fontWeight: 800, color: '#FFFFFF', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                <div style={{ fontSize: '0.92rem', fontWeight: 800, color: '#1D221B', display: 'flex', alignItems: 'center', gap: '6px' }}>
                   <span>Rakshak AI</span>
                   <span style={{
                     width: '7px',
                     height: '7px',
                     borderRadius: '50%',
-                    background: '#38A169',
+                    background: '#2F6B3E',
                     display: 'inline-block'
                   }} />
                 </div>
                 {!isMinimized && (
                   <div style={{
                     fontSize: '0.68rem',
-                    color: '#B7E4C7',
+                    color: '#4E544E',
+                    fontWeight: 600,
                     whiteSpace: 'nowrap',
                     overflow: 'hidden',
                     textOverflow: 'ellipsis'
@@ -435,7 +438,7 @@ export default function RakshakFabWidget() {
                   style={{
                     background: 'transparent',
                     border: 'none',
-                    color: 'rgba(255, 255, 255, 0.78)',
+                    color: '#254D31',
                     cursor: 'pointer',
                     padding: '6px',
                     borderRadius: '8px',
@@ -452,7 +455,7 @@ export default function RakshakFabWidget() {
                 style={{
                   background: 'transparent',
                   border: 'none',
-                  color: 'rgba(255, 255, 255, 0.78)',
+                  color: '#254D31',
                   cursor: 'pointer',
                   padding: '6px',
                   borderRadius: '8px',
@@ -472,7 +475,7 @@ export default function RakshakFabWidget() {
                 style={{
                   background: 'transparent',
                   border: 'none',
-                  color: 'rgba(255, 255, 255, 0.78)',
+                  color: '#254D31',
                   cursor: 'pointer',
                   padding: '6px',
                   borderRadius: '8px',
@@ -490,7 +493,7 @@ export default function RakshakFabWidget() {
               <div style={{
                 display: 'flex',
                 background: '#F3F7F5',
-                borderBottom: '1px solid rgba(36, 107, 67, 0.08)',
+                borderBottom: '1px solid rgba(24, 27, 24, 0.06)',
                 padding: '6px 10px',
                 gap: '6px',
                 alignItems: 'center',
@@ -505,7 +508,7 @@ export default function RakshakFabWidget() {
                     borderRadius: '9px',
                     border: 'none',
                     background: activeMode === 'chat' ? '#FFFFFF' : 'transparent',
-                    color: activeMode === 'chat' ? '#246B43' : '#4B5563',
+                    color: activeMode === 'chat' ? '#4B915C' : '#4B5563',
                     fontSize: '0.76rem',
                     fontWeight: 700,
                     cursor: 'pointer',
@@ -513,11 +516,11 @@ export default function RakshakFabWidget() {
                     alignItems: 'center',
                     justifyContent: 'center',
                     gap: '6px',
-                    boxShadow: activeMode === 'chat' ? '0 1px 4px rgba(36, 107, 67, 0.10)' : 'none',
+                    boxShadow: activeMode === 'chat' ? '0 1px 4px rgba(24, 27, 24, 0.09)' : 'none',
                     transition: 'all 0.15s ease'
                   }}
                 >
-                  <MessageSquare size={13} color={activeMode === 'chat' ? '#38A169' : '#6B7280'} />
+                  <MessageSquare size={13} color={activeMode === 'chat' ? '#4B915C' : '#6B7280'} />
                   <span>Chat Advisor</span>
                 </button>
                 <button
@@ -529,7 +532,7 @@ export default function RakshakFabWidget() {
                     borderRadius: '9px',
                     border: 'none',
                     background: activeMode === 'voice' ? '#FFFFFF' : 'transparent',
-                    color: activeMode === 'voice' ? '#246B43' : '#4B5563',
+                    color: activeMode === 'voice' ? '#4B915C' : '#4B5563',
                     fontSize: '0.76rem',
                     fontWeight: 700,
                     cursor: 'pointer',
@@ -537,11 +540,11 @@ export default function RakshakFabWidget() {
                     alignItems: 'center',
                     justifyContent: 'center',
                     gap: '6px',
-                    boxShadow: activeMode === 'voice' ? '0 1px 4px rgba(36, 107, 67, 0.10)' : 'none',
+                    boxShadow: activeMode === 'voice' ? '0 1px 4px rgba(24, 27, 24, 0.09)' : 'none',
                     transition: 'all 0.15s ease'
                   }}
                 >
-                  <Sparkles size={13} color={activeMode === 'voice' ? '#F59E0B' : '#6B7280'} />
+                  <Sparkles size={13} color={activeMode === 'voice' ? '#C98A1A' : '#6B7280'} />
                   <span>Voice Copilot</span>
                 </button>
               </div>
@@ -586,23 +589,23 @@ export default function RakshakFabWidget() {
                             width: '26px',
                             height: '26px',
                             borderRadius: '8px',
-                            background: isUser ? '#38A169' : '#246B43',
+                            background: isUser ? '#CBEAD1' : '#CBEAD1',
                             display: 'flex',
                             alignItems: 'center',
                             justifyContent: 'center',
                             flexShrink: 0,
                             marginTop: '2px'
                           }}>
-                            {isUser ? <User size={14} color="#FFFFFF" /> : <CustomAgriLogo size={15} variant="icon" />}
+                            {isUser ? <User size={14} color="#1D2B20" /> : <CustomAgriLogo size={15} variant="icon" />}
                           </div>
 
                           <div style={{
                             padding: '10px 13px',
                             borderRadius: isUser ? '14px 4px 14px 14px' : '4px 14px 14px 14px',
-                            background: isUser ? 'linear-gradient(135deg, #246B43 0%, #2E8B57 100%)' : '#FFFFFF',
-                            color: isUser ? '#FFFFFF' : '#1F2937',
-                            border: isUser ? 'none' : '1px solid rgba(36, 107, 67, 0.10)',
-                            boxShadow: '0 2px 8px rgba(36, 107, 67, 0.04)',
+                            background: isUser ? '#CBEAD1' : '#FFFFFF',
+                            color: isUser ? '#1D221B' : '#1F2937',
+                            border: isUser ? '1px solid #96CFA3' : '1px solid rgba(24, 27, 24, 0.09)',
+                            boxShadow: '0 2px 8px rgba(24, 27, 24, 0.03)',
                             fontSize: '0.82rem'
                           }}>
                             <AiMessageContent text={m.content} inverted={isUser} />
@@ -614,7 +617,7 @@ export default function RakshakFabWidget() {
                               alignItems: 'center',
                               gap: '8px'
                             }}>
-                              <span style={{ fontSize: '0.62rem', color: isUser ? '#B7E4C7' : '#9CA3AF' }}>
+                              <span style={{ fontSize: '0.62rem', color: isUser ? '#2F6B3E' : '#6B7280', fontWeight: isUser ? 600 : 400 }}>
                                 {m.timestamp}
                               </span>
                               {!isUser && (
@@ -624,11 +627,11 @@ export default function RakshakFabWidget() {
                                     onClick={() => handleCopyMessage(m.content, idx)}
                                     style={{
                                       background: '#F9FAFB',
-                                      border: '1px solid rgba(36, 107, 67, 0.10)',
+                                      border: '1px solid rgba(24, 27, 24, 0.09)',
                                       borderRadius: '999px',
                                       padding: '2px 7px',
                                       fontSize: '0.64rem',
-                                      color: copiedIdx === idx ? '#38A169' : '#6B7280',
+                                      color: copiedIdx === idx ? '#4B915C' : '#6B7280',
                                       cursor: 'pointer',
                                       display: 'inline-flex',
                                       alignItems: 'center',
@@ -643,12 +646,12 @@ export default function RakshakFabWidget() {
                                     type="button"
                                     onClick={() => handleSpeakMessage(m.content, idx)}
                                     style={{
-                                      background: speakingIdx === idx ? '#FEE2E2' : '#F2FAF4',
-                                      border: speakingIdx === idx ? '1px solid #FCA5A5' : '1px solid #B7E4C7',
+                                      background: speakingIdx === idx ? '#FEE2E2' : '#F6F8F1',
+                                      border: speakingIdx === idx ? '1px solid #FCA5A5' : '1px solid #C7DFC2',
                                       borderRadius: '999px',
                                       padding: '2px 7px',
                                       fontSize: '0.64rem',
-                                      color: speakingIdx === idx ? '#B91C1C' : '#237448',
+                                      color: speakingIdx === idx ? '#B91C1C' : '#4B915C',
                                       display: 'inline-flex',
                                       alignItems: 'center',
                                       gap: '3px',
@@ -669,11 +672,11 @@ export default function RakshakFabWidget() {
                                   <span
                                     key={sIdx}
                                     style={{
-                                      background: '#F2FAF4',
-                                      color: '#237448',
+                                      background: '#F6F8F1',
+                                      color: '#4B915C',
                                       padding: '2px 7px',
                                       borderRadius: '6px',
-                                      border: '1px solid #B7E4C7',
+                                      border: '1px solid #C7DFC2',
                                       fontSize: '0.64rem',
                                       fontWeight: 600
                                     }}
@@ -694,7 +697,7 @@ export default function RakshakFabWidget() {
                         padding: '10px 12px',
                         background: '#FFFFFF',
                         borderRadius: '14px',
-                        border: '1px solid rgba(36, 107, 67, 0.10)',
+                        border: '1px solid rgba(24, 27, 24, 0.09)',
                         maxWidth: '85%'
                       }}>
                         <WavyProgressLoader compact={true} text="Generating agronomic guidance..." />
@@ -745,7 +748,7 @@ export default function RakshakFabWidget() {
                     <div style={{
                       padding: '8px 12px',
                       background: '#FFFFFF',
-                      borderTop: '1px solid rgba(36, 107, 67, 0.06)',
+                      borderTop: '1px solid rgba(24, 27, 24, 0.04)',
                       display: 'flex',
                       gap: '6px',
                       overflowX: 'auto',
@@ -757,12 +760,12 @@ export default function RakshakFabWidget() {
                           type="button"
                           onClick={() => handleSendMessage(q)}
                           style={{
-                            background: '#F2FAF4',
-                            border: '1px solid #B7E4C7',
+                            background: '#F6F8F1',
+                            border: '1px solid #C7DFC2',
                             borderRadius: '999px',
                             padding: '4px 10px',
                             fontSize: '0.71rem',
-                            color: '#246B43',
+                            color: '#4B915C',
                             cursor: 'pointer',
                             fontWeight: 600,
                             flexShrink: 0
@@ -775,7 +778,7 @@ export default function RakshakFabWidget() {
                   )}
 
                   {/* Rounded Chat Input Bar */}
-                  <div style={{ padding: '10px 12px', background: '#FFFFFF', borderTop: '1px solid rgba(36, 107, 67, 0.08)' }}>
+                  <div style={{ padding: '10px 12px', background: '#FFFFFF', borderTop: '1px solid rgba(24, 27, 24, 0.06)' }}>
                     <form
                       onSubmit={(e) => { e.preventDefault(); handleSendMessage(); }}
                       style={{
@@ -783,7 +786,7 @@ export default function RakshakFabWidget() {
                         gap: '6px',
                         alignItems: 'center',
                         background: '#F9FAFB',
-                        border: isListening ? '1.5px solid #EF4444' : '1.5px solid rgba(36, 107, 67, 0.14)',
+                        border: isListening ? '1.5px solid #EF4444' : '1.5px solid rgba(24, 27, 24, 0.12)',
                         borderRadius: '14px',
                         padding: '4px 6px'
                       }}
@@ -797,8 +800,8 @@ export default function RakshakFabWidget() {
                           height: '32px',
                           borderRadius: '9px',
                           border: 'none',
-                          background: isListening ? '#FEE2E2' : '#F2FAF4',
-                          color: isListening ? '#DC2626' : '#246B43',
+                          background: isListening ? '#FEE2E2' : '#F6F8F1',
+                          color: isListening ? '#DC2626' : '#4B915C',
                           cursor: 'pointer',
                           display: 'flex',
                           alignItems: 'center',
@@ -806,7 +809,7 @@ export default function RakshakFabWidget() {
                           flexShrink: 0
                         }}
                       >
-                        {isListening ? <MicOff size={15} /> : <Mic size={15} color="#38A169" />}
+                        {isListening ? <MicOff size={15} /> : <Mic size={15} color="#4B915C" />}
                       </button>
 
                       <input
@@ -819,7 +822,7 @@ export default function RakshakFabWidget() {
                           padding: '6px 4px',
                           border: 'none',
                           fontSize: '0.82rem',
-                          color: '#246B43',
+                          color: '#4B915C',
                           outline: 'none',
                           background: 'transparent'
                         }}
@@ -831,8 +834,8 @@ export default function RakshakFabWidget() {
                         style={{
                           width: '32px',
                           height: '32px',
-                          background: input.trim() && !loading ? '#246B43' : '#D1D5DB',
-                          color: '#FFFFFF',
+                          background: input.trim() && !loading ? '#CBEAD1' : '#D1D5DB',
+                          color: '#1D2B20',
                           border: 'none',
                           borderRadius: '9px',
                           cursor: input.trim() && !loading ? 'pointer' : 'not-allowed',

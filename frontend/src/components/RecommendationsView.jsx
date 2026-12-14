@@ -168,40 +168,40 @@ export default function RecommendationsView({ onNavigate }) {
               gap: '14px',
               marginTop: '18px'
             }}>
-              <div style={{ background: '#ffffff', borderRadius: '12px', padding: '14px', border: '1px solid rgba(36, 107, 67, 0.12)' }}>
+              <div style={{ background: '#ffffff', borderRadius: '12px', padding: '14px', border: '1px solid rgba(24, 27, 24, 0.10)' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px' }}>
                   <ShieldCheck size={18} color="#EF4444" />
-                  <strong style={{ fontSize: '0.88rem', color: '#246B43' }}>Pause Fertilizer & Urea Spray</strong>
+                  <strong style={{ fontSize: '0.88rem', color: '#4B915C' }}>Pause Fertilizer & Urea Spray</strong>
                 </div>
                 <p style={{ fontSize: '0.82rem', color: '#374151', margin: 0, lineHeight: 1.45 }}>
                   Halt any planned broadcast of urea or top-dressing fertilizers. High rainfall will cause chemical run-off and root leaching.
                 </p>
               </div>
 
-              <div style={{ background: '#ffffff', borderRadius: '12px', padding: '14px', border: '1px solid rgba(36, 107, 67, 0.12)' }}>
+              <div style={{ background: '#ffffff', borderRadius: '12px', padding: '14px', border: '1px solid rgba(24, 27, 24, 0.10)' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px' }}>
                   <Droplets size={18} color="#EF4444" />
-                  <strong style={{ fontSize: '0.88rem', color: '#246B43' }}>Clear Drainage & Furrows</strong>
+                  <strong style={{ fontSize: '0.88rem', color: '#4B915C' }}>Clear Drainage & Furrows</strong>
                 </div>
                 <p style={{ fontSize: '0.82rem', color: '#374151', margin: 0, lineHeight: 1.45 }}>
                   Inspect plot drainage trenches immediately. Ensure field discharge gates are unblocked to prevent standing water in low-lying plots.
                 </p>
               </div>
 
-              <div style={{ background: '#ffffff', borderRadius: '12px', padding: '14px', border: '1px solid rgba(36, 107, 67, 0.12)' }}>
+              <div style={{ background: '#ffffff', borderRadius: '12px', padding: '14px', border: '1px solid rgba(24, 27, 24, 0.10)' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px' }}>
                   <Sprout size={18} color="#EF4444" />
-                  <strong style={{ fontSize: '0.88rem', color: '#246B43' }}>Tomato Trellising & Early Picking</strong>
+                  <strong style={{ fontSize: '0.88rem', color: '#4B915C' }}>Tomato Trellising & Early Picking</strong>
                 </div>
                 <p style={{ fontSize: '0.82rem', color: '#374151', margin: 0, lineHeight: 1.45 }}>
                   Support tomato plants with bamboo staking. Harvest all mature-green and pink-ripe tomatoes 24 hours prior to downpour.
                 </p>
               </div>
 
-              <div style={{ background: '#ffffff', borderRadius: '12px', padding: '14px', border: '1px solid rgba(36, 107, 67, 0.12)' }}>
+              <div style={{ background: '#ffffff', borderRadius: '12px', padding: '14px', border: '1px solid rgba(24, 27, 24, 0.10)' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px' }}>
                   <AlertTriangle size={18} color="#EF4444" />
-                  <strong style={{ fontSize: '0.88rem', color: '#246B43' }}>Post-Rain Fungal Defense</strong>
+                  <strong style={{ fontSize: '0.88rem', color: '#4B915C' }}>Post-Rain Fungal Defense</strong>
                 </div>
                 <p style={{ fontSize: '0.82rem', color: '#374151', margin: 0, lineHeight: 1.45 }}>
                   High humidity (85%+) following rainfall creates yellow rust conditions in wheat. Keep prophylactic copper oxychloride ready.
@@ -298,10 +298,10 @@ export default function RecommendationsView({ onNavigate }) {
             <div style={{ background: '#f8faf9', padding: '10px 12px', borderRadius: '8px', borderLeft: '3px solid var(--forest-800)' }}>
               <strong>Irrigation Window:</strong> Turn off borewell pump. The 19.4 mm rainfall on Day 4 fulfills 100% of moisture needs for the next 9 days.
             </div>
-            <div style={{ background: '#f8faf9', padding: '10px 12px', borderRadius: '8px', borderLeft: '3px solid #f59e0b' }}>
+            <div style={{ background: '#f8faf9', padding: '10px 12px', borderRadius: '8px', borderLeft: '3px solid #C98A1A' }}>
               <strong>Lodging Prevention:</strong> Do not irrigate before windy rainstorms to prevent stem breakage (lodging).
             </div>
-            <div style={{ background: '#f8faf9', padding: '10px 12px', borderRadius: '8px', borderLeft: '3px solid #38A169' }}>
+            <div style={{ background: '#f8faf9', padding: '10px 12px', borderRadius: '8px', borderLeft: '3px solid #CBEAD1' }}>
               <strong>Post-Rain Spray:</strong> Apply Propiconazole 25% EC (1ml/L) on Day 6 if yellow rust pustules are noticed on lower leaves.
             </div>
           </div>
@@ -319,7 +319,7 @@ export default function RecommendationsView({ onNavigate }) {
                 <span style={{ fontSize: '0.74rem', color: 'var(--text-secondary)' }}>Fruiting Stage • 2.0 Acres</span>
               </div>
             </div>
-            <span style={{ background: '#fef3c7', color: '#92400e', fontSize: '0.72rem', fontWeight: 800, padding: '2px 8px', borderRadius: '999px' }}>
+            <span style={{ background: '#FDF5DF', color: '#92400e', fontSize: '0.72rem', fontWeight: 800, padding: '2px 8px', borderRadius: '999px' }}>
               High Vulnerability
             </span>
           </div>
@@ -328,10 +328,10 @@ export default function RecommendationsView({ onNavigate }) {
             <div style={{ background: '#f8faf9', padding: '10px 12px', borderRadius: '8px', borderLeft: '3px solid #dc2626' }}>
               <strong>Fruit Cracking Risk:</strong> Sudden surge in soil moisture after dry period causes fruit split. Ensure raised beds have ditch pathways.
             </div>
-            <div style={{ background: '#f8faf9', padding: '10px 12px', borderRadius: '8px', borderLeft: '3px solid #f59e0b' }}>
+            <div style={{ background: '#f8faf9', padding: '10px 12px', borderRadius: '8px', borderLeft: '3px solid #C98A1A' }}>
               <strong>Blight Prevention:</strong> Spray copper hydroxide prior to Day 3 evening to build an organic shield against early and late blight.
             </div>
-            <div style={{ background: '#f8faf9', padding: '10px 12px', borderRadius: '8px', borderLeft: '3px solid #38A169' }}>
+            <div style={{ background: '#f8faf9', padding: '10px 12px', borderRadius: '8px', borderLeft: '3px solid #CBEAD1' }}>
               <strong>Immediate Harvest:</strong> Pick ready crates today and list on Agriwise Marketplace for wholesale buyers before rains disrupt roads.
             </div>
           </div>
@@ -340,10 +340,11 @@ export default function RecommendationsView({ onNavigate }) {
 
       {/* Bottom Navigation & Call to Actions */}
       <div style={{
-        background: 'linear-gradient(135deg, #246B43 0%, #2E8B57 100%)',
-        borderRadius: '20px',
-        padding: '24px 30px',
-        color: '#ffffff',
+        background: '#EAF6EC',
+        border: '1px solid #B5DFBE',
+        borderRadius: '14px',
+        padding: '22px 26px',
+        color: '#1D2B20',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'space-between',
@@ -351,10 +352,10 @@ export default function RecommendationsView({ onNavigate }) {
         gap: '16px'
       }}>
         <div>
-          <h4 style={{ fontSize: '1.25rem', fontFamily: "'Fraunces', serif", margin: '0 0 6px', color: '#ffffff' }}>
+          <h4 style={{ fontSize: '1.2rem', fontFamily: "'Fraunces', serif", margin: '0 0 6px', color: '#1D221B' }}>
             List Harvest Batches Before Rains
           </h4>
-          <p style={{ fontSize: '0.84rem', color: '#DDF3E4', margin: 0, maxWidth: '580px' }}>
+          <p style={{ fontSize: '0.84rem', color: '#3E5242', margin: 0, maxWidth: '580px' }}>
             Protect your revenue. Move mature produce into verified buyer contracts before downpours affect Mandi logistics.
           </p>
         </div>
@@ -364,7 +365,7 @@ export default function RecommendationsView({ onNavigate }) {
             type="button"
             className="btn-primary"
             onClick={() => onNavigate('create-product')}
-            style={{ background: '#38A169', color: '#ffffff', border: 'none' }}
+            style={{ background: '#CBEAD1', color: '#1D2B20', border: '1px solid #8FD19E' }}
           >
             Create a Product Listing <ArrowRight size={16} />
           </button>
@@ -372,7 +373,7 @@ export default function RecommendationsView({ onNavigate }) {
             type="button"
             className="btn-secondary"
             onClick={() => onNavigate('weather')}
-            style={{ background: 'rgba(255,255,255,0.15)', color: '#ffffff', borderColor: 'rgba(255,255,255,0.3)' }}
+            style={{ background: '#FFFFFF', color: '#1D221B', borderColor: '#B5DFBE' }}
           >
             View Weather Radar
           </button>

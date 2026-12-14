@@ -60,22 +60,22 @@ export function ToastProvider({ children }) {
                 alignItems: 'center',
                 gap: '12px',
                 padding: '12px 18px',
-                background: '#246B43',
-                color: '#F2FAF4',
+                background: isError ? '#FEF2F2' : isWarning ? '#FFFBEB' : '#EAF6EC',
+                color: isError ? '#991B1B' : isWarning ? '#92400E' : '#1D2B20',
                 borderRadius: '14px',
-                boxShadow: '0 12px 36px rgba(36, 107, 67, 0.35), 0 2px 8px rgba(0, 0, 0, 0.1)',
+                boxShadow: '0 10px 28px rgba(29, 43, 32, 0.14), 0 2px 6px rgba(0, 0, 0, 0.06)',
                 border: `1px solid ${
-                  isSuccess ? '#38A169' : isWarning ? '#f59e0b' : isError ? '#ef4444' : 'rgba(255, 255, 255, 0.18)'
+                  isSuccess ? '#96CFA3' : isWarning ? '#E9C46A' : isError ? '#FCA5A5' : '#C6E3CB'
                 }`,
                 backdropFilter: 'blur(10px)'
               }}
             >
               {/* Type Accent Icon */}
               <div style={{ flexShrink: 0, display: 'flex', alignItems: 'center' }}>
-                {isSuccess && <CheckCircle2 size={19} color="#F59E0B" />}
-                {isWarning && <AlertTriangle size={19} color="#fbbf24" />}
-                {isError && <AlertCircle size={19} color="#f87171" />}
-                {!isSuccess && !isWarning && !isError && <Info size={19} color="#60a5fa" />}
+                {isSuccess && <CheckCircle2 size={19} color="#2F6B3E" />}
+                {isWarning && <AlertTriangle size={19} color="#B45309" />}
+                {isError && <AlertCircle size={19} color="#DC2626" />}
+                {!isSuccess && !isWarning && !isError && <Info size={19} color="#1E6B99" />}
               </div>
 
               {/* Message */}
@@ -84,7 +84,7 @@ export function ToastProvider({ children }) {
                 fontSize: '0.86rem',
                 fontWeight: 600,
                 lineHeight: 1.35,
-                color: '#F2FAF4'
+                color: isError ? '#991B1B' : isWarning ? '#92400E' : '#1D2B20'
               }}>
                 {toast.message}
               </div>
@@ -96,7 +96,7 @@ export function ToastProvider({ children }) {
                 style={{
                   background: 'transparent',
                   border: 'none',
-                  color: 'rgba(255, 255, 255, 0.6)',
+                  color: '#4E544E',
                   cursor: 'pointer',
                   padding: '2px',
                   display: 'flex',
@@ -104,8 +104,8 @@ export function ToastProvider({ children }) {
                   borderRadius: '6px',
                   transition: 'color 0.15s ease'
                 }}
-                onMouseEnter={(e) => { e.currentTarget.style.color = '#ffffff'; }}
-                onMouseLeave={(e) => { e.currentTarget.style.color = 'rgba(255, 255, 255, 0.6)'; }}
+                onMouseEnter={(e) => { e.currentTarget.style.color = '#1D221B'; }}
+                onMouseLeave={(e) => { e.currentTarget.style.color = '#4E544E'; }}
               >
                 <X size={15} />
               </button>

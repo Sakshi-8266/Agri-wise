@@ -16,19 +16,19 @@ const AGRONOMY_TIPS = [
     category: 'ICAR Agronomy',
     title: 'Soil Nutrient Optimization',
     quote: '"Soil testing before sowing saves up to 25% on chemical N-P-K fertilizer and preserves soil microbes."',
-    color: '#38A169'
+    color: '#4B915C'
   },
   {
     category: 'Crop Protection',
     title: 'Biocontrol Inoculation',
     quote: '"Apply Trichoderma viride or Pseudomonas in evening hours to prevent sunlight degradation of beneficial spores."',
-    color: '#246B43'
+    color: '#4B915C'
   },
   {
     category: 'Mandi Intelligence',
     title: 'Holding & Modal Realization',
     quote: '"Mandi modal prices typically peak on Wednesdays and Thursdays when inter-state processors consolidate orders."',
-    color: '#F59E0B'
+    color: '#C98A1A'
   },
   {
     category: 'Water Conservation',
@@ -198,7 +198,7 @@ export default function AuthModal({ isOpen, onClose, onLoginSuccess, onRoleSwitc
       {/* 1. TOP HEADER BAR */}
       <header style={{
         background: '#ffffff',
-        borderBottom: '1px solid rgba(36, 107, 67, 0.10)',
+        borderBottom: '1px solid rgba(24, 27, 24, 0.09)',
         padding: '14px 28px',
         display: 'flex',
         alignItems: 'center',
@@ -215,26 +215,26 @@ export default function AuthModal({ isOpen, onClose, onLoginSuccess, onRoleSwitc
             alignItems: 'center',
             gap: '8px',
             background: '#ffffff',
-            border: '1.5px solid rgba(36, 107, 67, 0.16)',
+            border: '1.5px solid rgba(45, 106, 62, 0.16)',
             borderRadius: '999px',
             padding: '8px 18px',
             fontSize: '0.84rem',
             fontWeight: 700,
-            color: '#246B43',
+            color: '#4B915C',
             cursor: 'pointer',
             transition: 'all 0.2s ease',
-            boxShadow: '0 2px 6px rgba(36, 107, 67, 0.04)'
+            boxShadow: '0 2px 6px rgba(24, 27, 24, 0.03)'
           }}
           onMouseOver={e => {
-            e.currentTarget.style.borderColor = '#38A169';
-            e.currentTarget.style.background = '#F2FAF4';
+            e.currentTarget.style.borderColor = '#6EC081';
+            e.currentTarget.style.background = '#F6F8F1';
           }}
           onMouseOut={e => {
-            e.currentTarget.style.borderColor = 'rgba(36, 107, 67, 0.16)';
+            e.currentTarget.style.borderColor = 'rgba(45, 106, 62, 0.16)';
             e.currentTarget.style.background = '#ffffff';
           }}
         >
-          <ArrowLeft size={16} color="#246B43" />
+          <ArrowLeft size={16} color="#4B915C" />
           <span>Back to Public Portal</span>
         </button>
 
@@ -244,15 +244,15 @@ export default function AuthModal({ isOpen, onClose, onLoginSuccess, onRoleSwitc
             width: '32px',
             height: '32px',
             borderRadius: '8px',
-            background: '#246B43',
+            background: '#CBEAD1',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center'
           }}>
-            <Sprout size={18} color="#38A169" />
+            <Sprout size={18} color="#254D31" />
           </div>
           <div style={{ display: 'flex', alignItems: 'baseline', gap: '8px' }}>
-            <span style={{ fontSize: '1.25rem', fontWeight: 900, color: '#246B43', letterSpacing: '-0.02em' }}>
+            <span style={{ fontSize: '1.25rem', fontWeight: 900, color: '#1D221B', letterSpacing: '-0.02em' }}>
               agriwise
             </span>
             <span style={{ fontSize: '0.78rem', fontWeight: 800, color: '#6B7280', letterSpacing: '0.12em', textTransform: 'uppercase' }}>
@@ -267,9 +267,9 @@ export default function AuthModal({ isOpen, onClose, onLoginSuccess, onRoleSwitc
           <button
             onClick={onClose}
             style={{
-              background: '#F2FAF4',
+              background: '#F6F8F1',
               border: 'none',
-              color: '#246B43',
+              color: '#4B915C',
               cursor: 'pointer',
               width: '34px',
               height: '34px',
@@ -304,36 +304,36 @@ export default function AuthModal({ isOpen, onClose, onLoginSuccess, onRoleSwitc
           <div style={{
             background: '#ffffff',
             borderRadius: '24px',
-            border: '1.5px solid rgba(36, 107, 67, 0.12)',
+            border: '1.5px solid rgba(24, 27, 24, 0.10)',
             padding: '32px 24px',
             textAlign: 'center',
-            boxShadow: '0 12px 32px rgba(36, 107, 67, 0.05)',
+            boxShadow: '0 12px 32px rgba(24, 27, 24, 0.04)',
             position: 'relative'
           }}>
             {/* Mascot Vector SVG */}
             <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '16px' }}>
               <svg width="170" height="170" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
                 {/* Concentric ambient rings */}
-                <circle cx="90" cy="90" r="86" stroke="#B7E4C7" strokeWidth="1.5" strokeDasharray="4 4" opacity="0.8" />
-                <circle cx="90" cy="90" r="76" fill="#F2FAF4" />
-                <circle cx="90" cy="90" r="66" fill="#DDF3E4" opacity="0.5" />
+                <circle cx="90" cy="90" r="86" stroke="#C7DFC2" strokeWidth="1.5" strokeDasharray="4 4" opacity="0.8" />
+                <circle cx="90" cy="90" r="76" fill="#F6F8F1" />
+                <circle cx="90" cy="90" r="66" fill="#E6EFE2" opacity="0.5" />
                 
                 {/* Floating leaves */}
                 <g transform="translate(24, 40) rotate(-15)">
                   <circle cx="8" cy="8" r="10" fill="#ffffff" />
-                  <path d="M 5 11 C 5 7 8 5 11 5 C 11 9 8 11 5 11 Z" fill="#38A169" />
+                  <path d="M 5 11 C 5 7 8 5 11 5 C 11 9 8 11 5 11 Z" fill="#6EC081" />
                 </g>
                 <g transform="translate(142, 38) rotate(15)">
                   <circle cx="8" cy="8" r="10" fill="#ffffff" />
-                  <path d="M 5 11 C 5 7 8 5 11 5 C 11 9 8 11 5 11 Z" fill="#38A169" />
+                  <path d="M 5 11 C 5 7 8 5 11 5 C 11 9 8 11 5 11 Z" fill="#6EC081" />
                 </g>
 
                 {/* Body / Field Vest */}
-                <path d="M 52 144 C 52 118 70 114 90 114 C 110 114 128 118 128 144 Z" fill="#246B43" />
+                <path d="M 52 144 C 52 118 70 114 90 114 C 110 114 128 118 128 144 Z" fill="#6EC081" />
                 {/* White Shirt Collar */}
                 <path d="M 76 114 L 90 134 L 104 114 Z" fill="#ffffff" />
                 {/* Badge on vest */}
-                <circle cx="114" cy="130" r="4.5" fill="#38A169" />
+                <circle cx="114" cy="130" r="4.5" fill="#6EC081" />
 
                 {/* Neck */}
                 <rect x="83" y="102" width="14" height="16" rx="4" fill="#FBD5B5" />
@@ -360,18 +360,18 @@ export default function AuthModal({ isOpen, onClose, onLoginSuccess, onRoleSwitc
                 <circle cx="74" cy="85" r="4" fill="#FCA5A5" opacity="0.6" />
                 <circle cx="106" cy="85" r="4" fill="#FCA5A5" opacity="0.6" />
 
-                {/* Cap / Turban in Warm Amber (#F59E0B) */}
-                <path d="M 64 70 C 64 50 74 42 90 42 C 106 42 116 50 116 70 Z" fill="#F59E0B" />
+                {/* Cap / Turban in Warm Amber (#C98A1A) */}
+                <path d="M 64 70 C 64 50 74 42 90 42 C 106 42 116 50 116 70 Z" fill="#C98A1A" />
                 <ellipse cx="90" cy="68" rx="27" ry="6" fill="#D97706" />
                 {/* Cap Emblem */}
                 <circle cx="90" cy="54" r="5" fill="#ffffff" />
-                <path d="M 88 56 C 88 53 90 52 92 52 C 92 55 90 56 88 56 Z" fill="#246B43" />
+                <path d="M 88 56 C 88 53 90 52 92 52 C 92 55 90 56 88 56 Z" fill="#6EC081" />
 
                 {/* Headset with mic boom */}
-                <path d="M 62 76 C 60 76 58 78 58 82 C 58 86 60 88 62 88" stroke="#246B43" strokeWidth="3" strokeLinecap="round" fill="none" />
-                <path d="M 64 74 Q 90 40 116 74" stroke="#246B43" strokeWidth="2.5" strokeLinecap="round" fill="none" opacity="0.4" />
-                <path d="M 62 84 Q 68 98 80 96" stroke="#246B43" strokeWidth="2.5" strokeLinecap="round" fill="none" />
-                <circle cx="81" cy="96" r="3.5" fill="#38A169" />
+                <path d="M 62 76 C 60 76 58 78 58 82 C 58 86 60 88 62 88" stroke="#6EC081" strokeWidth="3" strokeLinecap="round" fill="none" />
+                <path d="M 64 74 Q 90 40 116 74" stroke="#6EC081" strokeWidth="2.5" strokeLinecap="round" fill="none" opacity="0.4" />
+                <path d="M 62 84 Q 68 98 80 96" stroke="#6EC081" strokeWidth="2.5" strokeLinecap="round" fill="none" />
+                <circle cx="81" cy="96" r="3.5" fill="#6EC081" />
               </svg>
             </div>
 
@@ -380,21 +380,21 @@ export default function AuthModal({ isOpen, onClose, onLoginSuccess, onRoleSwitc
               display: 'inline-flex',
               alignItems: 'center',
               gap: '8px',
-              background: '#246B43',
-              color: '#ffffff',
+              background: '#CBEAD1',
+              color: '#1D2B20',
               padding: '6px 14px',
               borderRadius: '999px',
-              boxShadow: '0 4px 12px rgba(36, 107, 67, 0.20)'
+              boxShadow: '0 4px 12px rgba(45, 106, 62, 0.20)'
             }}>
-              <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#38A169', boxShadow: '0 0 8px #38A169' }}></span>
+              <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#CBEAD1', boxShadow: '0 0 8px #CBEAD1' }}></span>
               <span style={{ fontSize: '0.82rem', fontWeight: 700 }}>
                 Kisan Mitra (किसान मित्र)
               </span>
               <span style={{
                 fontSize: '0.66rem',
                 fontWeight: 800,
-                background: '#38A169',
-                color: '#246B43',
+                background: '#CBEAD1',
+                color: '#4B915C',
                 padding: '2px 6px',
                 borderRadius: '4px',
                 letterSpacing: '0.06em'
@@ -410,26 +410,26 @@ export default function AuthModal({ isOpen, onClose, onLoginSuccess, onRoleSwitc
             style={{
               background: '#ffffff',
               borderRadius: '20px',
-              border: '1.5px solid rgba(36, 107, 67, 0.12)',
+              border: '1.5px solid rgba(24, 27, 24, 0.10)',
               padding: '22px 24px',
-              boxShadow: '0 8px 24px rgba(36, 107, 67, 0.04)',
+              boxShadow: '0 8px 24px rgba(24, 27, 24, 0.03)',
               cursor: 'pointer',
               transition: 'all 0.2s ease',
               position: 'relative'
             }}
-            onMouseOver={e => e.currentTarget.style.borderColor = '#38A169'}
-            onMouseOut={e => e.currentTarget.style.borderColor = 'rgba(36, 107, 67, 0.12)'}
+            onMouseOver={e => e.currentTarget.style.borderColor = '#6EC081'}
+            onMouseOut={e => e.currentTarget.style.borderColor = 'rgba(24, 27, 24, 0.10)'}
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
-              <div style={{ fontSize: '0.94rem', fontWeight: 800, color: '#246B43' }}>
+              <div style={{ fontSize: '0.94rem', fontWeight: 800, color: '#4B915C' }}>
                 {currentTip.title}
               </div>
               <span style={{
                 fontSize: '0.70rem',
                 fontWeight: 700,
-                background: '#F2FAF4',
-                color: '#246B43',
-                border: '1px solid rgba(56, 161, 105, 0.2)',
+                background: '#F6F8F1',
+                color: '#4B915C',
+                border: '1px solid rgba(72, 142, 86, 0.2)',
                 padding: '3px 8px',
                 borderRadius: '999px'
               }}>
@@ -459,7 +459,7 @@ export default function AuthModal({ isOpen, onClose, onLoginSuccess, onRoleSwitc
                       width: i === tipIndex ? '16px' : '6px',
                       height: '6px',
                       borderRadius: '3px',
-                      background: i === tipIndex ? '#38A169' : '#D1D5DB',
+                      background: i === tipIndex ? '#CBEAD1' : '#D1D5DB',
                       transition: 'all 0.2s ease'
                     }} 
                   />
@@ -477,13 +477,13 @@ export default function AuthModal({ isOpen, onClose, onLoginSuccess, onRoleSwitc
             <div style={{
               background: '#ffffff',
               borderRadius: '16px',
-              border: '1.5px solid rgba(36, 107, 67, 0.12)',
+              border: '1.5px solid rgba(24, 27, 24, 0.10)',
               padding: '16px',
-              boxShadow: '0 4px 14px rgba(36, 107, 67, 0.04)'
+              boxShadow: '0 4px 14px rgba(24, 27, 24, 0.03)'
             }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px' }}>
-                <ShieldCheck size={18} color="#38A169" />
-                <span style={{ fontSize: '0.84rem', fontWeight: 800, color: '#246B43' }}>
+                <ShieldCheck size={18} color="#4B915C" />
+                <span style={{ fontSize: '0.84rem', fontWeight: 800, color: '#4B915C' }}>
                   ICAR Validated
                 </span>
               </div>
@@ -495,13 +495,13 @@ export default function AuthModal({ isOpen, onClose, onLoginSuccess, onRoleSwitc
             <div style={{
               background: '#ffffff',
               borderRadius: '16px',
-              border: '1.5px solid rgba(36, 107, 67, 0.12)',
+              border: '1.5px solid rgba(24, 27, 24, 0.10)',
               padding: '16px',
-              boxShadow: '0 4px 14px rgba(36, 107, 67, 0.04)'
+              boxShadow: '0 4px 14px rgba(24, 27, 24, 0.03)'
             }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px' }}>
-                <Sprout size={18} color="#38A169" />
-                <span style={{ fontSize: '0.84rem', fontWeight: 800, color: '#246B43' }}>
+                <Sprout size={18} color="#4B915C" />
+                <span style={{ fontSize: '0.84rem', fontWeight: 800, color: '#4B915C' }}>
                   Kisan Stack
                 </span>
               </div>
@@ -516,9 +516,9 @@ export default function AuthModal({ isOpen, onClose, onLoginSuccess, onRoleSwitc
         <div style={{
           background: '#ffffff',
           borderRadius: '24px',
-          border: '1.5px solid rgba(36, 107, 67, 0.12)',
+          border: '1.5px solid rgba(24, 27, 24, 0.10)',
           padding: '36px',
-          boxShadow: '0 16px 40px rgba(36, 107, 67, 0.08)'
+          boxShadow: '0 16px 40px rgba(24, 27, 24, 0.06)'
         }}>
           
           {/* Top Auth Mode Tabs: Sign In to Field Desk | Multi-Step Register */}
@@ -538,7 +538,7 @@ export default function AuthModal({ isOpen, onClose, onLoginSuccess, onRoleSwitc
                 borderRadius: '10px',
                 border: 'none',
                 background: authMode === 'signin' ? '#ffffff' : 'transparent',
-                color: authMode === 'signin' ? '#246B43' : '#4B5563',
+                color: authMode === 'signin' ? '#4B915C' : '#4B5563',
                 fontWeight: authMode === 'signin' ? 800 : 600,
                 fontSize: '0.88rem',
                 cursor: 'pointer',
@@ -558,7 +558,7 @@ export default function AuthModal({ isOpen, onClose, onLoginSuccess, onRoleSwitc
                 borderRadius: '10px',
                 border: 'none',
                 background: authMode === 'register' ? '#ffffff' : 'transparent',
-                color: authMode === 'register' ? '#246B43' : '#4B5563',
+                color: authMode === 'register' ? '#4B915C' : '#4B5563',
                 fontWeight: authMode === 'register' ? 800 : 600,
                 fontSize: '0.88rem',
                 cursor: 'pointer',
@@ -589,12 +589,12 @@ export default function AuthModal({ isOpen, onClose, onLoginSuccess, onRoleSwitc
                   fontSize: '0.78rem',
                   fontWeight: 700,
                   cursor: 'pointer',
-                  border: loginMethod === 'otp' ? '1.5px solid #246B43' : '1px solid #E5E7EB',
-                  background: loginMethod === 'otp' ? '#F2FAF4' : '#ffffff',
-                  color: loginMethod === 'otp' ? '#246B43' : '#6B7280'
+                  border: loginMethod === 'otp' ? '1.5px solid #6EC081' : '1px solid #E5E7EB',
+                  background: loginMethod === 'otp' ? '#F6F8F1' : '#ffffff',
+                  color: loginMethod === 'otp' ? '#4B915C' : '#6B7280'
                 }}
               >
-                <Mail size={13} color={loginMethod === 'otp' ? '#38A169' : '#6B7280'} />
+                <Mail size={13} color={loginMethod === 'otp' ? '#4B915C' : '#6B7280'} />
                 <span>External Email OTP (SendGrid)</span>
               </button>
 
@@ -610,12 +610,12 @@ export default function AuthModal({ isOpen, onClose, onLoginSuccess, onRoleSwitc
                   fontSize: '0.78rem',
                   fontWeight: 700,
                   cursor: 'pointer',
-                  border: loginMethod === 'password' ? '1.5px solid #246B43' : '1px solid #E5E7EB',
-                  background: loginMethod === 'password' ? '#F2FAF4' : '#ffffff',
-                  color: loginMethod === 'password' ? '#246B43' : '#6B7280'
+                  border: loginMethod === 'password' ? '1.5px solid #6EC081' : '1px solid #E5E7EB',
+                  background: loginMethod === 'password' ? '#F6F8F1' : '#ffffff',
+                  color: loginMethod === 'password' ? '#4B915C' : '#6B7280'
                 }}
               >
-                <KeyRound size={13} color={loginMethod === 'password' ? '#38A169' : '#6B7280'} />
+                <KeyRound size={13} color={loginMethod === 'password' ? '#4B915C' : '#6B7280'} />
                 <span>Password Login</span>
               </button>
             </div>
@@ -642,9 +642,9 @@ export default function AuthModal({ isOpen, onClose, onLoginSuccess, onRoleSwitc
 
           {authSuccess && (
             <div style={{
-              background: '#F2FAF4',
-              border: '1px solid #B7E4C7',
-              color: '#246B43',
+              background: '#F6F8F1',
+              border: '1px solid #C7DFC2',
+              color: '#4B915C',
               padding: '12px 16px',
               borderRadius: '12px',
               fontSize: '0.82rem',
@@ -653,7 +653,7 @@ export default function AuthModal({ isOpen, onClose, onLoginSuccess, onRoleSwitc
               alignItems: 'center',
               gap: '10px'
             }}>
-              <CheckCircle2 size={16} color="#38A169" style={{ flexShrink: 0 }} />
+              <CheckCircle2 size={16} color="#4B915C" style={{ flexShrink: 0 }} />
               <span>{authSuccess}</span>
             </div>
           )}
@@ -662,7 +662,7 @@ export default function AuthModal({ isOpen, onClose, onLoginSuccess, onRoleSwitc
           {authMode === 'signin' && loginMethod === 'password' && (
             <form onSubmit={handleAuthSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
               <div>
-                <label style={{ fontSize: '0.82rem', fontWeight: 700, color: '#246B43', display: 'block', marginBottom: '6px' }}>
+                <label style={{ fontSize: '0.82rem', fontWeight: 700, color: '#4B915C', display: 'block', marginBottom: '6px' }}>
                   Email Address
                 </label>
                 <div style={{ position: 'relative' }}>
@@ -677,7 +677,7 @@ export default function AuthModal({ isOpen, onClose, onLoginSuccess, onRoleSwitc
                       width: '100%',
                       padding: '12px 14px 12px 40px',
                       borderRadius: '12px',
-                      border: '1.5px solid rgba(36, 107, 67, 0.16)',
+                      border: '1.5px solid rgba(45, 106, 62, 0.16)',
                       fontSize: '0.92rem',
                       background: '#ffffff'
                     }}
@@ -687,7 +687,7 @@ export default function AuthModal({ isOpen, onClose, onLoginSuccess, onRoleSwitc
               </div>
 
               <div>
-                <label style={{ fontSize: '0.82rem', fontWeight: 700, color: '#246B43', display: 'block', marginBottom: '6px' }}>
+                <label style={{ fontSize: '0.82rem', fontWeight: 700, color: '#4B915C', display: 'block', marginBottom: '6px' }}>
                   Password
                 </label>
                 <div style={{ position: 'relative' }}>
@@ -702,7 +702,7 @@ export default function AuthModal({ isOpen, onClose, onLoginSuccess, onRoleSwitc
                       width: '100%',
                       padding: '12px 42px 12px 40px',
                       borderRadius: '12px',
-                      border: '1.5px solid rgba(36, 107, 67, 0.16)',
+                      border: '1.5px solid rgba(45, 106, 62, 0.16)',
                       fontSize: '0.92rem',
                       background: '#ffffff'
                     }}
@@ -736,12 +736,12 @@ export default function AuthModal({ isOpen, onClose, onLoginSuccess, onRoleSwitc
                   justifyContent: 'center',
                   padding: '14px',
                   borderRadius: '12px',
-                  background: '#246B43',
-                  color: '#ffffff',
+                  background: '#CBEAD1',
+                  color: '#1D2B20',
                   fontSize: '0.98rem',
                   fontWeight: 800,
                   marginTop: '4px',
-                  boxShadow: '0 8px 20px rgba(36, 107, 67, 0.22)',
+                  boxShadow: '0 8px 20px rgba(45, 106, 62, 0.22)',
                   display: 'flex',
                   alignItems: 'center',
                   gap: '8px',
@@ -760,7 +760,7 @@ export default function AuthModal({ isOpen, onClose, onLoginSuccess, onRoleSwitc
               {!otpSent ? (
                 <form onSubmit={handleSendOtp} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
                   <div>
-                    <label style={{ fontSize: '0.82rem', fontWeight: 700, color: '#246B43', display: 'block', marginBottom: '6px' }}>
+                    <label style={{ fontSize: '0.82rem', fontWeight: 700, color: '#4B915C', display: 'block', marginBottom: '6px' }}>
                       Registered Email Address
                     </label>
                     <div style={{ position: 'relative' }}>
@@ -775,7 +775,7 @@ export default function AuthModal({ isOpen, onClose, onLoginSuccess, onRoleSwitc
                           width: '100%',
                           padding: '12px 14px 12px 40px',
                           borderRadius: '12px',
-                          border: '1.5px solid rgba(36, 107, 67, 0.16)',
+                          border: '1.5px solid rgba(45, 106, 62, 0.16)',
                           fontSize: '0.92rem'
                         }}
                       />
@@ -794,10 +794,10 @@ export default function AuthModal({ isOpen, onClose, onLoginSuccess, onRoleSwitc
                       justifyContent: 'center',
                       padding: '14px',
                       borderRadius: '12px',
-                      background: '#246B43',
+                      background: '#CBEAD1',
                       fontSize: '0.96rem',
                       fontWeight: 800,
-                      boxShadow: '0 8px 20px rgba(36, 107, 67, 0.22)',
+                      boxShadow: '0 8px 20px rgba(45, 106, 62, 0.22)',
                       display: 'flex',
                       alignItems: 'center',
                       gap: '8px'
@@ -812,10 +812,10 @@ export default function AuthModal({ isOpen, onClose, onLoginSuccess, onRoleSwitc
                 <form onSubmit={handleVerifyOtp} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
                   <div>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
-                      <label style={{ fontSize: '0.82rem', fontWeight: 700, color: '#246B43' }}>
+                      <label style={{ fontSize: '0.82rem', fontWeight: 700, color: '#4B915C' }}>
                         Enter 6-Digit Verification Code
                       </label>
-                      <span style={{ fontSize: '0.74rem', color: '#38A169', fontWeight: 700 }}>
+                      <span style={{ fontSize: '0.74rem', color: '#4B915C', fontWeight: 700 }}>
                         {otpEmail}
                       </span>
                     </div>
@@ -833,23 +833,23 @@ export default function AuthModal({ isOpen, onClose, onLoginSuccess, onRoleSwitc
                           width: '100%',
                           padding: '14px 14px 14px 40px',
                           borderRadius: '12px',
-                          border: '2px solid #38A169',
+                          border: '2px solid #6EC081',
                           fontSize: '1.4rem',
                           letterSpacing: '8px',
                           fontWeight: 800,
                           textAlign: 'center',
-                          color: '#246B43'
+                          color: '#4B915C'
                         }}
                       />
-                      <KeyRound size={20} color="#38A169" style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)' }} />
+                      <KeyRound size={20} color="#4B915C" style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)' }} />
                     </div>
 
                     {/* Instant Auto-Fill test badge */}
                     {otpDeliveryInfo?.demo_otp && (
                       <div style={{
                         marginTop: '10px',
-                        background: '#FEF3C7',
-                        border: '1px solid #FDE68A',
+                        background: '#FDF5DF',
+                        border: '1px solid #F2DC9B',
                         padding: '8px 14px',
                         borderRadius: '10px',
                         display: 'flex',
@@ -889,7 +889,7 @@ export default function AuthModal({ isOpen, onClose, onLoginSuccess, onRoleSwitc
                         justifyContent: 'center',
                         padding: '14px',
                         borderRadius: '12px',
-                        background: '#246B43',
+                        background: '#CBEAD1',
                         fontSize: '0.96rem',
                         fontWeight: 800
                       }}
@@ -917,7 +917,7 @@ export default function AuthModal({ isOpen, onClose, onLoginSuccess, onRoleSwitc
                     style={{
                       background: 'transparent',
                       border: 'none',
-                      color: '#246B43',
+                      color: '#4B915C',
                       fontSize: '0.78rem',
                       cursor: 'pointer',
                       textDecoration: 'underline',
@@ -935,7 +935,7 @@ export default function AuthModal({ isOpen, onClose, onLoginSuccess, onRoleSwitc
           {authMode === 'register' && (
             <form onSubmit={handleAuthSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
               <div>
-                <label style={{ fontSize: '0.80rem', fontWeight: 700, color: '#246B43', display: 'block', marginBottom: '4px' }}>
+                <label style={{ fontSize: '0.80rem', fontWeight: 700, color: '#4B915C', display: 'block', marginBottom: '4px' }}>
                   Full Legal Name *
                 </label>
                 <div style={{ position: 'relative' }}>
@@ -946,14 +946,14 @@ export default function AuthModal({ isOpen, onClose, onLoginSuccess, onRoleSwitc
                     placeholder="Ramesh Patel" 
                     value={form.name} 
                     onChange={e => setForm({...form, name: e.target.value})} 
-                    style={{ width: '100%', padding: '11px 14px 11px 38px', borderRadius: '10px', border: '1.5px solid rgba(36, 107, 67, 0.16)' }}
+                    style={{ width: '100%', padding: '11px 14px 11px 38px', borderRadius: '10px', border: '1.5px solid rgba(45, 106, 62, 0.16)' }}
                   />
                   <User size={16} color="#78716C" style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)' }} />
                 </div>
               </div>
 
               <div>
-                <label style={{ fontSize: '0.80rem', fontWeight: 700, color: '#246B43', display: 'block', marginBottom: '4px' }}>
+                <label style={{ fontSize: '0.80rem', fontWeight: 700, color: '#4B915C', display: 'block', marginBottom: '4px' }}>
                   Email Address *
                 </label>
                 <div style={{ position: 'relative' }}>
@@ -964,14 +964,14 @@ export default function AuthModal({ isOpen, onClose, onLoginSuccess, onRoleSwitc
                     placeholder="farmer@agriwise.com" 
                     value={form.email} 
                     onChange={e => setForm({...form, email: e.target.value})} 
-                    style={{ width: '100%', padding: '11px 14px 11px 38px', borderRadius: '10px', border: '1.5px solid rgba(36, 107, 67, 0.16)' }}
+                    style={{ width: '100%', padding: '11px 14px 11px 38px', borderRadius: '10px', border: '1.5px solid rgba(45, 106, 62, 0.16)' }}
                   />
                   <Mail size={16} color="#78716C" style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)' }} />
                 </div>
               </div>
 
               <div>
-                <label style={{ fontSize: '0.80rem', fontWeight: 700, color: '#246B43', display: 'block', marginBottom: '4px' }}>
+                <label style={{ fontSize: '0.80rem', fontWeight: 700, color: '#4B915C', display: 'block', marginBottom: '4px' }}>
                   Mobile Number
                 </label>
                 <div style={{ position: 'relative' }}>
@@ -981,14 +981,14 @@ export default function AuthModal({ isOpen, onClose, onLoginSuccess, onRoleSwitc
                     placeholder="+91-9876543210" 
                     value={form.phone} 
                     onChange={e => setForm({...form, phone: e.target.value})} 
-                    style={{ width: '100%', padding: '11px 14px 11px 38px', borderRadius: '10px', border: '1.5px solid rgba(36, 107, 67, 0.16)' }}
+                    style={{ width: '100%', padding: '11px 14px 11px 38px', borderRadius: '10px', border: '1.5px solid rgba(45, 106, 62, 0.16)' }}
                   />
                   <Phone size={16} color="#78716C" style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)' }} />
                 </div>
               </div>
 
               <div>
-                <label style={{ fontSize: '0.80rem', fontWeight: 700, color: '#246B43', display: 'block', marginBottom: '4px' }}>
+                <label style={{ fontSize: '0.80rem', fontWeight: 700, color: '#4B915C', display: 'block', marginBottom: '4px' }}>
                   Password *
                 </label>
                 <div style={{ position: 'relative' }}>
@@ -999,21 +999,21 @@ export default function AuthModal({ isOpen, onClose, onLoginSuccess, onRoleSwitc
                     placeholder="••••••••" 
                     value={form.password} 
                     onChange={e => setForm({...form, password: e.target.value})} 
-                    style={{ width: '100%', padding: '11px 14px 11px 38px', borderRadius: '10px', border: '1.5px solid rgba(36, 107, 67, 0.16)' }}
+                    style={{ width: '100%', padding: '11px 14px 11px 38px', borderRadius: '10px', border: '1.5px solid rgba(45, 106, 62, 0.16)' }}
                   />
                   <Lock size={16} color="#78716C" style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)' }} />
                 </div>
               </div>
 
               <div>
-                <label style={{ fontSize: '0.80rem', fontWeight: 700, color: '#246B43', display: 'block', marginBottom: '4px' }}>
+                <label style={{ fontSize: '0.80rem', fontWeight: 700, color: '#4B915C', display: 'block', marginBottom: '4px' }}>
                   Stakeholder Role *
                 </label>
                 <select 
                   className="form-select" 
                   value={form.role} 
                   onChange={e => setForm({...form, role: e.target.value})}
-                  style={{ width: '100%', padding: '11px', borderRadius: '10px', border: '1.5px solid rgba(36, 107, 67, 0.16)' }}
+                  style={{ width: '100%', padding: '11px', borderRadius: '10px', border: '1.5px solid rgba(45, 106, 62, 0.16)' }}
                 >
                   <option value="Farmer">👨‍🌾 Farmer (Cultivator &amp; Producer)</option>
                   <option value="Buyer">🛒 Wholesale Buyer / Food Processor</option>
@@ -1031,7 +1031,7 @@ export default function AuthModal({ isOpen, onClose, onLoginSuccess, onRoleSwitc
                   justifyContent: 'center',
                   padding: '14px',
                   borderRadius: '12px',
-                  background: '#246B43',
+                  background: '#CBEAD1',
                   fontSize: '0.96rem',
                   fontWeight: 800,
                   marginTop: '6px'
@@ -1047,7 +1047,7 @@ export default function AuthModal({ isOpen, onClose, onLoginSuccess, onRoleSwitc
           <div style={{
             marginTop: '28px',
             paddingTop: '20px',
-            borderTop: '1px solid rgba(36, 107, 67, 0.10)'
+            borderTop: '1px solid rgba(24, 27, 24, 0.09)'
           }}>
             <div style={{
               display: 'flex',
@@ -1056,8 +1056,8 @@ export default function AuthModal({ isOpen, onClose, onLoginSuccess, onRoleSwitc
               marginBottom: '14px'
             }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                <span style={{ color: '#F59E0B', fontWeight: 900 }}>⚡</span>
-                <span style={{ fontSize: '0.78rem', fontWeight: 800, color: '#246B43', letterSpacing: '0.06em', textTransform: 'uppercase' }}>
+                <span style={{ color: '#C98A1A', fontWeight: 900 }}>⚡</span>
+                <span style={{ fontSize: '0.78rem', fontWeight: 800, color: '#4B915C', letterSpacing: '0.06em', textTransform: 'uppercase' }}>
                   1-Click Quick Access Logins
                 </span>
               </div>
@@ -1078,7 +1078,7 @@ export default function AuthModal({ isOpen, onClose, onLoginSuccess, onRoleSwitc
                 onClick={() => handleQuickDemoLogin('Farmer')}
                 style={{
                   background: '#ffffff',
-                  border: '1.5px solid rgba(36, 107, 67, 0.14)',
+                  border: '1.5px solid rgba(24, 27, 24, 0.12)',
                   borderRadius: '12px',
                   padding: '12px',
                   cursor: 'pointer',
@@ -1086,25 +1086,25 @@ export default function AuthModal({ isOpen, onClose, onLoginSuccess, onRoleSwitc
                   position: 'relative'
                 }}
                 onMouseOver={e => {
-                  e.currentTarget.style.borderColor = '#38A169';
+                  e.currentTarget.style.borderColor = '#6EC081';
                   e.currentTarget.style.transform = 'translateY(-2px)';
-                  e.currentTarget.style.boxShadow = '0 6px 16px rgba(36, 107, 67, 0.08)';
+                  e.currentTarget.style.boxShadow = '0 6px 16px rgba(24, 27, 24, 0.06)';
                 }}
                 onMouseOut={e => {
-                  e.currentTarget.style.borderColor = 'rgba(36, 107, 67, 0.14)';
+                  e.currentTarget.style.borderColor = 'rgba(24, 27, 24, 0.12)';
                   e.currentTarget.style.transform = 'translateY(0)';
                   e.currentTarget.style.boxShadow = 'none';
                 }}
               >
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '8px' }}>
-                  <div style={{ width: '28px', height: '28px', borderRadius: '7px', background: '#F2FAF4', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                    <Sprout size={16} color="#38A169" />
+                  <div style={{ width: '28px', height: '28px', borderRadius: '7px', background: '#F6F8F1', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                    <Sprout size={16} color="#4B915C" />
                   </div>
-                  <span style={{ fontSize: '0.64rem', fontWeight: 700, background: '#F2FAF4', color: '#246B43', padding: '2px 6px', borderRadius: '4px' }}>
+                  <span style={{ fontSize: '0.64rem', fontWeight: 700, background: '#F6F8F1', color: '#4B915C', padding: '2px 6px', borderRadius: '4px' }}>
                     Producer
                   </span>
                 </div>
-                <div style={{ fontSize: '0.88rem', fontWeight: 800, color: '#246B43' }}>Farmer</div>
+                <div style={{ fontSize: '0.88rem', fontWeight: 800, color: '#4B915C' }}>Farmer</div>
                 <div style={{ fontSize: '0.70rem', color: '#6B7280', marginTop: '2px' }}>Ramesh Patel</div>
               </div>
 
@@ -1113,7 +1113,7 @@ export default function AuthModal({ isOpen, onClose, onLoginSuccess, onRoleSwitc
                 onClick={() => handleQuickDemoLogin('Buyer')}
                 style={{
                   background: '#ffffff',
-                  border: '1.5px solid rgba(36, 107, 67, 0.14)',
+                  border: '1.5px solid rgba(24, 27, 24, 0.12)',
                   borderRadius: '12px',
                   padding: '12px',
                   cursor: 'pointer',
@@ -1121,25 +1121,25 @@ export default function AuthModal({ isOpen, onClose, onLoginSuccess, onRoleSwitc
                   position: 'relative'
                 }}
                 onMouseOver={e => {
-                  e.currentTarget.style.borderColor = '#38A169';
+                  e.currentTarget.style.borderColor = '#6EC081';
                   e.currentTarget.style.transform = 'translateY(-2px)';
-                  e.currentTarget.style.boxShadow = '0 6px 16px rgba(36, 107, 67, 0.08)';
+                  e.currentTarget.style.boxShadow = '0 6px 16px rgba(24, 27, 24, 0.06)';
                 }}
                 onMouseOut={e => {
-                  e.currentTarget.style.borderColor = 'rgba(36, 107, 67, 0.14)';
+                  e.currentTarget.style.borderColor = 'rgba(24, 27, 24, 0.12)';
                   e.currentTarget.style.transform = 'translateY(0)';
                   e.currentTarget.style.boxShadow = 'none';
                 }}
               >
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '8px' }}>
-                  <div style={{ width: '28px', height: '28px', borderRadius: '7px', background: '#FEF3C7', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                  <div style={{ width: '28px', height: '28px', borderRadius: '7px', background: '#FDF5DF', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                     <Briefcase size={16} color="#B45309" />
                   </div>
-                  <span style={{ fontSize: '0.64rem', fontWeight: 700, background: '#FEF3C7', color: '#B45309', padding: '2px 6px', borderRadius: '4px' }}>
+                  <span style={{ fontSize: '0.64rem', fontWeight: 700, background: '#FDF5DF', color: '#B45309', padding: '2px 6px', borderRadius: '4px' }}>
                     Wholesale
                   </span>
                 </div>
-                <div style={{ fontSize: '0.88rem', fontWeight: 800, color: '#246B43' }}>Buyer</div>
+                <div style={{ fontSize: '0.88rem', fontWeight: 800, color: '#4B915C' }}>Buyer</div>
                 <div style={{ fontSize: '0.70rem', color: '#6B7280', marginTop: '2px' }}>Ananya Sharma</div>
               </div>
 
@@ -1148,7 +1148,7 @@ export default function AuthModal({ isOpen, onClose, onLoginSuccess, onRoleSwitc
                 onClick={() => handleQuickDemoLogin('Delivery')}
                 style={{
                   background: '#ffffff',
-                  border: '1.5px solid rgba(36, 107, 67, 0.14)',
+                  border: '1.5px solid rgba(24, 27, 24, 0.12)',
                   borderRadius: '12px',
                   padding: '12px',
                   cursor: 'pointer',
@@ -1156,12 +1156,12 @@ export default function AuthModal({ isOpen, onClose, onLoginSuccess, onRoleSwitc
                   position: 'relative'
                 }}
                 onMouseOver={e => {
-                  e.currentTarget.style.borderColor = '#38A169';
+                  e.currentTarget.style.borderColor = '#6EC081';
                   e.currentTarget.style.transform = 'translateY(-2px)';
-                  e.currentTarget.style.boxShadow = '0 6px 16px rgba(36, 107, 67, 0.08)';
+                  e.currentTarget.style.boxShadow = '0 6px 16px rgba(24, 27, 24, 0.06)';
                 }}
                 onMouseOut={e => {
-                  e.currentTarget.style.borderColor = 'rgba(36, 107, 67, 0.14)';
+                  e.currentTarget.style.borderColor = 'rgba(24, 27, 24, 0.12)';
                   e.currentTarget.style.transform = 'translateY(0)';
                   e.currentTarget.style.boxShadow = 'none';
                 }}
@@ -1174,7 +1174,7 @@ export default function AuthModal({ isOpen, onClose, onLoginSuccess, onRoleSwitc
                     Logistics
                   </span>
                 </div>
-                <div style={{ fontSize: '0.88rem', fontWeight: 800, color: '#246B43' }}>Delivery</div>
+                <div style={{ fontSize: '0.88rem', fontWeight: 800, color: '#4B915C' }}>Delivery</div>
                 <div style={{ fontSize: '0.70rem', color: '#6B7280', marginTop: '2px' }}>Vikram Singh</div>
               </div>
 
@@ -1183,7 +1183,7 @@ export default function AuthModal({ isOpen, onClose, onLoginSuccess, onRoleSwitc
                 onClick={() => handleQuickDemoLogin('FPO')}
                 style={{
                   background: '#ffffff',
-                  border: '1.5px solid rgba(36, 107, 67, 0.14)',
+                  border: '1.5px solid rgba(24, 27, 24, 0.12)',
                   borderRadius: '12px',
                   padding: '12px',
                   cursor: 'pointer',
@@ -1191,12 +1191,12 @@ export default function AuthModal({ isOpen, onClose, onLoginSuccess, onRoleSwitc
                   position: 'relative'
                 }}
                 onMouseOver={e => {
-                  e.currentTarget.style.borderColor = '#38A169';
+                  e.currentTarget.style.borderColor = '#6EC081';
                   e.currentTarget.style.transform = 'translateY(-2px)';
-                  e.currentTarget.style.boxShadow = '0 6px 16px rgba(36, 107, 67, 0.08)';
+                  e.currentTarget.style.boxShadow = '0 6px 16px rgba(24, 27, 24, 0.06)';
                 }}
                 onMouseOut={e => {
-                  e.currentTarget.style.borderColor = 'rgba(36, 107, 67, 0.14)';
+                  e.currentTarget.style.borderColor = 'rgba(24, 27, 24, 0.12)';
                   e.currentTarget.style.transform = 'translateY(0)';
                   e.currentTarget.style.boxShadow = 'none';
                 }}
@@ -1209,7 +1209,7 @@ export default function AuthModal({ isOpen, onClose, onLoginSuccess, onRoleSwitc
                     Aggregator
                   </span>
                 </div>
-                <div style={{ fontSize: '0.88rem', fontWeight: 800, color: '#246B43' }}>FPO Lead</div>
+                <div style={{ fontSize: '0.88rem', fontWeight: 800, color: '#4B915C' }}>FPO Lead</div>
                 <div style={{ fontSize: '0.70rem', color: '#6B7280', marginTop: '2px' }}>Sanjay Verma</div>
               </div>
 
@@ -1218,7 +1218,7 @@ export default function AuthModal({ isOpen, onClose, onLoginSuccess, onRoleSwitc
                 onClick={() => handleQuickDemoLogin('Admin')}
                 style={{
                   background: '#ffffff',
-                  border: '1.5px solid rgba(36, 107, 67, 0.14)',
+                  border: '1.5px solid rgba(24, 27, 24, 0.12)',
                   borderRadius: '12px',
                   padding: '12px',
                   cursor: 'pointer',
@@ -1226,12 +1226,12 @@ export default function AuthModal({ isOpen, onClose, onLoginSuccess, onRoleSwitc
                   position: 'relative'
                 }}
                 onMouseOver={e => {
-                  e.currentTarget.style.borderColor = '#38A169';
+                  e.currentTarget.style.borderColor = '#6EC081';
                   e.currentTarget.style.transform = 'translateY(-2px)';
-                  e.currentTarget.style.boxShadow = '0 6px 16px rgba(36, 107, 67, 0.08)';
+                  e.currentTarget.style.boxShadow = '0 6px 16px rgba(24, 27, 24, 0.06)';
                 }}
                 onMouseOut={e => {
-                  e.currentTarget.style.borderColor = 'rgba(36, 107, 67, 0.14)';
+                  e.currentTarget.style.borderColor = 'rgba(24, 27, 24, 0.12)';
                   e.currentTarget.style.transform = 'translateY(0)';
                   e.currentTarget.style.boxShadow = 'none';
                 }}
@@ -1244,7 +1244,7 @@ export default function AuthModal({ isOpen, onClose, onLoginSuccess, onRoleSwitc
                     Governance
                   </span>
                 </div>
-                <div style={{ fontSize: '0.88rem', fontWeight: 800, color: '#246B43' }}>Admin</div>
+                <div style={{ fontSize: '0.88rem', fontWeight: 800, color: '#4B915C' }}>Admin</div>
                 <div style={{ fontSize: '0.70rem', color: '#6B7280', marginTop: '2px' }}>Platform Admin</div>
               </div>
             </div>
@@ -1263,9 +1263,9 @@ export default function AuthModal({ isOpen, onClose, onLoginSuccess, onRoleSwitc
                   fontSize: '0.75rem',
                   padding: '4px 10px',
                   borderRadius: '6px',
-                  border: '1px solid rgba(36, 107, 67, 0.18)',
+                  border: '1px solid rgba(24, 27, 24, 0.14)',
                   background: '#ffffff',
-                  color: '#246B43',
+                  color: '#4B915C',
                   fontWeight: 600,
                   cursor: 'pointer'
                 }}
