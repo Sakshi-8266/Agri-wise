@@ -11,6 +11,7 @@ for p in (str(backend_dir), str(root_dir)):
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from sqlalchemy import text
 from .config import settings
 from .database import engine, Base, SessionLocal
 from .seed import seed_database, ensure_logistics_columns, seed_delivery_data
@@ -91,10 +92,18 @@ def root():
 @app.get("/health")
 def health_check():
     db_type = "postgresql" if "postgres" in settings.DATABASE_URL else "sqlite"
+    try:
+        with engine.connect() as conn:
+            conn.execute(text("SELECT 1"))
+        db_status = f"{db_type}_connected"
+        status = "healthy"
+    except Exception as exc:
+        db_status = f"{db_type}_error: {exc}"
+        status = "degraded"
     return {
-        "status": "healthy",
+        "status": status,
         "version": settings.VERSION,
-        "database": f"{db_type}_connected"
+        "database": db_status
     }
 
 if __name__ == "__main__":

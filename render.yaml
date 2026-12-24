@@ -1,3 +1,9 @@
+databases:
+  - name: agriwise-db
+    databaseName: agriwise
+    user: agriwise_user
+    plan: free
+
 services:
   - type: web
     name: agriwise-backend
@@ -10,7 +16,9 @@ services:
       - key: SECRET_KEY
         generateValue: true
       - key: DATABASE_URL
-        value: sqlite:///./agriwise.db
+        fromDatabase:
+          name: agriwise-db
+          property: connectionString
       - key: ALLOWED_ORIGINS
         value: http://localhost:5173,https://*.vercel.app
       - key: GEMINI_API_KEY

@@ -15,7 +15,10 @@ if (root_dir / ".env").exists():
 load_dotenv(override=False)
 
 def get_database_url() -> str:
-    raw = os.getenv("DATABASE_URL", "sqlite:///./agriwise.db")
+    raw = os.getenv(
+        "DATABASE_URL",
+        "postgresql://postgres:postgres@127.0.0.1:5433/agriwise",
+    ).strip() or "postgresql://postgres:postgres@127.0.0.1:5433/agriwise"
     # Render PostgreSQL URLs start with postgres://, SQLAlchemy 2 requires postgresql://
     if raw.startswith("postgres://"):
         raw = raw.replace("postgres://", "postgresql://", 1)

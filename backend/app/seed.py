@@ -11,7 +11,7 @@ import json
 import os
 
 def ensure_logistics_columns(engine):
-    """Safely migrate SQLite database to add logistics fields if they don't already exist."""
+    """Safely migrate database tables to add logistics fields if they don't already exist."""
     inspector = inspect(engine)
     existing_cols = {c['name'] for c in inspector.get_columns('orders')}
     
@@ -29,7 +29,7 @@ def ensure_logistics_columns(engine):
         ("estimated_duration_mins", "INTEGER DEFAULT 0"),
         ("delivery_fee", "FLOAT DEFAULT 0.0"),
         ("delivery_otp", "VARCHAR(10)"),
-        ("delivered_at", "DATETIME"),
+        ("delivered_at", "TIMESTAMP"),
         ("delivery_notes_partner", "TEXT"),
         ("route_waypoints_json", "TEXT"),
         ("vehicle_type", "VARCHAR(60) DEFAULT 'Agri-Truck Mini (1.5 Tonne)'"),
@@ -37,7 +37,7 @@ def ensure_logistics_columns(engine):
         ("current_latitude", "FLOAT"),
         ("current_longitude", "FLOAT"),
         ("gps_speed_kmh", "FLOAT DEFAULT 0.0"),
-        ("last_gps_update", "DATETIME"),
+        ("last_gps_update", "TIMESTAMP"),
         ("pod_notes", "TEXT"),
         ("pod_signature", "VARCHAR(150)")
     ]
