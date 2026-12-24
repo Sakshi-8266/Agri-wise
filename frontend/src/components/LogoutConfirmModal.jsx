@@ -1,13 +1,11 @@
 import React from 'react';
-import { LogOut, ArrowLeft, X, ShieldAlert, CheckCircle2, User } from 'lucide-react';
+import { LogOut, X, ShieldAlert } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
-import CustomAgriLogo from './CustomAgriLogo';
 
 export default function LogoutConfirmModal({
   isOpen,
   onClose,
   onConfirmLogout,
-  onExitToLanding,
   currentUser
 }) {
   const { t } = useLanguage();
@@ -187,62 +185,28 @@ export default function LogoutConfirmModal({
               {t('common.confirmLogout', 'Yes, Log Out of Session')}
             </button>
 
-            {/* 2. Switch to Public Landing / Public Portal */}
-            {onExitToLanding && (
-              <button
-                onClick={onExitToLanding}
-                style={{
-                  width: '100%',
-                  padding: '11px 18px',
-                  borderRadius: '12px',
-                  border: '1px solid rgba(45, 106, 62, 0.16)',
-                  background: '#F6F8F1',
-                  color: '#4B915C',
-                  fontSize: '0.86rem',
-                  fontWeight: 700,
-                  cursor: 'pointer',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  gap: '8px',
-                  transition: 'all 0.15s ease'
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.background = '#F4EFEA';
-                  e.currentTarget.style.borderColor = '#6EC081';
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.background = '#F6F8F1';
-                  e.currentTarget.style.borderColor = 'rgba(45, 106, 62, 0.16)';
-                }}
-              >
-                <ArrowLeft size={15} />
-                {t('nav.landingLink', 'Go to Public Portal (Keep Session)')}
-              </button>
-            )}
-
-            {/* 3. Cancel & Stay on Dashboard */}
+            {/* 2. Cancel & Stay on Dashboard */}
             <button
               onClick={onClose}
               style={{
                 width: '100%',
                 padding: '10px 18px',
                 borderRadius: '12px',
-                border: '1px solid transparent',
-                background: 'transparent',
-                color: '#78716C',
+                border: '1px solid #E2E6DC',
+                background: '#F8FAF8',
+                color: '#1D221B',
                 fontSize: '0.84rem',
-                fontWeight: 600,
+                fontWeight: 700,
                 cursor: 'pointer',
                 transition: 'all 0.15s ease'
               }}
               onMouseEnter={(e) => {
-                e.currentTarget.style.background = '#F6F8F1';
-                e.currentTarget.style.color = '#6EC081';
+                e.currentTarget.style.background = '#EAF6EC';
+                e.currentTarget.style.borderColor = '#96CFA3';
               }}
               onMouseLeave={(e) => {
-                e.currentTarget.style.background = 'transparent';
-                e.currentTarget.style.color = '#78716C';
+                e.currentTarget.style.background = '#F8FAF8';
+                e.currentTarget.style.borderColor = '#E2E6DC';
               }}
             >
               {t('common.cancel', 'Cancel & Stay on Dashboard')}

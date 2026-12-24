@@ -1,17 +1,20 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { 
-  CloudRain, Sun, CloudSun, Wind, Droplets, Clock, AlertTriangle, 
+  CloudRain, Wind, Droplets, Clock, AlertTriangle, 
   CheckCircle2, CheckSquare, Square, Plus, X, RefreshCw, Compass, 
   ShieldCheck, Sprout, Calendar, DollarSign, AlertCircle, Radio
 } from 'lucide-react';
 import { useLocation } from '../context/LocationContext';
 import { useToast } from '../context/ToastContext';
+import { api } from '../api';
+import GoogleWeatherWidget from './GoogleWeatherWidget';
 
 export default function WeatherCenterView() {
   const { location, detectLocation, detecting } = useLocation();
   const { showToast } = useToast();
 
   const [refreshing, setRefreshing] = useState(false);
+  const [weatherData, setWeatherData] = useState(null);
   const [showAddCropModal, setShowAddCropModal] = useState(false);
   const [newCropName, setNewCropName] = useState('');
   const [newCropAcreage, setNewCropAcreage] = useState('');
@@ -45,12 +48,34 @@ export default function WeatherCenterView() {
     });
   };
 
-  const handleRefreshSatellite = () => {
+  // Connected station info
+  const stationCity = location?.city || 'Meerut';
+  const stationState = location?.state || 'Uttar Pradesh';
+  const stationBelt = location?.agroZone || 'Tarai Fertile Belt';
+
+  const loadLiveWeather = useCallback(async (notify = false) => {
     setRefreshing(true);
-    setTimeout(() => {
+    try {
+      const data = await api.getWeather(
+        location?.latitude || 28.9845,
+        location?.longitude || 77.7064,
+        `${stationCity}, ${stationState}`
+      );
+      if (data) setWeatherData(data);
+      if (notify) showToast('Satellite agromet telemetry updated to latest scan.', 'info');
+    } catch {
+      if (notify) showToast('Showing calibrated local agromet forecast.', 'info');
+    } finally {
       setRefreshing(false);
-      showToast('Satellite agromet telemetry updated to latest IMD & radar scan.', 'info');
-    }, 900);
+    }
+  }, [location?.latitude, location?.longitude, stationCity, stationState, showToast]);
+
+  useEffect(() => {
+    loadLiveWeather(false);
+  }, [loadLiveWeather]);
+
+  const handleRefreshSatellite = () => {
+    loadLiveWeather(true);
   };
 
   const handleAddPlot = (e) => {
@@ -73,21 +98,7 @@ export default function WeatherCenterView() {
     showToast('Plot removed from active telemetry monitoring', 'info');
   };
 
-  // Connected station info
-  const stationCity = location?.city || 'Rudrapur';
-  const stationState = location?.state || 'Uttarakhand';
-  const stationBelt = location?.agroZone || 'Tarai Fertile Belt';
-
-  // 7-day meteorological forecast data
-  const forecastDays = [
-    { day: 'Fri', date: '2026-11-27', icon: 'sun', high: '23.1°', low: '12°', rain: '0 mm (0%)', isRainDay: false },
-    { day: 'Sat', date: '2026-11-28', icon: 'cloud-sun', high: '23.6°', low: '12.9°', rain: '0 mm (0%)', isRainDay: false },
-    { day: 'Sun', date: '2026-11-29', icon: 'sun', high: '23.6°', low: '14.6°', rain: '0 mm (0%)', isRainDay: false },
-    { day: 'Mon', date: '2026-11-30', icon: 'rain', high: '23.3°', low: '14.1°', rain: '19.4 mm (85%)', isRainDay: true },
-    { day: 'Tue', date: '2026-12-01', icon: 'sun', high: '22.6°', low: '13.3°', rain: '0 mm (0%)', isRainDay: false },
-    { day: 'Wed', date: '2026-12-02', icon: 'cloud-sun', high: '21.6°', low: '12.2°', rain: '0 mm (0%)', isRainDay: false },
-    { day: 'Thu', date: '2026-12-03', icon: 'sun', high: '21°', low: '12°', rain: '0 mm (0%)', isRainDay: false },
-  ];
+  // Station info & live forecast moved above for useEffect dependencies
 
   return (
     <div className="animate-fade-in" style={{ padding: '16px 0 60px' }}>
@@ -857,112 +868,15 @@ export default function WeatherCenterView() {
         </div>
       </div>
 
-      {/* 6. 7-DAY METEOROLOGICAL TIMELINE (From Clip) */}
-      <div style={{
-        background: '#ffffff',
-        borderRadius: '24px',
-        border: '1.5px solid rgba(24, 27, 24, 0.10)',
-        padding: '24px 28px',
-        boxShadow: '0 4px 18px rgba(0,0,0,0.03)'
-      }}>
-        <div style={{ marginBottom: '18px' }}>
-          <h3 style={{ fontSize: '1.15rem', fontWeight: 900, color: '#111827', margin: '0 0 4px' }}>
-            7-Day Meteorological Timeline for {stationCity}
-          </h3>
-          <p style={{ fontSize: '0.80rem', color: '#6B7280', margin: 0 }}>
-            Notice the precipitation arrival on Day 4 (Mon):
-          </p>
-        </div>
-
-        {/* 7 Day Cards Row */}
-        <div style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))',
-          gap: '12px'
-        }}>
-          {forecastDays.map((f, idx) => (
-            <div
-              key={idx}
-              style={{
-                position: 'relative',
-                background: f.isRainDay ? '#FEF2F2' : '#F9FAFB',
-                border: f.isRainDay ? '1.8px solid #DC2626' : '1px solid #E5E7EB',
-                borderRadius: '16px',
-                padding: '18px 12px 14px',
-                textAlign: 'center',
-                boxShadow: f.isRainDay ? '0 4px 14px rgba(220, 38, 38, 0.15)' : 'none',
-                transition: 'transform 0.15s ease'
-              }}
-            >
-              {/* Rain Day Tag Pinned to Card Top */}
-              {f.isRainDay && (
-                <div style={{
-                  position: 'absolute',
-                  top: '-10px',
-                  left: '50%',
-                  transform: 'translateX(-50%)',
-                  background: '#DC2626',
-                  color: '#ffffff',
-                  fontSize: '0.62rem',
-                  fontWeight: 900,
-                  padding: '2px 8px',
-                  borderRadius: '999px',
-                  whiteSpace: 'nowrap',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '3px'
-                }}>
-                  <span>🚨 RAIN DAY</span>
-                </div>
-              )}
-
-              <div style={{
-                fontSize: '0.90rem',
-                fontWeight: 900,
-                color: f.isRainDay ? '#991B1B' : '#111827',
-                marginBottom: '2px'
-              }}>
-                {f.day}
-              </div>
-
-              <div style={{ fontSize: '0.66rem', color: '#6B7280', marginBottom: '10px' }}>
-                {f.date}
-              </div>
-
-              {/* Weather Icon */}
-              <div style={{
-                height: '36px',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                marginBottom: '10px'
-              }}>
-                {f.icon === 'rain' && <CloudRain size={28} color="#0284C7" className="animate-bounce" />}
-                {f.icon === 'sun' && <Sun size={28} color="#C98A1A" />}
-                {f.icon === 'cloud-sun' && <CloudSun size={28} color="#D97706" />}
-              </div>
-
-              {/* Temperatures */}
-              <div style={{
-                fontSize: '0.92rem',
-                fontWeight: 900,
-                color: f.isRainDay ? '#991B1B' : '#111827',
-                marginBottom: '4px'
-              }}>
-                {f.high} / {f.low}
-              </div>
-
-              {/* Rainfall volume & probability */}
-              <div style={{
-                fontSize: '0.74rem',
-                fontWeight: f.isRainDay ? 900 : 600,
-                color: f.isRainDay ? '#DC2626' : '#6B7280'
-              }}>
-                {f.rain}
-              </div>
-            </div>
-          ))}
-        </div>
+      {/* 6. 7-DAY & HOURLY GOOGLE WEATHER FORECAST (Bottom of Weather Center) */}
+      <div style={{ marginTop: '8px' }}>
+        <GoogleWeatherWidget
+          weatherData={weatherData}
+          locationName={`${stationCity}, ${stationState}`}
+          loading={refreshing}
+          onRefresh={() => loadLiveWeather(true)}
+          title={`7-Day & Hourly Forecast • ${stationCity}`}
+        />
       </div>
 
       {/* QUICK ADD STANDING CROP MODAL */}

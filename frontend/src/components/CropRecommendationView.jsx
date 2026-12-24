@@ -19,6 +19,7 @@ export default function CropRecommendationView() {
     detecting, 
     detectLocation, 
     setManualRegion,
+    setCustomMapPin,
     statesList,
     selectedState,
     citiesInSelectedState,
@@ -62,12 +63,9 @@ export default function CropRecommendationView() {
 
   const handleCityPick = (cityObj) => {
     setManualRegion(cityObj);
-    if (cityObj.state && handleStateChange) {
-      handleStateChange(cityObj.state);
-    }
     setSearchQuery('');
     setShowSearchDropdown(false);
-    showToast(`Updated location to ${cityObj.city}, ${cityObj.state}`, 'info');
+    showToast(`Updated location to ${cityObj.city || cityObj.name}, ${cityObj.state}`, 'info');
   };
 
   const onStateSelect = (st) => {
@@ -397,6 +395,11 @@ export default function CropRecommendationView() {
                       {c.city} {c.city === 'Meerut' ? '⭐ (Default)' : ''}
                     </option>
                   ))}
+                  {location.city && !citiesInSelectedState.some(c => c.city === location.city) && (
+                    <option value={location.city}>
+                      📍 {location.city} ({Number(location.latitude || 0).toFixed(2)}°N, {Number(location.longitude || 0).toFixed(2)}°E)
+                    </option>
+                  )}
                 </select>
               </div>
 
@@ -446,9 +449,15 @@ export default function CropRecommendationView() {
                   handleCityPick(cityObj);
                 }}
                 onMapClick={(geo) => {
-                  if (geo.nearestState) {
-                    onStateSelect(geo.nearestState);
-                  }
+                  setCustomMapPin({
+                    lat: geo.lat,
+                    lon: geo.lon,
+                    stateName: geo.nearestState,
+                  });
+                  showToast(
+                    `Pinned ${geo.lat.toFixed(2)}°N, ${geo.lon.toFixed(2)}°E (${geo.nearestState || currentState})`,
+                    'info'
+                  );
                 }}
                 viewMode={activeMode === 'belts' ? 'agro' : 'political'}
                 maxHeight="340px"

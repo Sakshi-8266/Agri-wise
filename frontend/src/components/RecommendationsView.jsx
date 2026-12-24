@@ -1,10 +1,12 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { 
   CloudRain, AlertTriangle, ShieldCheck, Droplets, Wind, Sun, 
   MapPin, CheckCircle2, Calendar, Sparkles, ArrowRight, RefreshCw,
   TrendingUp, Thermometer, Info, ChevronRight, Layers, Sprout
 } from 'lucide-react';
 import { useLocation } from '../context/LocationContext';
+import { api } from '../api';
+import GoogleWeatherWidget from './GoogleWeatherWidget';
 
 export default function RecommendationsView({ onNavigate }) {
   const { 
@@ -20,21 +22,33 @@ export default function RecommendationsView({ onNavigate }) {
 
   const [selectedCrop, setSelectedCrop] = useState('Wheat');
   const [activeTab, setActiveTab] = useState('overview');
+  const [weatherData, setWeatherData] = useState(null);
+  const [weatherLoading, setWeatherLoading] = useState(false);
+
+  const loadWeather = useCallback(async () => {
+    setWeatherLoading(true);
+    try {
+      const data = await api.getWeather(
+        location.latitude,
+        location.longitude,
+        `${location.city}, ${location.state}`
+      );
+      if (data) setWeatherData(data);
+    } catch {
+      // GoogleWeatherWidget falls back gracefully when offline
+    } finally {
+      setWeatherLoading(false);
+    }
+  }, [location.latitude, location.longitude, location.city, location.state]);
+
+  useEffect(() => {
+    loadWeather();
+  }, [loadWeather]);
 
   const farmerCrops = [
     { id: 'wheat', name: 'Sharbati Wheat', stage: 'Grain Filling (Stage 4)', sowingDate: 'Nov 15, 2025', area: '4.5 Acres', health: 'Optimal' },
     { id: 'tomato', name: 'Hybrid Tomato', stage: 'Fruit Setting / Maturation', sowingDate: 'Dec 05, 2025', area: '2.0 Acres', health: 'Requires Attention' },
     { id: 'mustard', name: 'Mustard (Sarson)', stage: 'Pod Formation', sowingDate: 'Oct 28, 2025', area: '1.5 Acres', health: 'Good' }
-  ];
-
-  const forecastDays = [
-    { day: 'Today', date: '21 Nov', temp: '26°C / 14°C', rain: '0 mm', status: 'Clear & Sunny', icon: '☀️', safe: true },
-    { day: 'Tomorrow', date: '22 Nov', temp: '25°C / 15°C', rain: '0.2 mm', status: 'Partly Cloudy', icon: '⛅', safe: true },
-    { day: 'Day 3', date: '23 Nov', temp: '23°C / 16°C', rain: '2.5 mm', status: 'Overcast Skies', icon: '☁️', safe: true },
-    { day: 'Day 4 (Warning)', date: '24 Nov', temp: '20°C / 13°C', rain: '19.4 mm', status: 'Moderate to Heavy Rain', icon: '🌧️', warning: true },
-    { day: 'Day 5', date: '25 Nov', temp: '21°C / 12°C', rain: '8.2 mm', status: 'Scattered Showers', icon: '🌦️', warning: true },
-    { day: 'Day 6', date: '26 Nov', temp: '24°C / 13°C', rain: '0.5 mm', status: 'Clearing Up', icon: '🌤️', safe: true },
-    { day: 'Day 7', date: '27 Nov', temp: '25°C / 14°C', rain: '0 mm', status: 'Bright Sun', icon: '☀️', safe: true }
   ];
 
   return (
@@ -212,69 +226,15 @@ export default function RecommendationsView({ onNavigate }) {
         </div>
       </div>
 
-      {/* 7-Day Meteorological Outlook for Farmer's Location */}
-      <div className="glass-card" style={{ padding: '22px', marginBottom: '28px' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px', flexWrap: 'wrap', gap: '10px' }}>
-          <div>
-            <h3 style={{ fontSize: '1.15rem', color: 'var(--text-primary)', fontFamily: "'Fraunces', serif" }}>
-              7-Day Precipitation & Temperature Forecast ({location.city})
-            </h3>
-            <p style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>
-              Open-Meteo calibrated weather telemetry showing the storm window peaking on Day 4.
-            </p>
-          </div>
-          <span style={{ fontSize: '0.78rem', color: 'var(--forest-800)', fontWeight: 700, background: 'var(--forest-50)', padding: '4px 10px', borderRadius: '8px' }}>
-            Updated: Just Now
-          </span>
-        </div>
-
-        <div style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))',
-          gap: '12px'
-        }}>
-          {forecastDays.map((item, idx) => (
-            <div 
-              key={idx} 
-              style={{
-                background: item.warning ? '#fef2f2' : '#f9fafb',
-                border: item.warning ? '1.5px solid #f87171' : '1px solid var(--border-color)',
-                borderRadius: '14px',
-                padding: '14px 10px',
-                textAlign: 'center',
-                transition: 'all 0.2s ease',
-                position: 'relative'
-              }}
-            >
-              {item.warning && (
-                <span style={{
-                  position: 'absolute', top: '6px', right: '6px',
-                  background: '#dc2626', width: '8px', height: '8px', borderRadius: '50%'
-                }} />
-              )}
-              <div style={{ fontSize: '0.78rem', fontWeight: 800, color: item.warning ? '#991b1b' : 'var(--text-primary)' }}>
-                {item.day}
-              </div>
-              <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)', marginBottom: '8px' }}>
-                {item.date}
-              </div>
-              <div style={{ fontSize: '1.8rem', margin: '4px 0' }}>
-                {item.icon}
-              </div>
-              <div style={{ fontSize: '0.82rem', fontWeight: 700, color: 'var(--text-primary)' }}>
-                {item.temp}
-              </div>
-              <div style={{
-                fontSize: '0.75rem',
-                fontWeight: 800,
-                marginTop: '4px',
-                color: item.warning ? '#dc2626' : 'var(--forest-800)'
-              }}>
-                Rain: {item.rain}
-              </div>
-            </div>
-          ))}
-        </div>
+      {/* 7-Day Google Weather Outlook for Farmer's Location */}
+      <div style={{ marginBottom: '28px' }}>
+        <GoogleWeatherWidget
+          weatherData={weatherData}
+          locationName={`${location.city}, ${location.state}`}
+          loading={weatherLoading}
+          onRefresh={loadWeather}
+          title={`7-Day & Hourly Forecast — ${location.city}`}
+        />
       </div>
 
       {/* Crop-Specific Action Plans */}

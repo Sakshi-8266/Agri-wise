@@ -1,16 +1,16 @@
-import React, { useState, useMemo } from 'react';
-import { MapPin, Compass, Layers, Check, Info } from 'lucide-react';
-import { 
-  INDIA_POLITICAL_STATES, 
-  MAP_DIMENSIONS, 
+import React, { useState, useMemo, useRef } from 'react';
+import { ZoomIn, ZoomOut, RotateCcw } from 'lucide-react';
+import {
+  INDIA_POLITICAL_STATES,
+  MAP_DIMENSIONS,
   latLonToPoliticalMapCoords,
-  politicalMapCoordsToLatLon 
+  politicalMapCoordsToLatLon,
 } from '../data/indiaPoliticalMapData';
 
-// Regional agronomic palette for 36 states in political mode (distinct, harmonious tints)
+// Soft agricultural & political palette for 36 states/UTs
 const POLITICAL_TINTS = [
-  '#DCFCE7', '#FDF5DF', '#E0F2FE', '#FCE7F3', '#F3E8FF',
-  '#FEF9C3', '#CCFBF1', '#FFEDD5', '#ECFCCB', '#F1F5F9'
+  '#DCFCE7', '#FEF3C7', '#E0F2FE', '#FCE7F3', '#EDE9FE',
+  '#FEF9C3', '#CCFBF1', '#FFEDD5', '#ECFCCB', '#F1F5F9',
 ];
 
 export const DISPLAY_BENCHMARK_MANDIS = [
@@ -32,7 +32,7 @@ export const DISPLAY_BENCHMARK_MANDIS = [
   { name: 'Guwahati', lat: 26.1445, lon: 91.7362, state: 'Assam' },
   { name: 'Srinagar', lat: 34.0837, lon: 74.7973, state: 'Jammu & Kashmir' },
   { name: 'Bhubaneswar', lat: 20.2961, lon: 85.8245, state: 'Odisha' },
-  { name: 'Raipur', lat: 21.2514, lon: 81.6296, state: 'Chhattisgarh' }
+  { name: 'Raipur', lat: 21.2514, lon: 81.6296, state: 'Chhattisgarh' },
 ];
 
 export default function IndiaPoliticalMap({
@@ -45,96 +45,209 @@ export default function IndiaPoliticalMap({
   onMapClick,
   viewMode = 'political', // 'political' | 'agro'
   maxHeight = '360px',
-  showControls = true
+  showControls = true,
 }) {
   const [hoveredState, setHoveredState] = useState(null);
   const [mode, setMode] = useState(viewMode);
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
+  const [zoom, setZoom] = useState(1);
+  const [isDraggingPin, setIsDraggingPin] = useState(false);
+  const [dragCoords, setDragCoords] = useState(null);
+  const svgRef = useRef(null);
+  const dragMovedRef = useRef(false);
+  const dragStartRef = useRef({ x: 0, y: 0 });
 
-  // Compute active pin coordinate
-  const pinPoint = useMemo(() => {
-    return latLonToPoliticalMapCoords(currentCoords?.lat, currentCoords?.lon);
+  // Active pin coordinates (uses live drag preview while dragging)
+  const committedPin = useMemo(() => {
+    const lat = Number(currentCoords?.lat);
+    const lon = Number(currentCoords?.lon);
+    if (!Number.isFinite(lat) || !Number.isFinite(lon)) {
+      return latLonToPoliticalMapCoords(28.9845, 77.7064);
+    }
+    return latLonToPoliticalMapCoords(lat, lon);
   }, [currentCoords?.lat, currentCoords?.lon]);
 
-  const handleStateClick = (stateName, e) => {
-    e.stopPropagation();
-    if (onSelectState) {
-      onSelectState(stateName);
+  const pinPoint = isDraggingPin && dragCoords ? dragCoords : committedPin;
+
+  // Dynamic viewBox supporting smooth zoom centered on active pin
+  const activeViewBox = useMemo(() => {
+    if (zoom <= 1) {
+      return { x: 0, y: 0, w: MAP_DIMENSIONS.width, h: MAP_DIMENSIONS.height };
     }
+    const vw = MAP_DIMENSIONS.width / zoom;
+    const vh = MAP_DIMENSIONS.height / zoom;
+    const vx = Math.max(0, Math.min(MAP_DIMENSIONS.width - vw, committedPin.x - vw / 2));
+    const vy = Math.max(0, Math.min(MAP_DIMENSIONS.height - vh, committedPin.y - vh / 2));
+    return { x: vx, y: vy, w: vw, h: vh };
+  }, [zoom, committedPin.x, committedPin.y]);
+
+  // Exact pixel -> SVG viewBox coordinate transform using DOMMatrix (handles aspect ratio & zoom)
+  const clientToSvgCoords = (clientX, clientY) => {
+    const svg = svgRef.current;
+    if (!svg) return { x: 190.7, y: 190.6 };
+    const ctm = svg.getScreenCTM && svg.getScreenCTM();
+    if (ctm) {
+      const pt = svg.createSVGPoint();
+      pt.x = clientX;
+      pt.y = clientY;
+      const transformed = pt.matrixTransform(ctm.inverse());
+      return {
+        x: Math.max(0, Math.min(MAP_DIMENSIONS.width, transformed.x)),
+        y: Math.max(0, Math.min(MAP_DIMENSIONS.height, transformed.y)),
+      };
+    }
+    const rect = svg.getBoundingClientRect();
+    return {
+      x: activeViewBox.x + ((clientX - rect.left) / rect.width) * activeViewBox.w,
+      y: activeViewBox.y + ((clientY - rect.top) / rect.height) * activeViewBox.h,
+    };
   };
 
-  const handleSvgClick = (e) => {
-    const svg = e.currentTarget;
-    const rect = svg.getBoundingClientRect();
-    const clickX = ((e.clientX - rect.left) / rect.width) * MAP_DIMENSIONS.width;
-    const clickY = ((e.clientY - rect.top) / rect.height) * MAP_DIMENSIONS.height;
-
-    // Convert to lat/lon
-    const geo = politicalMapCoordsToLatLon(clickX, clickY);
-
-    // Find nearest state by centroid
+  const resolveNearestStateName = (svgX, svgY) => {
     let nearest = null;
     let minD = Infinity;
-    INDIA_POLITICAL_STATES.forEach(st => {
-      const d = Math.hypot(st.cx - clickX, st.cy - clickY);
+    INDIA_POLITICAL_STATES.forEach((st) => {
+      const d = Math.hypot(st.cx - svgX, st.cy - svgY);
       if (d < minD) {
         minD = d;
         nearest = st;
       }
     });
+    return nearest?.name;
+  };
+
+  const commitPinAtSvgCoords = (svgX, svgY, explicitStateName = null) => {
+    const geo = politicalMapCoordsToLatLon(svgX, svgY);
+    const stateName = explicitStateName || hoveredState?.name || resolveNearestStateName(svgX, svgY);
 
     if (onMapClick) {
-      onMapClick({ ...geo, nearestState: nearest?.name });
-    } else if (nearest && onSelectState) {
-      onSelectState(nearest.name);
+      onMapClick({ ...geo, nearestState: stateName });
+    } else if (stateName && onSelectState) {
+      onSelectState(stateName);
     }
   };
 
+  const handleSvgPointerDown = (e) => {
+    if (e.button !== 0 && e.pointerType === 'mouse') return;
+    dragStartRef.current = { x: e.clientX, y: e.clientY };
+    dragMovedRef.current = false;
+    const svgPt = clientToSvgCoords(e.clientX, e.clientY);
+    // Start dragging if user pressed on the pin or holds pointer down
+    const distToPin = Math.hypot(svgPt.x - committedPin.x, svgPt.y - committedPin.y);
+    if (distToPin <= 22) {
+      setIsDraggingPin(true);
+      setDragCoords(svgPt);
+      if (e.currentTarget.setPointerCapture) {
+        try {
+          e.currentTarget.setPointerCapture(e.pointerId);
+        } catch {
+          // ignore
+        }
+      }
+    }
+  };
+
+  const handleSvgPointerMove = (e) => {
+    const containerRect = e.currentTarget.parentElement?.getBoundingClientRect();
+    if (containerRect) {
+      setMousePos({ x: e.clientX - containerRect.left, y: e.clientY - containerRect.top });
+    }
+    if (isDraggingPin) {
+      if (Math.hypot(e.clientX - dragStartRef.current.x, e.clientY - dragStartRef.current.y) > 3) {
+        dragMovedRef.current = true;
+      }
+      const svgPt = clientToSvgCoords(e.clientX, e.clientY);
+      setDragCoords(svgPt);
+    }
+  };
+
+  const handleSvgPointerUp = (e) => {
+    if (isDraggingPin) {
+      const svgPt = clientToSvgCoords(e.clientX, e.clientY);
+      setIsDraggingPin(false);
+      setDragCoords(null);
+      commitPinAtSvgCoords(svgPt.x, svgPt.y, hoveredState?.name);
+    }
+  };
+
+  const handleStateClick = (stateName, e) => {
+    if (dragMovedRef.current) return;
+    e.stopPropagation();
+    const svgPt = clientToSvgCoords(e.clientX, e.clientY);
+    commitPinAtSvgCoords(svgPt.x, svgPt.y, stateName);
+  };
+
+  const handleSvgClick = (e) => {
+    if (dragMovedRef.current) {
+      dragMovedRef.current = false;
+      return;
+    }
+    const svgPt = clientToSvgCoords(e.clientX, e.clientY);
+    commitPinAtSvgCoords(svgPt.x, svgPt.y, hoveredState?.name);
+  };
+
+  const displayLat = isDraggingPin && dragCoords
+    ? politicalMapCoordsToLatLon(dragCoords.x, dragCoords.y).lat
+    : Number(currentCoords?.lat || 28.9845);
+  const displayLon = isDraggingPin && dragCoords
+    ? politicalMapCoordsToLatLon(dragCoords.x, dragCoords.y).lon
+    : Number(currentCoords?.lon || 77.7064);
+
   return (
     <div style={{ position: 'relative', width: '100%', userSelect: 'none' }}>
-      
       {/* Top Map Controls Bar */}
       {showControls && (
-        <div style={{
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          gap: '8px',
-          marginBottom: '10px',
-          flexWrap: 'wrap'
-        }}>
-          {/* Active Pin Pill */}
-          <div style={{
-            background: '#ffffff',
-            border: '1.5px solid rgba(72, 142, 86, 0.35)',
-            borderRadius: '999px',
-            padding: '4px 12px',
-            display: 'inline-flex',
+        <div
+          style={{
+            display: 'flex',
+            justifyContent: 'space-between',
             alignItems: 'center',
             gap: '8px',
-            boxShadow: '0 2px 8px rgba(24, 27, 24, 0.04)'
-          }}>
-            <span style={{
-              width: '8px',
-              height: '8px',
-              borderRadius: '50%',
-              background: '#EF4444',
-              display: 'inline-block'
-            }} />
-            <span style={{ fontSize: '0.76rem', fontWeight: 800, color: '#4B915C' }}>
+            marginBottom: '10px',
+            flexWrap: 'wrap',
+          }}
+        >
+          {/* Active Pin Pill */}
+          <div
+            style={{
+              background: '#ffffff',
+              border: '1.5px solid #96CFA3',
+              borderRadius: '999px',
+              padding: '4px 12px',
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '8px',
+              boxShadow: '0 2px 8px rgba(24, 27, 24, 0.04)',
+            }}
+          >
+            <span
+              style={{
+                width: '8px',
+                height: '8px',
+                borderRadius: '50%',
+                background: '#EF4444',
+                display: 'inline-block',
+              }}
+            />
+            <span style={{ fontSize: '0.76rem', fontWeight: 800, color: '#1D221B' }}>
               Active Pin: {currentCity}, {currentState}
+              <span style={{ fontWeight: 600, color: '#4E544E', marginLeft: '6px' }}>
+                ({displayLat.toFixed(2)}°N, {displayLon.toFixed(2)}°E)
+              </span>
             </span>
           </div>
 
           {/* Mode Switcher */}
-          <div style={{
-            display: 'inline-flex',
-            background: '#F3F4F6',
-            padding: '3px',
-            borderRadius: '8px',
-            border: '1px solid #E5E7EB',
-            gap: '4px'
-          }}>
+          <div
+            style={{
+              display: 'inline-flex',
+              background: '#F3F4F6',
+              padding: '3px',
+              borderRadius: '8px',
+              border: '1px solid #E5E7EB',
+              gap: '4px',
+            }}
+          >
             <button
               type="button"
               onClick={() => setMode('political')}
@@ -150,7 +263,7 @@ export default function IndiaPoliticalMap({
                 display: 'flex',
                 alignItems: 'center',
                 gap: '4px',
-                transition: 'all 0.15s ease'
+                transition: 'all 0.15s ease',
               }}
             >
               <span>🏛️ Political States</span>
@@ -170,7 +283,7 @@ export default function IndiaPoliticalMap({
                 display: 'flex',
                 alignItems: 'center',
                 gap: '4px',
-                transition: 'all 0.15s ease'
+                transition: 'all 0.15s ease',
               }}
             >
               <span>🌾 Soil Belts</span>
@@ -180,96 +293,173 @@ export default function IndiaPoliticalMap({
       )}
 
       {/* Map Graphic Canvas */}
-      <div 
+      <div
         style={{
           position: 'relative',
-          background: 'radial-gradient(ellipse at 50% 50%, #F0FDF4 0%, #E6F4EA 60%, #D1EBE1 100%)',
-          border: '1.5px solid rgba(24, 27, 24, 0.12)',
+          background: 'linear-gradient(180deg, #F4FAFC 0%, #EAF5F2 100%)',
+          border: '1.5px solid #D5E2D4',
           borderRadius: '16px',
           padding: '12px',
           overflow: 'hidden',
-          boxShadow: 'inset 0 2px 10px rgba(24, 27, 24, 0.03)'
-        }}
-        onMouseMove={(e) => {
-          const rect = e.currentTarget.getBoundingClientRect();
-          setMousePos({ x: e.clientX - rect.left, y: e.clientY - rect.top });
+          boxShadow: 'inset 0 2px 10px rgba(24, 27, 24, 0.03)',
         }}
       >
+        {/* Top-Right Map Zoom & Pin Hint */}
+        <div
+          style={{
+            position: 'absolute',
+            top: '12px',
+            right: '12px',
+            zIndex: 20,
+            display: 'flex',
+            alignItems: 'center',
+            gap: '4px',
+            background: 'rgba(255, 255, 255, 0.94)',
+            border: '1px solid #D5E2D4',
+            borderRadius: '10px',
+            padding: '4px',
+            boxShadow: '0 4px 12px rgba(24, 27, 24, 0.08)',
+          }}
+        >
+          <button
+            type="button"
+            title="Zoom in around pin"
+            onClick={() => setZoom((z) => Math.min(3, +(z + 0.5).toFixed(1)))}
+            style={{
+              background: '#F8FAF8',
+              border: '1px solid #E2E6DC',
+              borderRadius: '6px',
+              width: '26px',
+              height: '26px',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              color: '#1D221B',
+              cursor: 'pointer',
+            }}
+          >
+            <ZoomIn size={14} />
+          </button>
+          <button
+            type="button"
+            title="Zoom out"
+            onClick={() => setZoom((z) => Math.max(1, +(z - 0.5).toFixed(1)))}
+            style={{
+              background: '#F8FAF8',
+              border: '1px solid #E2E6DC',
+              borderRadius: '6px',
+              width: '26px',
+              height: '26px',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              color: '#1D221B',
+              cursor: 'pointer',
+            }}
+          >
+            <ZoomOut size={14} />
+          </button>
+          {zoom > 1 && (
+            <button
+              type="button"
+              title="Reset zoom"
+              onClick={() => setZoom(1)}
+              style={{
+                background: '#EAF6EC',
+                border: '1px solid #96CFA3',
+                borderRadius: '6px',
+                height: '26px',
+                padding: '0 7px',
+                fontSize: '0.68rem',
+                fontWeight: 700,
+                color: '#1D2B20',
+                cursor: 'pointer',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '3px',
+              }}
+            >
+              <RotateCcw size={11} />
+              <span>{zoom}x</span>
+            </button>
+          )}
+        </div>
+
         <svg
-          viewBox={`0 0 ${MAP_DIMENSIONS.width} ${MAP_DIMENSIONS.height}`}
+          ref={svgRef}
+          viewBox={`${activeViewBox.x} ${activeViewBox.y} ${activeViewBox.w} ${activeViewBox.h}`}
           style={{
             width: '100%',
             maxHeight,
             display: 'block',
             margin: '0 auto',
-            filter: 'drop-shadow(0 4px 12px rgba(24, 27, 24, 0.06))'
+            cursor: isDraggingPin ? 'grabbing' : 'crosshair',
+            touchAction: 'none',
+            filter: 'drop-shadow(0 3px 10px rgba(24, 27, 24, 0.05))',
           }}
+          onPointerDown={handleSvgPointerDown}
+          onPointerMove={handleSvgPointerMove}
+          onPointerUp={handleSvgPointerUp}
           onClick={handleSvgClick}
         >
           <defs>
-            {/* Fine geographic grid */}
             <pattern id="indiaPoliticalGrid" width="18" height="18" patternUnits="userSpaceOnUse">
-              <circle cx="2" cy="2" r="0.8" fill="rgba(45, 106, 62, 0.07)" />
+              <circle cx="2" cy="2" r="0.7" fill="rgba(45, 106, 62, 0.06)" />
             </pattern>
 
-            {/* Selected State Glow Filter */}
             <filter id="activeStateGlow" x="-20%" y="-20%" width="140%" height="140%">
-              <feDropShadow dx="0" dy="2" stdDeviation="4" floodColor="#6EC081" floodOpacity="0.4" />
+              <feDropShadow dx="0" dy="1.5" stdDeviation="3" floodColor="#3E7D4E" floodOpacity="0.32" />
             </filter>
 
-            {/* Hover State Glow */}
             <filter id="hoverStateGlow" x="-20%" y="-20%" width="140%" height="140%">
-              <feDropShadow dx="0" dy="1" stdDeviation="3" floodColor="#C98A1A" floodOpacity="0.5" />
+              <feDropShadow dx="0" dy="1" stdDeviation="2.5" floodColor="#C98A1A" floodOpacity="0.4" />
             </filter>
           </defs>
 
-          {/* Background Ambient Grid */}
-          <rect width="100%" height="100%" fill="url(#indiaPoliticalGrid)" rx="12" />
+          <rect x="0" y="0" width={MAP_DIMENSIONS.width} height={MAP_DIMENSIONS.height} fill="url(#indiaPoliticalGrid)" rx="12" />
 
-          {/* Ambient Bay of Bengal / Arabian Sea Watermark */}
-          <text x="75" y="460" fontSize="11" fontWeight="700" fill="rgba(45, 106, 62, 0.20)" letterSpacing="2">
+          {/* Subtle Ocean Labels */}
+          <text x="65" y="460" fontSize="10" fontWeight="700" fill="rgba(30, 107, 153, 0.28)" letterSpacing="2">
             ARABIAN SEA
           </text>
-          <text x="350" y="440" fontSize="11" fontWeight="700" fill="rgba(45, 106, 62, 0.20)" letterSpacing="2">
+          <text x="350" y="440" fontSize="10" fontWeight="700" fill="rgba(30, 107, 153, 0.28)" letterSpacing="2">
             BAY OF BENGAL
           </text>
-          <text x="200" y="585" fontSize="11" fontWeight="700" fill="rgba(45, 106, 62, 0.20)" letterSpacing="2">
+          <text x="195" y="580" fontSize="10" fontWeight="700" fill="rgba(30, 107, 153, 0.28)" letterSpacing="2">
             INDIAN OCEAN
           </text>
 
-          {/* 36 Indian States & Union Territories (Vector Political Polygons) */}
+          {/* 36 Indian States & Union Territories */}
           <g id="indian-states-group">
             {INDIA_POLITICAL_STATES.map((state, idx) => {
               const isSelected = selectedState?.toLowerCase() === state.name.toLowerCase();
               const isHovered = hoveredState?.name === state.name;
 
-              // Color determination
               let fillColor = '#FFFFFF';
               if (mode === 'political') {
-                fillColor = isSelected 
-                  ? '#6EC081' 
-                  : isHovered 
-                    ? '#F2DC9B' 
+                fillColor = isSelected
+                  ? '#9EDBB0'
+                  : isHovered
+                    ? '#FDE68A'
                     : POLITICAL_TINTS[idx % POLITICAL_TINTS.length];
               } else {
-                // Agro mode
-                fillColor = isSelected 
-                  ? '#6EC081' 
-                  : isHovered 
-                    ? '#C98A1A' 
+                fillColor = isSelected
+                  ? '#9EDBB0'
+                  : isHovered
+                    ? '#FCD34D'
                     : state.color;
               }
 
-              const strokeColor = isSelected 
-                ? '#6EC081' 
-                : isHovered 
-                  ? '#B45309' 
-                  : '#4B5563';
+              const strokeColor = isSelected
+                ? '#254D31'
+                : isHovered
+                  ? '#B45309'
+                  : '#64748B';
 
-              const strokeWidth = isSelected ? 2.2 : isHovered ? 1.8 : 0.75;
-              const opacity = mode === 'agro' 
-                ? (isSelected ? 0.95 : isHovered ? 0.85 : 0.65) 
-                : (isSelected ? 0.95 : isHovered ? 0.90 : 0.82);
+              const strokeWidth = isSelected ? 1.8 / Math.sqrt(zoom) : isHovered ? 1.4 / Math.sqrt(zoom) : 0.65 / Math.sqrt(zoom);
+              const opacity = mode === 'agro'
+                ? (isSelected ? 0.92 : isHovered ? 0.85 : 0.58)
+                : (isSelected ? 0.95 : isHovered ? 0.9 : 0.84);
 
               return (
                 <path
@@ -283,9 +473,9 @@ export default function IndiaPoliticalMap({
                   strokeLinejoin="round"
                   strokeLinecap="round"
                   filter={isSelected ? 'url(#activeStateGlow)' : isHovered ? 'url(#hoverStateGlow)' : 'none'}
-                  cursor="pointer"
                   style={{
-                    transition: 'fill 0.15s ease, stroke 0.15s ease, stroke-width 0.15s ease'
+                    cursor: isDraggingPin ? 'grabbing' : 'crosshair',
+                    transition: 'fill 0.14s ease, stroke 0.14s ease',
                   }}
                   onMouseEnter={() => setHoveredState(state)}
                   onMouseLeave={() => setHoveredState(null)}
@@ -295,59 +485,50 @@ export default function IndiaPoliticalMap({
             })}
           </g>
 
-          {/* Selected State Prominent Pinpoint Ring */}
-          {INDIA_POLITICAL_STATES.filter(s => s.name.toLowerCase() === selectedState?.toLowerCase()).map(s => (
-            <g key={`highlight-${s.name}`} pointerEvents="none">
-              <circle
-                cx={s.cx}
-                cy={s.cy}
-                r="14"
-                fill="none"
-                stroke="#6EC081"
-                strokeWidth="2"
-                strokeDasharray="3 3"
-                opacity="0.6"
-              />
-            </g>
-          ))}
-
           {/* Benchmark Agricultural Mandis & Cities */}
           <g id="benchmark-mandis">
             {DISPLAY_BENCHMARK_MANDIS.map((mandi) => {
               const pt = latLonToPoliticalMapCoords(mandi.lat, mandi.lon);
               const isSelectedCity = currentCity?.toLowerCase() === mandi.name.toLowerCase();
+              const dotR = (isSelectedCity ? 5.2 : 3.2) / Math.sqrt(zoom);
+              const fontSz = (isSelectedCity ? 8.2 : 6.8) / Math.sqrt(zoom);
 
               return (
                 <g
                   key={mandi.name}
                   transform={`translate(${pt.x}, ${pt.y})`}
-                  cursor="pointer"
+                  style={{ cursor: 'pointer' }}
                   onClick={(e) => {
                     e.stopPropagation();
-                    if (onSelectCity) onSelectCity(mandi);
-                    if (onSelectState) onSelectState(mandi.state);
+                    if (onSelectCity) {
+                      onSelectCity({
+                        ...mandi,
+                        city: mandi.name,
+                        district: mandi.name,
+                        latitude: mandi.lat,
+                        longitude: mandi.lon,
+                      });
+                    } else {
+                      commitPinAtSvgCoords(pt.x, pt.y, mandi.state);
+                    }
                   }}
                 >
-                  {/* Halo */}
                   <circle
                     cx="0"
                     cy="0"
-                    r={isSelectedCity ? 7 : 3.5}
-                    fill={isSelectedCity ? '#EF4444' : '#6EC081'}
+                    r={dotR}
+                    fill={isSelectedCity ? '#254D31' : '#3E7D4E'}
                     stroke="#FFFFFF"
-                    strokeWidth={isSelectedCity ? 2 : 1.2}
-                    filter="drop-shadow(0 1px 3px rgba(0,0,0,0.3))"
+                    strokeWidth={1.2 / Math.sqrt(zoom)}
                   />
-
-                  {/* City Label */}
                   <text
-                    x="5"
-                    y="3"
-                    fontSize={isSelectedCity ? "8.5" : "7"}
-                    fontWeight={isSelectedCity ? "900" : "700"}
-                    fill={isSelectedCity ? "#991B1B" : "#6EC081"}
+                    x={5 / Math.sqrt(zoom)}
+                    y={2.5 / Math.sqrt(zoom)}
+                    fontSize={fontSz}
+                    fontWeight={isSelectedCity ? '800' : '700'}
+                    fill={isSelectedCity ? '#1D221B' : '#334155'}
                     stroke="#FFFFFF"
-                    strokeWidth="2"
+                    strokeWidth={2 / Math.sqrt(zoom)}
                     paintOrder="stroke"
                     style={{ pointerEvents: 'none' }}
                   >
@@ -358,71 +539,115 @@ export default function IndiaPoliticalMap({
             })}
           </g>
 
-          {/* Dynamic User Location Pin (Pulsing GPS Beacon) */}
-          <g 
+          {/* Flexible Draggable Location Pin */}
+          <g
             transform={`translate(${pinPoint.x}, ${pinPoint.y})`}
-            pointerEvents="none"
+            style={{ cursor: isDraggingPin ? 'grabbing' : 'grab' }}
           >
-            {/* Ping Wave Animation */}
-            <circle cx="0" cy="0" r="14" fill="#EF4444" fillOpacity="0.25">
-              <animate attributeName="r" from="6" to="20" dur="1.8s" repeatCount="indefinite" />
+            {/* Outer GPS Pulse */}
+            <circle cx="0" cy="0" r={15 / Math.sqrt(zoom)} fill="#EF4444" fillOpacity="0.22" pointerEvents="none">
+              <animate attributeName="r" from={6 / Math.sqrt(zoom)} to={21 / Math.sqrt(zoom)} dur="1.8s" repeatCount="indefinite" />
               <animate attributeName="opacity" from="0.7" to="0" dur="1.8s" repeatCount="indefinite" />
             </circle>
 
-            {/* Main Red Pin Center */}
+            {/* Crosshair Target Ring */}
             <circle
               cx="0"
               cy="0"
-              r="5.5"
+              r={10 / Math.sqrt(zoom)}
+              fill="rgba(239, 68, 68, 0.10)"
+              stroke="#EF4444"
+              strokeWidth={1.2 / Math.sqrt(zoom)}
+              strokeDasharray={`${2.5 / Math.sqrt(zoom)} ${2 / Math.sqrt(zoom)}`}
+              pointerEvents="none"
+            />
+
+            {/* Main Red Pin */}
+            <circle
+              cx="0"
+              cy="0"
+              r={5.8 / Math.sqrt(zoom)}
               fill="#EF4444"
               stroke="#FFFFFF"
-              strokeWidth="2.2"
-              filter="drop-shadow(0 2px 5px rgba(239, 68, 68, 0.5))"
+              strokeWidth={2.2 / Math.sqrt(zoom)}
+              filter="drop-shadow(0 2px 5px rgba(239, 68, 68, 0.45))"
             />
+
+            {/* Live Pin Coordinates Tag */}
+            <g transform={`translate(0, ${-14 / Math.sqrt(zoom)})`} pointerEvents="none">
+              <rect
+                x={-34 / Math.sqrt(zoom)}
+                y={-12 / Math.sqrt(zoom)}
+                width={68 / Math.sqrt(zoom)}
+                height={14 / Math.sqrt(zoom)}
+                rx={7 / Math.sqrt(zoom)}
+                fill="#1D221B"
+                fillOpacity="0.90"
+              />
+              <text
+                x="0"
+                y={-2.5 / Math.sqrt(zoom)}
+                textAnchor="middle"
+                fontSize={6.5 / Math.sqrt(zoom)}
+                fontWeight="700"
+                fill="#FFFFFF"
+              >
+                {displayLat.toFixed(2)}°N, {displayLon.toFixed(2)}°E
+              </text>
+            </g>
           </g>
         </svg>
 
         {/* Hover Tooltip Overlay */}
-        {hoveredState && (
+        {(hoveredState || isDraggingPin) && (
           <div
             style={{
               position: 'absolute',
-              left: `${Math.min(Math.max(mousePos.x + 12, 10), 320)}px`,
-              top: `${Math.max(mousePos.y - 45, 10)}px`,
-              background: 'rgba(45, 106, 62, 0.95)',
-              backdropFilter: 'blur(8px)',
+              left: `${Math.min(Math.max(mousePos.x + 12, 10), 280)}px`,
+              top: `${Math.max(mousePos.y - 42, 10)}px`,
+              background: '#1D221B',
               color: '#FFFFFF',
               borderRadius: '8px',
-              padding: '6px 10px',
-              fontSize: '0.74rem',
+              padding: '5px 10px',
+              fontSize: '0.72rem',
               fontWeight: 700,
               pointerEvents: 'none',
-              boxShadow: '0 6px 18px rgba(0,0,0,0.22)',
+              boxShadow: '0 6px 18px rgba(0,0,0,0.18)',
               zIndex: 30,
-              whiteSpace: 'nowrap'
+              whiteSpace: 'nowrap',
             }}
           >
-            <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
-              <span>📍 {hoveredState.name}</span>
-              <span style={{ fontSize: '0.62rem', color: '#C7DFC2', fontWeight: 600 }}>
-                (Tap to Select)
+            {isDraggingPin ? (
+              <span>🎯 Moving Pin: {displayLat.toFixed(2)}°N, {displayLon.toFixed(2)}°E</span>
+            ) : (
+              <span>
+                📍 {hoveredState.name}{' '}
+                <span style={{ color: '#9EDBB0', fontWeight: 600 }}>(Click anywhere to pin)</span>
               </span>
-            </div>
+            )}
           </div>
         )}
       </div>
 
       {/* Bottom helper footnote */}
-      <div style={{
-        marginTop: '8px',
-        display: 'flex',
-        justifyContent: 'space-between',
-        alignItems: 'center',
-        fontSize: '0.70rem',
-        color: '#6B7280'
-      }}>
-        <span>💡 Click any state or mandi hub to shift agronomic advisory</span>
-        <span style={{ fontWeight: 700, color: '#4B915C' }}>36 States &amp; UTs</span>
+      <div
+        style={{
+          marginTop: '8px',
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          fontSize: '0.70rem',
+          color: '#4E544E',
+          flexWrap: 'wrap',
+          gap: '8px',
+        }}
+      >
+        <span>
+          <strong style={{ color: '#1D221B' }}>Flexible Pin:</strong> Click anywhere on India or drag the red pin to mark any village, farm, or mandi.
+        </span>
+        <span style={{ fontWeight: 600, color: '#254D31' }}>
+          ● Pin: {displayLat.toFixed(2)}°N, {displayLon.toFixed(2)}°E • Zoom: {zoom}x
+        </span>
       </div>
     </div>
   );

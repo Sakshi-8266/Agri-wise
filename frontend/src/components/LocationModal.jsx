@@ -13,6 +13,7 @@ export default function LocationModal() {
     errorMsg, 
     detectLocation, 
     setManualRegion, 
+    setCustomMapPin,
     showLocationModal, 
     setShowLocationModal,
     statesList,
@@ -306,6 +307,12 @@ export default function LocationModal() {
                     {c.city} ({c.district !== c.city ? `${c.district} Dist.` : 'District'})
                   </option>
                 ))}
+                {(location.city || location.district) &&
+                  !citiesInSelectedState.some(c => c.city === (location.city || location.district)) && (
+                  <option value={location.city || location.district}>
+                    📍 {location.city || location.district} ({Number(location.latitude || 0).toFixed(2)}°N, {Number(location.longitude || 0).toFixed(2)}°E)
+                  </option>
+                )}
               </select>
             </div>
 
@@ -394,7 +401,11 @@ export default function LocationModal() {
                 onSelectState={(st) => handleStateChange(st)}
                 onSelectCity={(c) => handleCityPick(c)}
                 onMapClick={(geo) => {
-                  if (geo.nearestState) handleStateChange(geo.nearestState);
+                  setCustomMapPin({
+                    lat: geo.lat,
+                    lon: geo.lon,
+                    stateName: geo.nearestState,
+                  });
                 }}
                 viewMode="political"
                 maxHeight="280px"

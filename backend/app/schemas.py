@@ -159,10 +159,18 @@ class WeatherResponse(BaseModel):
     latitude: float
     longitude: float
     temperature: float
+    feels_like: Optional[float] = None
     humidity: float
     rainfall: float
     wind_speed: float
     condition: str
+    is_day: Optional[bool] = True
+    current_icon: Optional[str] = "partly-cloudy-day"
+    aqi: Optional[int] = 118
+    aqi_category: Optional[str] = "Moderate air quality"
+    pm2_5: Optional[float] = 42.5
+    pm10: Optional[float] = 78.0
+    hourly: List[Dict[str, Any]] = []
     forecast: List[Dict[str, Any]]
     agricultural_advisories: List[Dict[str, str]]
 

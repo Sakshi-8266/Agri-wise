@@ -139,7 +139,12 @@ export function LocationProvider({ children }) {
   const [location, setLocation] = useState(() => {
     try {
       const saved = localStorage.getItem('agriwise_user_location');
-      if (saved) return JSON.parse(saved);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed && Number.isFinite(Number(parsed.latitude)) && Number.isFinite(Number(parsed.longitude))) {
+          return parsed;
+        }
+      }
     } catch {
       // fallback
     }
@@ -247,20 +252,65 @@ export function LocationProvider({ children }) {
   };
 
   const setManualRegion = (regionObj) => {
+    const cityKey = (regionObj.city || regionObj.name || regionObj.district || '').toLowerCase();
+    const matched = INDIAN_CITIES_DATABASE.find(
+      (c) => c.city.toLowerCase() === cityKey
+    );
+    const resolvedCity = matched?.city || regionObj.city || regionObj.name || regionObj.district || 'Meerut';
+    const resolvedState = matched?.state || regionObj.state || 'Uttar Pradesh';
+    const resolvedDistrict = matched?.district || regionObj.district || resolvedCity;
+    const resolvedZone = matched?.agroZone || regionObj.agroZone || 'Upper Gangetic Plain (Zone V)';
+    const resolvedLat = Number.isFinite(Number(matched?.latitude ?? regionObj.latitude ?? regionObj.lat))
+      ? Number(matched?.latitude ?? regionObj.latitude ?? regionObj.lat)
+      : 28.9845;
+    const resolvedLon = Number.isFinite(Number(matched?.longitude ?? regionObj.longitude ?? regionObj.lon))
+      ? Number(matched?.longitude ?? regionObj.longitude ?? regionObj.lon)
+      : 77.7064;
+    const resolvedMandi = matched?.mandiHub || regionObj.mandiHub || `${resolvedCity} APMC Mandi`;
+
     setLocation({
-      city: regionObj.city || regionObj.district,
-      state: regionObj.state,
-      district: regionObj.district,
-      agroZone: regionObj.agroZone,
-      latitude: regionObj.latitude,
-      longitude: regionObj.longitude,
+      city: resolvedCity,
+      state: resolvedState,
+      district: resolvedDistrict,
+      agroZone: resolvedZone,
+      latitude: resolvedLat,
+      longitude: resolvedLon,
       isGps: false,
-      mandiHub: regionObj.mandiHub || `${regionObj.city || regionObj.district} APMC Mandi`,
-      address: `${regionObj.city || regionObj.district}, ${regionObj.state} (${regionObj.agroZone})`
+      mandiHub: resolvedMandi,
+      address: `${resolvedCity}, ${resolvedState} (${resolvedZone})`
     });
-    setSelectedState(regionObj.state);
+    setSelectedState(resolvedState);
     setErrorMsg(null);
     setShowLocationModal(false);
+  };
+
+  const setCustomMapPin = ({ lat, lon, stateName }) => {
+    const safeLat = parseFloat(Math.max(6.5, Math.min(37.5, Number(lat) || 28.9845)).toFixed(4));
+    const safeLon = parseFloat(Math.max(68.0, Math.min(97.5, Number(lon) || 77.7064)).toFixed(4));
+    const closest = findClosestRegion(safeLat, safeLon);
+    const matchedState =
+      INDIAN_STATES.find(
+        (st) => st.toLowerCase() === (stateName || '').toLowerCase()
+      ) ||
+      stateName ||
+      closest.state;
+    const distDeg = Math.hypot(closest.latitude - safeLat, closest.longitude - safeLon);
+    const pinLabel = distDeg <= 0.18 ? closest.city : `Pinned (${closest.city} Zone)`;
+
+    setLocation({
+      city: pinLabel,
+      state: matchedState,
+      district: closest.district,
+      agroZone: closest.agroZone,
+      latitude: safeLat,
+      longitude: safeLon,
+      isGps: true,
+      isCustomPin: true,
+      mandiHub: closest.mandiHub || `${closest.city} APMC Mandi`,
+      address: `${pinLabel}, ${matchedState} (${safeLat.toFixed(2)}° N, ${safeLon.toFixed(2)}° E)`
+    });
+    setSelectedState(matchedState);
+    setErrorMsg(null);
   };
 
   const handleStateChange = (stateName) => {
@@ -285,6 +335,7 @@ export function LocationProvider({ children }) {
       errorMsg,
       detectLocation,
       setManualRegion,
+      setCustomMapPin,
       showLocationModal,
       setShowLocationModal,
       availableRegions: INDIAN_CITIES_DATABASE,

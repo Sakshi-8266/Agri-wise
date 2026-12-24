@@ -193,6 +193,7 @@ export default function IndiaAgriHeatMap({
     detecting,
     detectLocation,
     setManualRegion,
+    setCustomMapPin,
     statesList,
     selectedState,
     citiesInSelectedState,
@@ -481,6 +482,11 @@ export default function IndiaAgriHeatMap({
                 {c.city} {c.city === 'Meerut' ? '⭐ (Default)' : ''}
               </option>
             ))}
+            {location.city && !citiesInSelectedState.some(c => c.city === location.city) && (
+              <option value={location.city}>
+                📍 {location.city} ({Number(location.latitude || 0).toFixed(2)}°N, {Number(location.longitude || 0).toFixed(2)}°E)
+              </option>
+            )}
           </select>
         </div>
 
@@ -531,6 +537,15 @@ export default function IndiaAgriHeatMap({
             currentCoords={{ lat: location.latitude, lon: location.longitude }}
             onSelectState={(st) => onStateSelect(st)}
             onSelectCity={(c) => handleCityPick(c)}
+            onMapClick={(geo) => {
+              setCustomMapPin({
+                lat: geo.lat,
+                lon: geo.lon,
+                stateName: geo.nearestState,
+              });
+              const z = mapCityToZone(geo.nearestState || '', geo.nearestState || '');
+              if (z && onSelectZone) onSelectZone(z);
+            }}
             viewMode="agro"
             maxHeight="380px"
           />
