@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import {
-  X, Minimize2, Maximize2, Send, Sparkles, ShieldCheck,
+  X, Minimize2, Maximize2, Send, ShieldCheck,
   MessageSquare, Mic, MicOff, RotateCcw, Play, Square,
   User, Copy, Check, Trash2
 } from 'lucide-react';
@@ -544,7 +544,7 @@ export default function RakshakFabWidget() {
                     transition: 'all 0.15s ease'
                   }}
                 >
-                  <Sparkles size={13} color={activeMode === 'voice' ? '#C98A1A' : '#6B7280'} />
+                  <Mic size={13} color={activeMode === 'voice' ? '#C98A1A' : '#6B7280'} />
                   <span>Voice Copilot</span>
                 </button>
               </div>

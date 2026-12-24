@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { 
   CloudRain, AlertTriangle, ShieldCheck, Droplets, Wind, Sun, 
-  MapPin, CheckCircle2, Calendar, Sparkles, ArrowRight, RefreshCw,
+  MapPin, CheckCircle2, Calendar, ArrowRight, RefreshCw,
   TrendingUp, Thermometer, Info, ChevronRight, Layers, Sprout
 } from 'lucide-react';
 import { useLocation } from '../context/LocationContext';
@@ -58,7 +58,7 @@ export default function RecommendationsView({ onNavigate }) {
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
             <span className="badge badge-emerald" style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-              <Sparkles size={12} /> Smart Advisory Engine
+              <Sprout size={12} /> Smart Advisory Engine
             </span>
             <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>Real-Time Agro-Climatic Intelligence</span>
           </div>

@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import {
-  Mic, PhoneOff, Volume2, VolumeX, Sparkles, Send,
+  Mic, PhoneOff, Volume2, VolumeX, Send,
   CheckCircle2, RefreshCw, Settings, User, CloudSun,
   Play, Square, MapPin, Sprout
 } from 'lucide-react';
@@ -564,7 +564,7 @@ export default function VoiceAssistant({ variant = 'compact' }) {
         gap: '8px'
       }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', minWidth: 0 }}>
-          <Sparkles size={15} color={variant === 'full' ? '#B45309' : '#2F6B3E'} />
+          <Mic size={15} color={variant === 'full' ? '#B45309' : '#2F6B3E'} />
           <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
             <span style={{ fontSize: '0.86rem', fontWeight: 800, color: '#1D221B' }}>Gemini & Sarvam Voice</span>
             <span style={{

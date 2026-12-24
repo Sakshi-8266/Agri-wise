@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { 
   X, User, Lock, Mail, Phone, ShieldCheck, 
   ArrowRight, ArrowLeft, CheckCircle2, AlertTriangle, Users, 
-  ShoppingBag, Sparkles, KeyRound, Send, RefreshCw, Eye, EyeOff,
+  ShoppingBag, KeyRound, Send, RefreshCw, Eye, EyeOff,
   Briefcase, Truck, Sprout, ShieldAlert, Check, HelpCircle
 } from 'lucide-react';
 import { api, DEMO_ACCOUNTS } from '../api';

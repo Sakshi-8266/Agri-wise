@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { 
   Activity, CloudSun, TrendingUp, AlertTriangle, ShieldCheck, 
   MapPin, Leaf, DollarSign, Calendar, ArrowRight, Zap, RefreshCw, ChevronRight,
-  CloudRain, Sparkles, Plus, Layers, ShoppingBag, Package, CheckCircle2,
+  CloudRain, Plus, Layers, ShoppingBag, Package, CheckCircle2,
   FileText, ExternalLink, Info, Check, ShieldAlert, Camera
 } from 'lucide-react';
 import { api } from '../api';

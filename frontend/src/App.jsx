@@ -25,7 +25,7 @@ import { ToastProvider } from './context/ToastContext';
 import { api, DEMO_ACCOUNTS } from './api';
 import { useLanguage } from './i18n/LanguageContext';
 import { 
-  Home, Activity, Layers, Sparkles, Camera, CloudSun, 
+  Home, Activity, Layers, Camera, CloudSun, 
   TrendingUp, ShoppingBag, Package, Users, ShieldAlert,
   Truck, Navigation, CheckCircle2, Sprout, Plus
 } from 'lucide-react';

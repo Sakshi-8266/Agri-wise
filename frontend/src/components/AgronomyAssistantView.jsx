@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import {
-  Send, BookOpen, Sparkles, RefreshCw, MessageSquare, MapPin,
+  Send, BookOpen, RefreshCw, MessageSquare, MapPin,
   Sprout, Mic, MicOff, Plus, Trash2, AlertTriangle, CloudSun,
   RotateCcw, Play, Square, Settings, User, Copy, Check,
   PanelLeftClose, PanelLeftOpen, ChevronDown, ChevronUp, KeyRound
@@ -619,7 +619,7 @@ export default function AgronomyAssistantView() {
         }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px', flexWrap: 'wrap', gap: '8px' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.84rem', fontWeight: 800, color: '#4B915C' }}>
-              <Sparkles size={15} color="#C98A1A" />
+              <KeyRound size={15} color="#C98A1A" />
               <span>Connect Live Generative AI (Gemini / Groq / OpenAI / OpenRouter)</span>
             </div>
             <span style={{ fontSize: '0.72rem', color: '#6B7280' }}>

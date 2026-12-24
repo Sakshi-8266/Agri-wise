@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { 
   Sprout, ShieldCheck, Zap, Activity, CloudSun, Leaf, 
   ShoppingBag, ArrowRight, Check, Lock, Mail, User, Phone,
-  TrendingUp, TrendingDown, Award, Layers, Sparkles, Star,
+  TrendingUp, TrendingDown, Award, Layers, Star,
   BarChart3, Microscope, CheckCircle2, Bot, Globe, ChevronRight,
   MessageSquare, Users
 } from 'lucide-react';
@@ -46,7 +46,7 @@ export default function LandingView({ onRoleSwitch, onLoginSuccess, onOpenLogin 
       num: '02',
       title: 'Real-Time AI Agronomy',
       desc: 'Instant leaf disease scanning with computer vision, micro-climate weather advisories, and certified spray schedules.',
-      icon: Sparkles,
+      icon: Microscope,
       highlight: 'ICAR-Grounded'
     },
     {
@@ -738,7 +738,7 @@ export default function LandingView({ onRoleSwitch, onLoginSuccess, onOpenLogin 
                 {/* Rakshak Response */}
                 <div style={{ alignSelf: 'flex-start', background: '#F6F8F1', border: '1px solid rgba(72, 142, 86, 0.25)', color: '#4B915C', padding: '14px 18px', borderRadius: '16px 16px 16px 2px', maxWidth: '85%', fontSize: '0.86rem', lineHeight: 1.5 }}>
                   <div style={{ fontWeight: 700, marginBottom: '4px', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                    <Sparkles size={14} color="#4B915C" />
+                    <Sprout size={14} color="#4B915C" />
                     <span>Rakshak Krishi Paramarsh</span>
                   </div>
                   गेहूं में पहली सिंचाई (CRI स्टेज - 21-25 दिन) के बाद कल्ले फूटने (Tillering) का समय होता है। 

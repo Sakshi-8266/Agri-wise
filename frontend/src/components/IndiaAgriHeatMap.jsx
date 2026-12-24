@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { 
-  MapPin, Info, CheckCircle2, ChevronRight, Layers, Sparkles, 
+  MapPin, Info, CheckCircle2, ChevronRight, Layers, 
   Navigation, Compass, Search, ChevronDown 
 } from 'lucide-react';
 import { useLocation, latLonToMapCoords, INDIAN_CITIES_DATABASE } from '../context/LocationContext';

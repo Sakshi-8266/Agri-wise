@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { 
   X, MapPin, Navigation, Check, Search, Compass, 
-  ChevronDown, CloudRain, CheckCircle2, Sparkles, Building2
+  ChevronDown, CloudRain, CheckCircle2, Building2
 } from 'lucide-react';
 import { useLocation, latLonToMapCoords, INDIAN_CITIES_DATABASE } from '../context/LocationContext';
 import IndiaPoliticalMap from './IndiaPoliticalMap';

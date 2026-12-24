@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { 
   Sprout, Bell, LogOut, CheckCircle2, ChevronRight, ChevronDown,
-  User, ShieldCheck, MapPin, Layers, Phone, Mail, Sparkles,
+  User, ShieldCheck, MapPin, Layers, Phone, Mail,
   Building2, ExternalLink, ArrowRight, Award, Landmark, Eye
 } from 'lucide-react';
 import { api, DEMO_ACCOUNTS } from '../api';
@@ -866,7 +866,7 @@ export default function Navbar({
                       onMouseLeave={(e) => e.currentTarget.style.background = 'transparent'}
                     >
                       <span style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                        <Sparkles size={14} color="#4B915C" />
+                        <Sprout size={14} color="#4B915C" />
                         My Mandi Produce Listings
                       </span>
                       <ChevronRight size={14} color="#82968a" />

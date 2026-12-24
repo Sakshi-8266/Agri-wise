@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { 
-  ArrowLeft, Upload, CheckCircle2, AlertCircle, Sparkles, 
+  ArrowLeft, Upload, CheckCircle2, AlertCircle, 
   MapPin, Calendar, Tag, DollarSign, Package, ShieldCheck, FileText, Image
 } from 'lucide-react';
 import { api } from '../api';
