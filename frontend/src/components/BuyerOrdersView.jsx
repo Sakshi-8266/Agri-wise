@@ -6,6 +6,7 @@ import {
   ChevronRight, X, AlertTriangle, Shield
 } from 'lucide-react';
 import { api } from '../api';
+import WavyProgressLoader from './WavyProgressLoader';
 
 const ORDER_STEPS = [
   { key: 'PENDING', label: 'Order Placed' },
@@ -167,8 +168,8 @@ export default function BuyerOrdersView({ onNavigate }) {
       </div>
 
       {loading ? (
-        <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '40vh' }}>
-          <RefreshCw className="animate-spin" size={32} color="var(--forest-800)" />
+        <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '42vh', padding: '24px' }}>
+          <WavyProgressLoader text="Loading your orders & shipment tracking..." />
         </div>
       ) : filteredOrders.length === 0 ? (
         <div className="glass-card" style={{ padding: '40px', textAlign: 'center' }}>

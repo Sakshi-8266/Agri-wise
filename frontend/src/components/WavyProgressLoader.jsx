@@ -1,116 +1,116 @@
 import React from 'react';
+import { Sprout } from 'lucide-react';
 
 /**
- * Google Play Store Inspired Wavy Progressive Line Loader
- * Features undulating sinusoidal waves that continuously flow with 
- * smooth ease-in-out rhythm, agricultural emerald & harvest amber accents.
+ * Minimal AgriWise Botanical Loader
+ * Shows only the clean dual-ring rotating emblem with centered sprout.
  */
-export default function WavyProgressLoader({ 
-  text = 'Processing agronomic telemetry...', 
+export default function WavyProgressLoader({
+  text = 'Loading...',
   compact = false,
-  color = '#6EC081',
-  accentColor = '#C98A1A'
+  color = '#2F6B3E',
+  accentColor = '#C68314',
 }) {
-  return (
-    <div className="wavy-loader-container" style={{ width: '100%', padding: compact ? '4px 0' : '16px 0' }}>
-      {text && (
-        <div style={{
+  const ringSize = compact ? 30 : 56;
+  const innerInset = compact ? 4 : 7;
+  const badgeSize = compact ? 16 : 30;
+  const iconSize = compact ? 10 : 16;
+
+  const emblem = (
+    <div
+      style={{
+        position: 'relative',
+        width: `${ringSize}px`,
+        height: `${ringSize}px`,
+        margin: compact ? 0 : '0 auto',
+        display: 'inline-flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        flexShrink: 0,
+      }}
+    >
+      {/* Outer Green Ring */}
+      <div
+        className="agri-spinner-outer"
+        style={{
+          position: 'absolute',
+          inset: 0,
+          borderRadius: '50%',
+          border: `${compact ? '2.2px' : '3px'} solid #E8F2EA`,
+          borderTopColor: color,
+          borderRightColor: '#6EC081',
+          boxSizing: 'border-box',
+        }}
+      />
+
+      {/* Inner Amber Accent Arc */}
+      <div
+        className="agri-spinner-inner"
+        style={{
+          position: 'absolute',
+          inset: `${innerInset}px`,
+          borderRadius: '50%',
+          border: `${compact ? '1.6px' : '2px'} solid transparent`,
+          borderBottomColor: accentColor,
+          opacity: 0.78,
+          boxSizing: 'border-box',
+        }}
+      />
+
+      {/* Center Sprout Badge */}
+      <div
+        style={{
+          width: `${badgeSize}px`,
+          height: `${badgeSize}px`,
+          borderRadius: '50%',
+          background: '#EAF6EC',
           display: 'flex',
           alignItems: 'center',
-          justifyContent: 'space-between',
-          marginBottom: '8px',
-          fontSize: '0.82rem',
-          fontWeight: 600,
-          color: '#4B915C'
-        }}>
-          <span style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <span className="wavy-pulsing-dot" />
-            {text}
-          </span>
-          <span style={{ fontSize: '0.72rem', color: '#374151', fontFamily: 'var(--font-mono)' }}>
-            LIVE SYNC
-          </span>
-        </div>
-      )}
-
-      {/* Play Store Wavy Track */}
-      <div 
-        className="wavy-track" 
-        style={{
-          position: 'relative',
-          width: '100%',
-          height: compact ? '4px' : '6px',
-          background: 'rgba(24, 27, 24, 0.09)',
-          borderRadius: '999px',
-          overflow: 'hidden'
+          justifyContent: 'center',
+          color,
         }}
       >
-        {/* Animated progressive wave bar */}
-        <div 
-          className="wavy-bar-indeterminate" 
-          style={{
-            position: 'absolute',
-            top: 0,
-            left: 0,
-            bottom: 0,
-            width: '100%',
-            background: `linear-gradient(90deg, 
-              transparent 0%, 
-              ${color} 25%, 
-              ${accentColor} 50%, 
-              ${color} 75%, 
-              transparent 100%
-            )`
-          }}
-        />
-        
-        {/* Secondary undulating wave overlay */}
-        <div 
-          className="wavy-bar-subtle" 
-          style={{
-            position: 'absolute',
-            top: 0,
-            left: 0,
-            bottom: 0,
-            width: '60%',
-            background: `linear-gradient(90deg, 
-              transparent 0%, 
-              #C98A1A 50%, 
-              transparent 100%
-            )`
-          }}
-        />
+        <Sprout size={iconSize} strokeWidth={2.2} />
       </div>
+    </div>
+  );
 
-      {/* Sine Wave Graphic for prominent states */}
-      {!compact && (
-        <div style={{ marginTop: '6px', overflow: 'hidden', height: '14px', opacity: 0.85 }}>
-          <svg 
-            className="wavy-svg-flow"
-            width="200%" 
-            height="14" 
-            viewBox="0 0 800 14" 
-            fill="none" 
-            xmlns="http://www.w3.org/2000/svg"
-            style={{ display: 'block' }}
-          >
-            <path 
-              d="M 0 7 Q 25 1, 50 7 T 100 7 T 150 7 T 200 7 T 250 7 T 300 7 T 350 7 T 400 7 T 450 7 T 500 7 T 550 7 T 600 7 T 650 7 T 700 7 T 750 7 T 800 7" 
-              stroke="url(#playStoreWaveGrad)" 
-              strokeWidth="2.2" 
-              strokeLinecap="round" 
-            />
-            <defs>
-              <linearGradient id="playStoreWaveGrad" x1="0" y1="0" x2="800" y2="0" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stopColor="#6EC081" />
-                <stop offset="30%" stopColor="#C98A1A" />
-                <stop offset="70%" stopColor="#6EC081" />
-                <stop offset="100%" stopColor="#C98A1A" />
-              </linearGradient>
-            </defs>
-          </svg>
-        </div>
-      )}
+  if (compact) {
+    return (
+      <div
+        role="status"
+        aria-live="polite"
+        aria-label={text}
+        style={{
+          display: 'inline-flex',
+          alignItems: 'center',
+          gap: '10px',
+          padding: '4px 0',
+        }}
+      >
+        {emblem}
+        {text && (
+          <span style={{ fontSize: '0.8rem', fontWeight: 600, color: '#254D31' }}>
+            {text}
+          </span>
+        )}
+      </div>
+    );
+  }
+
+  return (
+    <div
+      role="status"
+      aria-live="polite"
+      aria-label={text}
+      style={{
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        padding: '16px',
+      }}
+    >
+      {emblem}
     </div>
   );
 }

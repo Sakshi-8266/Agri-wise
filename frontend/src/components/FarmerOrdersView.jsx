@@ -5,6 +5,7 @@ import {
   Navigation, Compass, Gauge, Snowflake, X, Radio, ShieldCheck
 } from 'lucide-react';
 import { api } from '../api';
+import WavyProgressLoader from './WavyProgressLoader';
 
 export default function FarmerOrdersView() {
   const [orders, setOrders] = useState([]);
@@ -107,8 +108,8 @@ export default function FarmerOrdersView() {
       )}
 
       {loading ? (
-        <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '40vh' }}>
-          <RefreshCw className="animate-spin" size={32} color="var(--forest-800)" />
+        <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '42vh', padding: '24px' }}>
+          <WavyProgressLoader text="Loading incoming buyer orders..." />
         </div>
       ) : orders.length === 0 ? (
         <div className="glass-card" style={{ padding: '40px', textAlign: 'center' }}>

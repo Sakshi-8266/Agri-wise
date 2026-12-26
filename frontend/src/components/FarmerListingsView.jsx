@@ -5,6 +5,7 @@ import {
 } from 'lucide-react';
 import { api } from '../api';
 import { formatDate } from '../utils/dateFormatter';
+import WavyProgressLoader from './WavyProgressLoader';
 
 export default function FarmerListingsView({ onNavigate }) {
   const [listings, setListings] = useState([]);
@@ -83,8 +84,8 @@ export default function FarmerListingsView({ onNavigate }) {
       )}
 
       {loading ? (
-        <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '35vh' }}>
-          <RefreshCw className="animate-spin" size={30} color="var(--forest-800)" />
+        <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '40vh', padding: '24px' }}>
+          <WavyProgressLoader text="Loading your produce listings..." />
         </div>
       ) : listings.length === 0 ? (
         <div className="glass-card" style={{ padding: '40px', textAlign: 'center' }}>

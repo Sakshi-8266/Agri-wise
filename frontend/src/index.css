@@ -375,49 +375,43 @@ button, input, select, textarea {
   animation: scaleIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-/* Google Play Store Wavy Loading Animations */
-@keyframes wavyBarMove {
-  0% { transform: translateX(-100%); }
-  50% { transform: translateX(25%); }
-  100% { transform: translateX(100%); }
+/* AgriWise Smooth Botanical Loader Animations */
+@keyframes agriSpinOuter {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
 }
 
-@keyframes wavyBarSubtleMove {
-  0% { transform: translateX(-80%); }
-  60% { transform: translateX(40%); }
-  100% { transform: translateX(120%); }
+@keyframes agriSpinInner {
+  0% { transform: rotate(360deg); }
+  100% { transform: rotate(0deg); }
 }
 
-@keyframes wavySvgFlow {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
+@keyframes agriProgressSlide {
+  0% { transform: translateX(-110%); width: 38%; }
+  50% { transform: translateX(65%); width: 52%; }
+  100% { transform: translateX(270%); width: 38%; }
 }
 
-@keyframes wavyPulse {
-  0%, 100% { transform: scale(1); opacity: 0.8; }
-  50% { transform: scale(1.3); opacity: 1; }
+@keyframes agriDotPulse {
+  0%, 80%, 100% { transform: scale(0.7); opacity: 0.4; }
+  40% { transform: scale(1.1); opacity: 1; }
 }
 
-.wavy-bar-indeterminate {
-  animation: wavyBarMove 1.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+.agri-spinner-outer {
+  animation: agriSpinOuter 1.05s cubic-bezier(0.55, 0.15, 0.45, 0.85) infinite;
 }
 
-.wavy-bar-subtle {
-  animation: wavyBarSubtleMove 2.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+.agri-spinner-inner {
+  animation: agriSpinInner 1.45s linear infinite;
 }
 
-.wavy-svg-flow {
-  animation: wavySvgFlow 3.5s linear infinite;
+.agri-progress-glide {
+  animation: agriProgressSlide 1.55s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
-.wavy-pulsing-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--accent-emerald);
-  display: inline-block;
-  animation: wavyPulse 1.6s ease-in-out infinite;
-}
+.agri-dot-1 { animation: agriDotPulse 1.3s ease-in-out 0s infinite; }
+.agri-dot-2 { animation: agriDotPulse 1.3s ease-in-out 0.18s infinite; }
+.agri-dot-3 { animation: agriDotPulse 1.3s ease-in-out 0.36s infinite; }
 
 /* Bottom Screen Toast Notification Transitions */
 @keyframes toastSlideUp {

@@ -4,6 +4,7 @@ import {
   Unlock, RefreshCw, CheckCircle, AlertTriangle, FileText
 } from 'lucide-react';
 import { api } from '../api';
+import WavyProgressLoader from './WavyProgressLoader';
 
 export default function AdminDashboard() {
   const [metrics, setMetrics] = useState(null);
@@ -54,8 +55,8 @@ export default function AdminDashboard() {
 
   if (loading) {
     return (
-      <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '60vh' }}>
-        <RefreshCw className="animate-spin" size={32} color="var(--emerald-500)" />
+      <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '60vh', padding: '24px' }}>
+        <WavyProgressLoader text="Loading platform telemetry & governance audit..." />
       </div>
     );
   }

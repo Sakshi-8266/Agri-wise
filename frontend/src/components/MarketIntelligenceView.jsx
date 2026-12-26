@@ -4,6 +4,7 @@ import {
   RefreshCw, ArrowUpRight, ArrowDownRight, Minus, AlertCircle
 } from 'lucide-react';
 import { api } from '../api';
+import WavyProgressLoader from './WavyProgressLoader';
 
 const FALLBACK_COMMODITIES = [
   { name: 'Wheat', category: 'Cereals', base_price: 28.5 },
@@ -144,8 +145,8 @@ export default function MarketIntelligenceView() {
       )}
 
       {loading ? (
-        <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '40vh' }}>
-          <RefreshCw className="animate-spin" size={32} color="var(--forest-800)" />
+        <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '42vh', padding: '24px' }}>
+          <WavyProgressLoader text="Calculating mandi demand & price forecast..." />
         </div>
       ) : forecast ? (
         <div>

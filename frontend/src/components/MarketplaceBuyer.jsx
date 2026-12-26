@@ -4,6 +4,7 @@ import {
   Leaf, DollarSign, X, CheckCheck, Truck, RefreshCw
 } from 'lucide-react';
 import { api } from '../api';
+import WavyProgressLoader from './WavyProgressLoader';
 
 export default function MarketplaceBuyer({ onNavigate }) {
   const [products, setProducts] = useState([]);
@@ -146,8 +147,8 @@ export default function MarketplaceBuyer({ onNavigate }) {
 
       {/* Produce Grid */}
       {loading ? (
-        <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '30vh' }}>
-          <RefreshCw className="animate-spin" size={32} color="var(--forest-800)" />
+        <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '38vh', padding: '24px' }}>
+          <WavyProgressLoader text="Loading verified farm produce listings..." />
         </div>
       ) : products.length === 0 ? (
         <div className="glass-card" style={{ padding: '40px', textAlign: 'center' }}>
