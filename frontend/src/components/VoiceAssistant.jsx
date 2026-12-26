@@ -29,7 +29,7 @@ const SARVAM_SPEAKERS = [
 ];
 
 export default function VoiceAssistant({ variant = 'compact' }) {
-  const { currentLanguageObj } = useLanguage();
+  const { currentLanguageObj, languages, setLanguage } = useLanguage();
   const { location } = useLocation();
 
   const [voiceConfig, setVoiceConfig] = useState(null);
@@ -38,8 +38,14 @@ export default function VoiceAssistant({ variant = 'compact' }) {
   const [textInput, setTextInput] = useState('');
   const [showConfigDrawer, setShowConfigDrawer] = useState(false);
   const [selectedLanguage, setSelectedLanguage] = useState(
-    currentLanguageObj?.code === 'hi' ? 'hi' : 'en'
+    currentLanguageObj?.code || 'en'
   );
+
+  useEffect(() => {
+    if (currentLanguageObj?.code && currentLanguageObj.code !== selectedLanguage) {
+      setSelectedLanguage(currentLanguageObj.code);
+    }
+  }, [currentLanguageObj?.code]);
   const [isMuted, setIsMuted] = useState(false);
   const [loading, setLoading] = useState(false);
   const [transcribing, setTranscribing] = useState(false);
@@ -301,7 +307,8 @@ export default function VoiceAssistant({ variant = 'compact' }) {
       const rec = new SpeechRec();
       rec.continuous = true;
       rec.interimResults = true;
-      rec.lang = selectedLanguage === 'hi' ? 'hi-IN' : 'en-IN';
+      const activeLangObj = (languages || []).find((l) => l.code === selectedLanguage);
+      rec.lang = activeLangObj?.speechCode || (selectedLanguage === 'hi' ? 'hi-IN' : 'en-IN');
       let accumulated = '';
 
       rec.onstart = () => {
@@ -582,36 +589,33 @@ export default function VoiceAssistant({ variant = 'compact' }) {
         </div>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-          <div style={{
-            background: '#FFFFFF',
-            border: '1px solid #C6E3CB',
-            borderRadius: '999px',
-            padding: '2px',
-            display: 'flex'
-          }}>
-            {['hi', 'en'].map((code) => {
-              const active = selectedLanguage === code;
-              return (
-                <button
-                  key={code}
-                  type="button"
-                  onClick={() => setSelectedLanguage(code)}
-                  style={{
-                    background: active ? '#CBEAD1' : 'transparent',
-                    color: active ? '#1D221B' : '#4B5563',
-                    border: 'none',
-                    borderRadius: '999px',
-                    padding: '2px 8px',
-                    fontSize: '0.68rem',
-                    fontWeight: 700,
-                    cursor: 'pointer'
-                  }}
-                >
-                  {code === 'hi' ? 'हिंदी' : 'EN'}
-                </button>
-              );
-            })}
-          </div>
+          <select
+            data-no-translate="true"
+            value={selectedLanguage}
+            onChange={(e) => {
+              const code = e.target.value;
+              setSelectedLanguage(code);
+              setLanguage(code);
+            }}
+            aria-label="Voice assistant language"
+            style={{
+              background: '#FFFFFF',
+              color: '#1D221B',
+              border: '1px solid #C6E3CB',
+              borderRadius: '999px',
+              padding: '3px 8px',
+              fontSize: '0.7rem',
+              fontWeight: 700,
+              cursor: 'pointer',
+              outline: 'none'
+            }}
+          >
+            {(languages || []).map((lang) => (
+              <option key={lang.code} value={lang.code}>
+                {lang.nativeName}
+              </option>
+            ))}
+          </select>
 
           <button
             type="button"

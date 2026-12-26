@@ -651,7 +651,9 @@ class RAGAssistantService:
         req_key = self._valid_key(llm_api_key)
         req_prov = (llm_provider or "").strip().lower()
 
-        gemini_key = req_key if (req_key and (req_prov == "gemini" or req_key.startswith(("AIza", "AQ.")))) else self._valid_key(os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY"))
+        gemini_key = req_key if (req_key and (req_prov == "gemini" or req_key.startswith(("AIza", "AQ.")))) else (
+            None if getattr(self, "_gemini_suspended", False) else self._valid_key(os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY"))
+        )
         sarvam_key = req_key if (req_key and (req_prov == "sarvam" or req_key.startswith("sk_"))) else self._valid_key(os.getenv("SARVAM_API_KEY"))
         groq_key = req_key if (req_key and (req_prov == "groq" or req_key.startswith("gsk_"))) else self._valid_key(os.getenv("GROQ_API_KEY"))
         openrouter_key = req_key if (req_key and (req_prov == "openrouter" or req_key.startswith("sk-or-"))) else self._valid_key(os.getenv("OPENROUTER_API_KEY"))
@@ -690,7 +692,24 @@ class RAGAssistantService:
             for d, _ in matched_docs
         ) or "Rely on verified Indian agricultural science (ICAR / State Agricultural Universities)."
 
-        reply_lang = "Hindi (Devanagari)" if (self._is_hindi(query) or language == "hi") else "English"
+        # Determine target reply language across all 11 Indian languages
+        lang_code = (language or "").strip().lower()
+        if self._is_hindi(query) and lang_code in ("", "en", "hi"):
+            lang_code = "hi"
+        lang_prompts = {
+            "en": "English",
+            "hi": "Hindi (Devanagari script)",
+            "gu": "Gujarati (ગુજરાતી script)",
+            "pa": "Punjabi (Gurmukhi ਪੰਜਾਬੀ script)",
+            "mr": "Marathi (मराठी Devanagari script)",
+            "te": "Telugu (తెలుగు script)",
+            "ta": "Tamil (தமிழ் script)",
+            "bn": "Bengali (বাংলা script)",
+            "kn": "Kannada (ಕನ್ನಡ script)",
+            "ml": "Malayalam (മലയാളം script)",
+            "or": "Odia (ଓଡ଼ିଆ script)",
+        }
+        reply_lang = lang_prompts.get(lang_code, "English")
         system_prompt = (
             f"You are Rakshak AI, a knowledgeable, helpful Indian agricultural scientist and agronomist.\n"
             f"Farmer: {farmer_name} | Selected Location: {location_name} ({lat:.2f}°N, {lon:.2f}°E).\n"
@@ -747,6 +766,8 @@ class RAGAssistantService:
                         elif resp.status_code in (401, 403):
                             print(f"Gemini ({gem_model}) auth/permission error {resp.status_code}: {resp.text[:180]}")
                             if "suspended" in resp.text.lower() or "api_key_invalid" in resp.text.lower():
+                                if not req_key:
+                                    self._gemini_suspended = True
                                 stop_gemini = True
                                 break
                     except Exception as e:
@@ -1175,13 +1196,16 @@ class RAGAssistantService:
         matched_docs = self._retrieve_docs(q_clean, top_k=3)
 
         # 0. Optional live LLM answer when an API key or Ollama is configured
+        effective_lang = (language or "").strip().lower()
+        if is_hindi and effective_lang in ("", "en"):
+            effective_lang = "hi"
         llm_res = self._try_llm_response(
             query=q_clean,
             farmer_name=farmer_name,
             location_name=resolved_loc,
             lat=resolved_lat,
             lon=resolved_lon,
-            language="hi" if is_hindi else "en",
+            language=effective_lang or "en",
             farmer_context=farmer_context,
             history=history,
             matched_docs=matched_docs,
@@ -1356,6 +1380,259 @@ class RAGAssistantService:
             ],
             "disclaimer": "Specify crop, region, or farming topic for tailored ICAR recommendations.",
         }
+
+    def translate_batch(
+        self,
+        texts: List[str],
+        target_lang: str,
+        target_lang_name: Optional[str] = None,
+    ) -> Dict[str, Any]:
+        """Batch-translates UI strings into any supported Indian language using Sarvam Translate v1 + cache."""
+        from concurrent.futures import ThreadPoolExecutor
+
+        lang_code = (target_lang or "en").strip().lower()
+        unique_texts = []
+        seen = set()
+        for raw in texts or []:
+            s = str(raw or "").strip()
+            if s and s not in seen and len(s) <= 1000:
+                seen.add(s)
+                unique_texts.append(s)
+
+        if not unique_texts or lang_code == "en":
+            return {"target_lang": lang_code, "translations": {t: t for t in unique_texts}, "provider": "identity"}
+
+        if not hasattr(self, "_translation_cache"):
+            self._translation_cache: Dict[Tuple[str, str], str] = {}
+
+        result: Dict[str, str] = {}
+        missing: List[str] = []
+        for t in unique_texts[:80]:
+            cached = self._translation_cache.get((lang_code, t))
+            if cached:
+                result[t] = cached
+            else:
+                missing.append(t)
+
+        if not missing:
+            return {"target_lang": lang_code, "translations": result, "provider": "cache"}
+
+        sarvam_lang_map = {
+            "hi": "hi-IN",
+            "gu": "gu-IN",
+            "pa": "pa-IN",
+            "mr": "mr-IN",
+            "te": "te-IN",
+            "ta": "ta-IN",
+            "bn": "bn-IN",
+            "kn": "kn-IN",
+            "ml": "ml-IN",
+            "or": "od-IN",
+        }
+        sarvam_target = sarvam_lang_map.get(lang_code)
+
+        sarvam_key = self._valid_key(os.getenv("SARVAM_API_KEY") or getattr(settings, "SARVAM_API_KEY", None))
+        gemini_key = None if getattr(self, "_gemini_suspended", False) else self._valid_key(
+            os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY") or getattr(settings, "GEMINI_API_KEY", None)
+        )
+        groq_key = self._valid_key(os.getenv("GROQ_API_KEY"))
+        openrouter_key = self._valid_key(os.getenv("OPENROUTER_API_KEY"))
+        openai_key = self._valid_key(os.getenv("OPENAI_API_KEY"))
+
+        # 1. Primary fast path: Sarvam AI dedicated Translate API (sarvam-translate:v1)
+        if sarvam_key and sarvam_target:
+            def _sarvam_call(text_payload: str) -> Optional[str]:
+                try:
+                    resp = requests.post(
+                        "https://api.sarvam.ai/translate",
+                        headers={
+                            "api-subscription-key": sarvam_key,
+                            "Content-Type": "application/json",
+                        },
+                        json={
+                            "input": text_payload,
+                            "source_language_code": "en-IN",
+                            "target_language_code": sarvam_target,
+                            "model": "sarvam-translate:v1",
+                        },
+                        timeout=10,
+                    )
+                    if resp.status_code == 200:
+                        return (resp.json().get("translated_text") or "").strip()
+                except Exception:
+                    return None
+                return None
+
+            # Group into delimiter-separated chunks (max 8 items & <= 1300 chars each)
+            chunks: List[List[str]] = []
+            cur_chunk: List[str] = []
+            cur_len = 0
+            for item in missing:
+                # Items containing '###' are handled individually to protect delimiter integrity
+                if "###" in item:
+                    chunks.append([item])
+                    continue
+                if cur_chunk and (len(cur_chunk) >= 8 or cur_len + len(item) > 1300):
+                    chunks.append(cur_chunk)
+                    cur_chunk = []
+                    cur_len = 0
+                cur_chunk.append(item)
+                cur_len += len(item) + 5
+            if cur_chunk:
+                chunks.append(cur_chunk)
+
+            def _translate_chunk(chunk: List[str]) -> Dict[str, str]:
+                out: Dict[str, str] = {}
+                if len(chunk) == 1:
+                    tr = _sarvam_call(chunk[0])
+                    if tr:
+                        out[chunk[0]] = tr
+                    return out
+
+                joined = "\n###\n".join(chunk)
+                tr_joined = _sarvam_call(joined)
+                if tr_joined:
+                    parts = [p.strip() for p in re.split(r"\s*###\s*", tr_joined)]
+                    if len(parts) == len(chunk) and all(parts):
+                        for orig, tr in zip(chunk, parts):
+                            out[orig] = tr
+                        return out
+
+                # Fallback per-item within this chunk if delimiter count shifted
+                with ThreadPoolExecutor(max_workers=min(8, len(chunk))) as sub_pool:
+                    sub_results = list(sub_pool.map(_sarvam_call, chunk))
+                for orig, tr in zip(chunk, sub_results):
+                    if tr:
+                        out[orig] = tr
+                return out
+
+            with ThreadPoolExecutor(max_workers=min(6, max(1, len(chunks)))) as pool:
+                chunk_maps = list(pool.map(_translate_chunk, chunks))
+
+            for cmap in chunk_maps:
+                for orig, tr in cmap.items():
+                    clean_tr = tr.strip() or orig
+                    self._translation_cache[(lang_code, orig)] = clean_tr
+                    result[orig] = clean_tr
+
+            if len(result) > 0:
+                return {"target_lang": lang_code, "translations": result, "provider": "sarvam_translate"}
+
+        lang_labels = {
+            "hi": "Hindi (हिन्दी, Devanagari)",
+            "gu": "Gujarati (ગુજરાતી)",
+            "pa": "Punjabi (ਪੰਜਾਬੀ, Gurmukhi)",
+            "mr": "Marathi (मराठी, Devanagari)",
+            "te": "Telugu (తెలుగు)",
+            "ta": "Tamil (தமிழ்)",
+            "bn": "Bengali (বাংলা)",
+            "kn": "Kannada (ಕನ್ನಡ)",
+            "ml": "Malayalam (മലയാളം)",
+            "or": "Odia (ଓଡ଼ିଆ)",
+        }
+        target_label = target_lang_name or lang_labels.get(lang_code, lang_code)
+
+        prompt = (
+            f"Translate each UI string in the JSON array below into natural, idiomatic {target_label} "
+            f"for an Indian smart agriculture platform.\n"
+            f"Rules:\n"
+            f"1. Return ONLY a valid JSON array of translated strings in the EXACT same order and length ({len(missing)} items).\n"
+            f"2. Keep numbers, percentages, dates, units (°C, km/h, kph, mm, ₹, kg, pH, AQI, NPK), and brand/program acronyms (AgriWise, Rakshak AI, PM-KISAN, PMFBY, ICAR, KCC, eNAM, APMC, GPS) accurate.\n"
+            f"3. Keep UI labels concise so buttons and table headers fit cleanly.\n"
+            f"Input JSON:\n{json.dumps(missing, ensure_ascii=False)}"
+        )
+
+        raw_output = ""
+        provider_used = "unavailable"
+
+        def _extract_json_array(raw_str: str) -> Optional[List[str]]:
+            cleaned = (raw_str or "").strip()
+            if "```" in cleaned:
+                cleaned = re.sub(r"^```(?:json)?\s*|\s*```$", "", cleaned, flags=re.MULTILINE).strip()
+            start = cleaned.find("[")
+            end = cleaned.rfind("]")
+            if start != -1 and end > start:
+                cleaned = cleaned[start : end + 1]
+            try:
+                parsed = json.loads(cleaned)
+                if isinstance(parsed, list):
+                    return [str(x) for x in parsed]
+            except Exception:
+                return None
+            return None
+
+        if gemini_key:
+            base_urls = (
+                [
+                    f"https://aiplatform.googleapis.com/v1/publishers/google/models/{{model}}:generateContent?key={gemini_key}",
+                    f"https://generativelanguage.googleapis.com/v1beta/models/{{model}}:generateContent?key={gemini_key}",
+                ]
+                if gemini_key.startswith("AQ.")
+                else [f"https://generativelanguage.googleapis.com/v1beta/models/{{model}}:generateContent?key={gemini_key}"]
+            )
+            for gem_model in (os.getenv("GEMINI_MODEL", "gemini-2.0-flash"), "gemini-2.5-flash"):
+                if raw_output or getattr(self, "_gemini_suspended", False):
+                    break
+                for url_tpl in base_urls:
+                    try:
+                        resp = requests.post(
+                            url_tpl.format(model=gem_model),
+                            json={
+                                "contents": [{"role": "user", "parts": [{"text": prompt}]}],
+                                "generationConfig": {"temperature": 0.1, "maxOutputTokens": 2048},
+                            },
+                            timeout=10,
+                        )
+                        if resp.status_code == 200:
+                            cands = resp.json().get("candidates", [])
+                            if cands:
+                                parts = cands[0].get("content", {}).get("parts", [])
+                                raw_output = "".join(p.get("text", "") for p in parts).strip()
+                                if raw_output:
+                                    provider_used = f"gemini:{gem_model}"
+                                    break
+                        elif resp.status_code == 403 and "suspended" in resp.text.lower():
+                            self._gemini_suspended = True
+                            break
+                    except Exception:
+                        pass
+
+        if not raw_output and (groq_key or openrouter_key or openai_key):
+            ep = (
+                "https://api.groq.com/openai/v1/chat/completions"
+                if groq_key
+                else ("https://openrouter.ai/api/v1/chat/completions" if openrouter_key else "https://api.openai.com/v1/chat/completions")
+            )
+            key = groq_key or openrouter_key or openai_key
+            mdl = (
+                os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile")
+                if groq_key
+                else (os.getenv("OPENROUTER_MODEL", "meta-llama/llama-3.3-70b-instruct:free") if openrouter_key else os.getenv("OPENAI_MODEL", "gpt-4o-mini"))
+            )
+            try:
+                resp = requests.post(
+                    ep,
+                    headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
+                    json={"model": mdl, "messages": [{"role": "user", "content": prompt}], "temperature": 0.1, "max_tokens": 2048},
+                    timeout=12,
+                )
+                if resp.status_code == 200:
+                    choices = resp.json().get("choices", [])
+                    if choices:
+                        raw_output = (choices[0].get("message", {}).get("content") or "").strip()
+                        if raw_output:
+                            provider_used = "cloud_llm"
+            except Exception:
+                pass
+
+        parsed_list = _extract_json_array(raw_output)
+        if parsed_list and len(parsed_list) == len(missing):
+            for orig, tr in zip(missing, parsed_list):
+                clean_tr = (tr or "").strip() or orig
+                self._translation_cache[(lang_code, orig)] = clean_tr
+                result[orig] = clean_tr
+
+        return {"target_lang": lang_code, "translations": result, "provider": provider_used}
 
 
 rag_service = RAGAssistantService()

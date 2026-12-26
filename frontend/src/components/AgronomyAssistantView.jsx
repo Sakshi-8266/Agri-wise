@@ -63,7 +63,7 @@ export default function AgronomyAssistantView() {
     }
   });
 
-  const currentSpeechLang = currentLanguageObj?.code === 'hi' ? 'hi-IN' : 'en-IN';
+  const currentSpeechLang = currentLanguageObj?.speechCode || (currentLanguageObj?.code === 'hi' ? 'hi-IN' : 'en-IN');
   const activeCity = location?.city || 'Meerut';
   const activeState = location?.state || 'Uttar Pradesh';
   const activeLocLabel = `${activeCity}, ${activeState}`;
@@ -72,7 +72,7 @@ export default function AgronomyAssistantView() {
   useEffect(() => {
     loadFarmerDetails();
     loadConversationsList();
-  }, [activeCity, activeState]);
+  }, [activeCity, activeState, currentLanguageObj?.code]);
 
   useEffect(() => {
     api.getWeather(location?.latitude, location?.longitude, activeLocLabel)

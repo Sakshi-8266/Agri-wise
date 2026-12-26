@@ -381,3 +381,13 @@ class NotificationResponse(BaseModel):
 
     class Config:
         from_attributes = True
+
+class TranslateBatchRequest(BaseModel):
+    target_lang: str = Field(..., min_length=2, max_length=12)
+    target_lang_name: Optional[str] = None
+    texts: List[str] = Field(default_factory=list)
+
+class TranslateBatchResponse(BaseModel):
+    target_lang: str
+    translations: Dict[str, str]
+    provider: str = "cache"

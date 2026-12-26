@@ -388,7 +388,7 @@ export default function FarmerProfileModal({
                   </div>
                   <div>
                     <label style={{ fontSize: '0.7rem', color: '#374151', textTransform: 'uppercase', fontWeight: 700 }}>Advisory Language</label>
-                    <div style={{ fontSize: '0.9rem', fontWeight: 600, color: '#4B915C', marginTop: '2px' }}>{profile.preferred_language || 'Gujarati, Hindi, English'}</div>
+                    <div style={{ fontSize: '0.9rem', fontWeight: 600, color: '#4B915C', marginTop: '2px' }}>{currentLanguageObj.nativeName} ({currentLanguageObj.name})</div>
                   </div>
                   <div>
                     <label style={{ fontSize: '0.7rem', color: '#374151', textTransform: 'uppercase', fontWeight: 700 }}>Account Status</label>

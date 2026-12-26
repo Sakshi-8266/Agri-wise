@@ -4,7 +4,7 @@ from fastapi import APIRouter, Depends, UploadFile, File, Form
 from sqlalchemy.orm import Session
 from ..database import get_db
 from ..models import ChatConversation, ChatMessage, User
-from ..schemas import ChatQueryRequest, ChatQueryResponse
+from ..schemas import ChatQueryRequest, ChatQueryResponse, TranslateBatchRequest, TranslateBatchResponse
 from ..services.rag_assistant import rag_service
 from ..services.voice_service import voice_service
 from ..auth import get_current_user, get_optional_current_user
@@ -217,5 +217,15 @@ async def transcribe_voice_audio(
         language=language,
         sarvam_api_key=sarvam_api_key,
         gemini_api_key=gemini_api_key,
+    )
+
+
+@router.post("/translate", response_model=TranslateBatchResponse)
+def translate_ui_batch(req: TranslateBatchRequest):
+    """Batch-translates dynamic UI strings into the user's selected regional language."""
+    return rag_service.translate_batch(
+        texts=req.texts,
+        target_lang=req.target_lang,
+        target_lang_name=req.target_lang_name,
     )
 

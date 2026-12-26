@@ -176,7 +176,6 @@ def get_detailed_profile(current_user: User = Depends(get_current_user), db: Ses
             "landholding_category": "Small & Medium Landholder",
             "trust_rating": 4.9,
             "total_reviews": 52,
-            "preferred_language": "Gujarati / Hindi / English",
             "irrigation_summary": "Solar Drip & Deep Tube-well",
             "primary_soil": "Loamy Alluvial & Black Clay",
             "stats": {

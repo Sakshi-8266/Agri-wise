@@ -278,6 +278,11 @@ export const api = {
 
   // RAG Assistant
   getAssistantStatus: () => api.request('/assistant/status'),
+  translateTexts: (target_lang, target_lang_name, texts) =>
+    api.request('/assistant/translate', {
+      method: 'POST',
+      body: JSON.stringify({ target_lang, target_lang_name, texts }),
+    }),
   async chatAssistant(message, conversation_id, context = {}) {
     let savedLlm = {};
     try {
