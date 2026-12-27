@@ -446,6 +446,10 @@ export const api = {
     } catch {
       savedLlm = {};
     }
+    const savedSarvamKey =
+      sessionStorage.getItem('agriwise_sarvam_key') || localStorage.getItem('agriwise_sarvam_key') || '';
+    const effectiveProvider = context.llm_provider || savedLlm.provider || (savedSarvamKey ? 'sarvam' : undefined);
+    const effectiveKey = context.llm_api_key || savedLlm.apiKey || savedSarvamKey || undefined;
 
     try {
       return await api.request('/assistant/chat', {
@@ -459,8 +463,8 @@ export const api = {
           language: context.language,
           active_crops: context.active_crops,
           history: context.history,
-          llm_provider: context.llm_provider || savedLlm.provider || undefined,
-          llm_api_key: context.llm_api_key || savedLlm.apiKey || undefined,
+          llm_provider: effectiveProvider,
+          llm_api_key: effectiveKey,
         }),
       });
     } catch (err) {

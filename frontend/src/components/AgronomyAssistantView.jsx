@@ -59,10 +59,13 @@ export default function AgronomyAssistantView() {
     try {
       return (
         JSON.parse(sessionStorage.getItem('agriwise_llm_config') || localStorage.getItem('agriwise_llm_config') || 'null') ||
-        { provider: 'gemini', apiKey: '' }
+        {
+          provider: (sessionStorage.getItem('agriwise_sarvam_key') || localStorage.getItem('agriwise_sarvam_key')) ? 'sarvam' : 'sarvam',
+          apiKey: sessionStorage.getItem('agriwise_sarvam_key') || localStorage.getItem('agriwise_sarvam_key') || '',
+        }
       );
     } catch {
-      return { provider: 'gemini', apiKey: '' };
+      return { provider: 'sarvam', apiKey: '' };
     }
   });
 
@@ -106,6 +109,10 @@ export default function AgronomyAssistantView() {
         const serialized = JSON.stringify({ provider: llmConfig.provider, apiKey: cleaned });
         sessionStorage.setItem('agriwise_llm_config', serialized);
         localStorage.setItem('agriwise_llm_config', serialized);
+        if (llmConfig.provider === 'sarvam' || cleaned.startsWith('sk_')) {
+          sessionStorage.setItem('agriwise_sarvam_key', cleaned);
+          localStorage.setItem('agriwise_sarvam_key', cleaned);
+        }
       } else {
         sessionStorage.removeItem('agriwise_llm_config');
         localStorage.removeItem('agriwise_llm_config');
@@ -509,29 +516,34 @@ export default function AgronomyAssistantView() {
               <h2 style={{ fontSize: '1.45rem', color: '#1D221B', fontWeight: 800, margin: 0, letterSpacing: '-0.02em' }}>
                 Rakshak AI Copilot
               </h2>
-              <span style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '5px',
-                fontSize: '0.7rem',
-                fontWeight: 700,
-                padding: '2px 9px',
-                borderRadius: '999px',
-                background: isLiveAiActive ? '#F6F8F1' : '#FDF5DF',
-                color: isLiveAiActive ? '#4B915C' : '#92400E',
-                border: isLiveAiActive ? '1px solid #C7DFC2' : '1px solid #F2DC9B'
-              }}>
+              <span
+                onClick={!isLiveAiActive ? () => setShowLlmSettings(true) : undefined}
+                title={!isLiveAiActive ? 'Click to add Sarvam / Gemini API key for live AI answers' : 'Live Generative AI active'}
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '5px',
+                  fontSize: '0.7rem',
+                  fontWeight: 700,
+                  padding: '2px 9px',
+                  borderRadius: '999px',
+                  background: isLiveAiActive ? '#F6F8F1' : '#FDF5DF',
+                  color: isLiveAiActive ? '#4B915C' : '#92400E',
+                  border: isLiveAiActive ? '1px solid #C7DFC2' : '1px solid #F2DC9B',
+                  cursor: !isLiveAiActive ? 'pointer' : 'default'
+                }}
+              >
                 <span style={{
                   width: '6px',
                   height: '6px',
                   borderRadius: '50%',
-                  background: isLiveAiActive ? '#CBEAD1' : '#C98A1A'
+                  background: isLiveAiActive ? '#4B915C' : '#C98A1A'
                 }} />
                 {llmConfig.apiKey
                   ? `${llmConfig.provider.toUpperCase()} Live`
                   : llmStatus.live_llm
                     ? `${llmStatus.provider} Live`
-                    : 'ICAR Hybrid Engine'}
+                    : 'Offline ICAR Mode (Add AI Key)'}
               </span>
             </div>
             <p style={{ color: '#6B7280', fontSize: '0.82rem', margin: '2px 0 0' }}>
@@ -657,15 +669,15 @@ export default function AgronomyAssistantView() {
                 color: '#4B915C'
               }}
             >
+              <option value="sarvam">Sarvam AI (Recommended — dashboard.sarvam.ai)</option>
               <option value="gemini">Google Gemini (aistudio.google.com)</option>
-              <option value="sarvam">Sarvam AI (dashboard.sarvam.ai)</option>
               <option value="groq">Groq Llama 3.3 (console.groq.com)</option>
               <option value="openai">OpenAI GPT-4o-mini</option>
               <option value="openrouter">OpenRouter</option>
             </select>
             <input
               type="password"
-              placeholder="Paste API key (e.g. AIza... or gsk_...)"
+              placeholder="Paste Sarvam AI (sk_...) or Gemini (AIza...) key"
               value={llmConfig.apiKey}
               onChange={(e) => setLlmConfig({ ...llmConfig, apiKey: e.target.value })}
               style={{

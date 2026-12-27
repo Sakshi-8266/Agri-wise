@@ -607,7 +607,7 @@ class RAGAssistantService:
 
     def get_llm_status(self) -> Dict[str, Any]:
         """Checks which live Generative AI provider is active."""
-        if self._valid_key(os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY")):
+        if not getattr(self, "_gemini_suspended", False) and self._valid_key(os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY")):
             return {"live_llm": True, "provider": "gemini", "model": os.getenv("GEMINI_MODEL", "gemini-2.0-flash")}
         if self._valid_key(os.getenv("SARVAM_API_KEY")):
             return {"live_llm": True, "provider": "sarvam", "model": os.getenv("SARVAM_MODEL", "sarvam-105b-conversations")}
@@ -711,15 +711,16 @@ class RAGAssistantService:
         }
         reply_lang = lang_prompts.get(lang_code, "English")
         system_prompt = (
-            f"You are Rakshak AI, a knowledgeable, helpful Indian agricultural scientist and agronomist.\n"
-            f"Farmer: {farmer_name} | Selected Location: {location_name} ({lat:.2f}°N, {lon:.2f}°E).\n"
+            f"You are Rakshak AI, an expert Indian agricultural scientist and agronomist.\n"
+            f"Farmer: {farmer_name} | Region: {location_name} ({lat:.2f}°N, {lon:.2f}°E).\n"
             f"{f'Registered Farm Context: {farmer_context}' if farmer_context else ''}\n"
-            f"{weather_summary}\n"
-            f"INSTRUCTIONS:\n"
-            f"1. Reply in {reply_lang}. Answer the user's exact question directly, naturally, and thoroughly.\n"
-            f"2. Provide specific Indian varieties, dosages (per acre/litre), seasonal timings, or practical steps tailored to {location_name}.\n"
-            f"3. NEVER repeat canned weather alerts or unrelated crops if the user did not ask about them.\n"
-            f"4. Ground your answer with these verified ICAR references where relevant:\n{docs_context}"
+            f"{f'Optional Local Weather (mention ONLY if relevant to weather/irrigation/spraying): {weather_summary}' if weather_summary else ''}\n"
+            f"STRICT RESPONSE RULES:\n"
+            f"1. Reply in {reply_lang}.\n"
+            f"2. Lead IMMEDIATELY in the first 1-2 lines with the exact, direct answer to the user's specific question (exact chemical/variety/NPK dosage per acre or liter, timing, or direct fact).\n"
+            f"3. Do NOT start with greetings like 'Namaste', 'Hello', or repeating back the user's location/weather unless the user asked about weather.\n"
+            f"4. Keep the answer concise, structured in clean bullet points, and directly focused on what was asked.\n"
+            f"5. Reference these ICAR notes only when directly relevant:\n{docs_context}"
         )
 
         # 1. Try Gemini REST API (Google AI Studio AIza... or Vertex AI Express AQ....)
@@ -792,7 +793,7 @@ class RAGAssistantService:
                         "Authorization": f"Bearer {sarvam_key}",
                         "Content-Type": "application/json",
                     },
-                    json={"model": sarvam_model, "messages": messages, "temperature": 0.4, "max_tokens": 900},
+                    json={"model": sarvam_model, "messages": messages, "temperature": 0.25, "max_tokens": 650},
                     timeout=15,
                 )
                 if resp.status_code == 200:
@@ -1056,11 +1057,11 @@ class RAGAssistantService:
 
         body = "\n\n".join(sections)
         if is_hindi:
-            header = f"नमस्ते {farmer_name} जी!\n\n🌾 **{crop} ({info['hi']}) — ICAR वैज्ञानिक कृषि सलाह ({location_name})**:\n\n"
-            footer = "\n\n💡 किसी विशेष रोग की दवा, प्रति एकड़ खाद की मात्रा या सिंचाई समय के बारे में आगे पूछ सकते हैं।"
+            header = f"🌾 **{crop} ({info['hi']}) — {location_name}**:\n\n"
+            footer = ""
         else:
-            header = f"Namaste {farmer_name} ji!\n\n🌾 **{crop} ({info['hi']}) — ICAR Agronomic Guidance ({location_name})**:\n\n"
-            footer = "\n\n💡 Ask if you need exact acre-wise fertilizer bag counts, organic spray recipes, or local mandi forecasts."
+            header = f"🌾 **{crop} ({info['hi']}) — {location_name}**:\n\n"
+            footer = ""
 
         sources = [
             {
