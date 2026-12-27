@@ -1,6 +1,7 @@
 import { generateOfflineAgronomyReply } from './data/localAgronomyFallback';
 
 const ENV_RAW_BASE = (import.meta.env.VITE_API_BASE_URL || import.meta.env.VITE_API_URL || '').trim();
+const DEFAULT_PRODUCTION_BACKEND = 'https://agri-wise.onrender.com';
 
 function normalizeBackendOrigin(raw) {
   const cleaned = String(raw || '').trim().replace(/\/+$/, '').replace(/\/api\/v1$/i, '');
@@ -17,7 +18,13 @@ function getApiRuntimeConfig() {
   } catch {
     // ignore storage errors
   }
-  const cleanOrigin = normalizeBackendOrigin(override) || normalizeBackendOrigin(ENV_RAW_BASE);
+  const isLocalHost =
+    typeof window !== 'undefined' &&
+    (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+  const cleanOrigin =
+    normalizeBackendOrigin(override) ||
+    normalizeBackendOrigin(ENV_RAW_BASE) ||
+    (!isLocalHost ? DEFAULT_PRODUCTION_BACKEND : '');
   const hasRemote = Boolean(cleanOrigin);
   return {
     hasRemote,
@@ -98,17 +105,40 @@ export const api = {
     const method = (options.method || 'GET').toUpperCase();
     const { hasRemote, apiBase } = getApiRuntimeConfig();
 
+    const isWakeupEndpoint =
+      method === 'GET' ||
+      endpoint.startsWith('/auth/login') ||
+      endpoint.startsWith('/assistant/');
+
     let res = null;
-    try {
-      res = await fetch(`${apiBase}${endpoint}`, {
-        ...options,
-        headers
-      });
-    } catch (fetchErr) {
-      res = null;
-      if (hasRemote || !isLocalHost) {
-        throw new Error(fetchErr.message || 'Unable to connect to Agriwise backend API. Please check your internet connection or verify the backend service status.');
+    let lastFetchErr = null;
+    const maxRemoteAttempts = hasRemote && isWakeupEndpoint ? 4 : 1;
+
+    for (let attempt = 0; attempt < maxRemoteAttempts; attempt++) {
+      try {
+        res = await fetch(`${apiBase}${endpoint}`, {
+          ...options,
+          headers
+        });
+        lastFetchErr = null;
+        if (!(hasRemote && isWakeupEndpoint && [502, 503, 504].includes(res.status))) {
+          break;
+        }
+      } catch (fetchErr) {
+        res = null;
+        lastFetchErr = fetchErr;
+        if (!hasRemote) break;
       }
+      if (attempt + 1 < maxRemoteAttempts) {
+        await new Promise((r) => setTimeout(r, 2200 + attempt * 1000));
+      }
+    }
+
+    if (!res && lastFetchErr && (hasRemote || !isLocalHost)) {
+      throw new Error(
+        lastFetchErr.message ||
+          'Unable to connect to Agriwise backend API. Render may be waking up—please wait a few seconds and retry.'
+      );
     }
 
     const isProxyDown = (r) =>
@@ -117,16 +147,6 @@ export const api = {
       r.status === 503 ||
       r.status === 504 ||
       (r.status === 500 && !(r.headers.get('content-type') || '').includes('application/json'));
-
-    // Handle Render free-tier cold start (502/503/504) cleanly on idempotent GETs
-    if (hasRemote && method === 'GET' && res && [502, 503, 504].includes(res.status)) {
-      await new Promise((r) => setTimeout(r, 2200));
-      try {
-        res = await fetch(`${apiBase}${endpoint}`, { ...options, headers });
-      } catch {
-        // fall through to normal error handling
-      }
-    }
 
     if (!hasRemote && isLocalHost && isProxyDown(res)) {
       const maxAttempts = method === 'GET' ? 6 : 3;

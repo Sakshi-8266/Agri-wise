@@ -39,13 +39,22 @@ export default function App() {
   const [showProfileModal, setShowProfileModal] = useState(false);
   const [showLogoutModal, setShowLogoutModal] = useState(false);
   const [backendConfigNeeded, setBackendConfigNeeded] = useState(false);
-  const [backendUrlInput, setBackendUrlInput] = useState('');
+  const [backendUrlInput, setBackendUrlInput] = useState('https://agri-wise.onrender.com');
   const [backendUrlStatus, setBackendUrlStatus] = useState('');
   const [connectingBackend, setConnectingBackend] = useState(false);
 
   useEffect(() => {
     const onConfigNeeded = () => setBackendConfigNeeded(true);
     window.addEventListener('agriwise:backend-config-needed', onConfigNeeded);
+
+    // Pre-warm remote Render backend on initial mount if configured
+    if (api.hasConfiguredRemoteBackend()) {
+      const origin = api.getEffectiveApiBase().replace(/\/api\/v1$/i, '');
+      if (origin.startsWith('http')) {
+        fetch(`${origin}/health`).catch(() => {});
+      }
+    }
+
     return () => window.removeEventListener('agriwise:backend-config-needed', onConfigNeeded);
   }, []);
 
