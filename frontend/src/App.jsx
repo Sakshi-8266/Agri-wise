@@ -51,13 +51,18 @@ export default function App() {
     }
   }, [theme]);
 
-  // Open auth modal if activeTab is 'login', or redirect deprecated tab
+  // Open auth modal if activeTab is 'login', redirect deprecated tab, and smoothly scroll to top on view change
   useEffect(() => {
     if (activeTab === 'login') {
       setShowAuthModal(true);
       setActiveTab(currentUser ? 'overview' : 'landing');
+      return;
     } else if (activeTab === 'recommendations') {
       setActiveTab('overview');
+      return;
+    }
+    if (typeof window !== 'undefined') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   }, [activeTab, currentUser]);
 
@@ -263,7 +268,10 @@ export default function App() {
               onRoleSwitch={handleRoleSwitch}
               onLogout={handleLogout}
               onOpenLogin={() => setShowAuthModal(true)}
-              activeTabLabel={activeTabObj?.label}
+              activeTabLabel={
+                activeTabObj?.label ||
+                (activeTab === 'create-product' ? t('nav.createProduct', 'Create a Product') : undefined)
+              }
               showProfileModal={showProfileModal}
               setShowProfileModal={setShowProfileModal}
             />
