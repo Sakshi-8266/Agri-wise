@@ -68,7 +68,14 @@ export default function RakshakFabWidget() {
         }
         if (transcript) setInput(transcript);
       };
-      recognition.onerror = () => setIsListening(false);
+      recognition.onerror = (event) => {
+        setIsListening(false);
+        if (event?.error === 'network') {
+          setErrorState('Browser speech was blocked (Brave/offline) and SARVAM_API_KEY is not active on Render yet. Switch to Voice Copilot ⚙️ Settings to paste your key or type below.');
+        } else if (event?.error === 'not-allowed' || event?.error === 'service-not-allowed') {
+          setErrorState('Microphone permission blocked by browser settings.');
+        }
+      };
       recognition.onend = () => setIsListening(false);
 
       recognitionRef.current = recognition;
@@ -91,7 +98,7 @@ export default function RakshakFabWidget() {
       const sttRes = await api.transcribeVoiceAudio(
         blob,
         currentLanguageObj?.code || 'hi',
-        { sarvam_api_key: sessionStorage.getItem('agriwise_sarvam_key') || undefined },
+        { sarvam_api_key: sessionStorage.getItem('agriwise_sarvam_key') || localStorage.getItem('agriwise_sarvam_key') || undefined },
         filename
       );
       if (sttRes?.success && sttRes.transcript) {
@@ -158,8 +165,8 @@ export default function RakshakFabWidget() {
     try {
       const ttsRes = await api.synthesizeVoiceSpeech(text, {
         language: currentLanguageObj?.code || 'hi',
-        speaker: sessionStorage.getItem('agriwise_sarvam_speaker') || 'shubh',
-        sarvam_api_key: sessionStorage.getItem('agriwise_sarvam_key') || undefined,
+        speaker: sessionStorage.getItem('agriwise_sarvam_speaker') || localStorage.getItem('agriwise_sarvam_speaker') || 'shubh',
+        sarvam_api_key: sessionStorage.getItem('agriwise_sarvam_key') || localStorage.getItem('agriwise_sarvam_key') || undefined,
       });
       if (ttsRes?.success && ttsRes?.audio_base64) {
         const audio = getSharedAudioElement();

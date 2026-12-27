@@ -57,14 +57,20 @@ export default function VoiceAssistant({ variant = 'compact' }) {
   const [lastAiResponseText, setLastAiResponseText] = useState('');
 
   // Optional session keys for Gemini & Sarvam AI + optional Render Backend URL override
-  const [sarvamKey, setSarvamKey] = useState(() => sessionStorage.getItem('agriwise_sarvam_key') || '');
-  const [sarvamSpeaker, setSarvamSpeaker] = useState(() => sessionStorage.getItem('agriwise_sarvam_speaker') || 'shubh');
+  const [sarvamKey, setSarvamKey] = useState(
+    () => sessionStorage.getItem('agriwise_sarvam_key') || localStorage.getItem('agriwise_sarvam_key') || ''
+  );
+  const [sarvamSpeaker, setSarvamSpeaker] = useState(
+    () => sessionStorage.getItem('agriwise_sarvam_speaker') || localStorage.getItem('agriwise_sarvam_speaker') || 'shubh'
+  );
   const [backendUrlOverride, setBackendUrlOverride] = useState(() => {
     try { return localStorage.getItem('agriwise_api_base_url') || ''; } catch { return ''; }
   });
   const [geminiKey, setGeminiKey] = useState(() => {
     try {
-      const saved = JSON.parse(sessionStorage.getItem('agriwise_llm_config') || '{}');
+      const saved = JSON.parse(
+        sessionStorage.getItem('agriwise_llm_config') || localStorage.getItem('agriwise_llm_config') || '{}'
+      );
       return saved.provider === 'gemini' ? (saved.apiKey || '') : '';
     } catch {
       return '';
@@ -78,6 +84,7 @@ export default function VoiceAssistant({ variant = 'compact' }) {
   const isSpeakingRef = useRef(false);
   const sessionActiveRef = useRef(false);
   const isMutedRef = useRef(isMuted);
+  const voiceConfigRef = useRef(null);
 
   useEffect(() => {
     isMutedRef.current = isMuted;
@@ -127,7 +134,12 @@ export default function VoiceAssistant({ variant = 'compact' }) {
         api.getVoiceFarmerContext(locLabel, location?.latitude, location?.longitude).catch(() => null),
       ]);
 
-      if (cfg) setVoiceConfig(cfg);
+      if (cfg) {
+        voiceConfigRef.current = cfg;
+        setVoiceConfig(cfg);
+      } else {
+        voiceConfigRef.current = null;
+      }
       if (ctx) setFarmerContext(ctx);
 
       const farmerName = (ctx?.farmer_name || 'Ramesh Patel').replace(/\(.*?\)/g, '').trim();
@@ -153,19 +165,31 @@ export default function VoiceAssistant({ variant = 'compact' }) {
   const handleSaveVoiceKeys = () => {
     const cleanSarvam = sarvamKey.trim();
     const cleanGemini = geminiKey.trim();
-    if (cleanSarvam) {
-      sessionStorage.setItem('agriwise_sarvam_key', cleanSarvam);
-    } else {
-      sessionStorage.removeItem('agriwise_sarvam_key');
-    }
-    sessionStorage.setItem('agriwise_sarvam_speaker', sarvamSpeaker);
+    try {
+      if (cleanSarvam) {
+        sessionStorage.setItem('agriwise_sarvam_key', cleanSarvam);
+        localStorage.setItem('agriwise_sarvam_key', cleanSarvam);
+      } else {
+        sessionStorage.removeItem('agriwise_sarvam_key');
+        localStorage.removeItem('agriwise_sarvam_key');
+      }
+      sessionStorage.setItem('agriwise_sarvam_speaker', sarvamSpeaker);
+      localStorage.setItem('agriwise_sarvam_speaker', sarvamSpeaker);
 
-    if (cleanGemini) {
-      sessionStorage.setItem('agriwise_llm_config', JSON.stringify({ provider: 'gemini', apiKey: cleanGemini }));
-    } else if (!cleanSarvam) {
-      sessionStorage.removeItem('agriwise_llm_config');
-    } else {
-      sessionStorage.setItem('agriwise_llm_config', JSON.stringify({ provider: 'sarvam', apiKey: cleanSarvam }));
+      if (cleanGemini) {
+        const serialized = JSON.stringify({ provider: 'gemini', apiKey: cleanGemini });
+        sessionStorage.setItem('agriwise_llm_config', serialized);
+        localStorage.setItem('agriwise_llm_config', serialized);
+      } else if (!cleanSarvam) {
+        sessionStorage.removeItem('agriwise_llm_config');
+        localStorage.removeItem('agriwise_llm_config');
+      } else {
+        const serialized = JSON.stringify({ provider: 'sarvam', apiKey: cleanSarvam });
+        sessionStorage.setItem('agriwise_llm_config', serialized);
+        localStorage.setItem('agriwise_llm_config', serialized);
+      }
+    } catch {
+      // ignore storage errors
     }
     api.setBackendUrlOverride(backendUrlOverride);
     setConnectionError(null);
@@ -246,11 +270,12 @@ export default function VoiceAssistant({ variant = 'compact' }) {
     setLiveSpeechText('');
 
     // Re-check voice config if it wasn't loaded yet or server keys weren't detected earlier
-    let cfg = voiceConfig;
+    let cfg = voiceConfigRef.current || voiceConfig;
     if (!cfg || (!cfg.has_sarvam && !cfg.has_gemini)) {
       const freshCfg = await api.getVoiceConfig().catch(() => null);
       if (freshCfg) {
         cfg = freshCfg;
+        voiceConfigRef.current = freshCfg;
         setVoiceConfig(freshCfg);
       }
     }
@@ -290,14 +315,14 @@ export default function VoiceAssistant({ variant = 'compact' }) {
     // 3. Fallback Path: Browser Web SpeechRecognition (when no server STT key is configured)
     const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!SpeechRec) {
-      setConnectionError('Speech recognition is unavailable in this browser. Configure Sarvam AI key or type below.');
+      setConnectionError('Speech recognition is unavailable in this browser. Open ⚙️ Settings above to add a Sarvam AI key, or type below.');
       return;
     }
 
-    startBrowserSpeechLoop(SpeechRec);
+    startBrowserSpeechLoop(SpeechRec, cfg);
   };
 
-  const startBrowserSpeechLoop = (SpeechRec) => {
+  const startBrowserSpeechLoop = (SpeechRec, resolvedCfg = voiceConfigRef.current) => {
     try {
       if (recognitionRef.current) {
         try { recognitionRef.current.abort(); } catch {}
@@ -358,14 +383,16 @@ export default function VoiceAssistant({ variant = 'compact' }) {
             typeof window !== 'undefined' &&
             (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
           const hasRemoteBackend = api.hasConfiguredRemoteBackend();
-          const msg = !voiceConfig && !isLocal && !hasRemoteBackend
+          const activeCfg = resolvedCfg || voiceConfigRef.current;
+          const sarvamAvailableNow = Boolean(activeCfg?.has_sarvam || sarvamKey.trim().length > 10);
+          const msg = !activeCfg && !isLocal && !hasRemoteBackend
             ? 'Live site has no Backend API URL configured (VITE_API_BASE_URL is missing on Vercel), and browser speech is blocked/offline. Open ⚙️ Settings to paste your Render backend URL, or type below.'
-            : !voiceConfig && !isLocal && hasRemoteBackend
+            : !activeCfg && !isLocal && hasRemoteBackend
               ? `Could not reach backend server (${api.getEffectiveApiBase()} — Render may be waking up or offline) and browser speech is blocked. Wait 30s and tap Mic again, or type below.`
-              : !voiceConfig && !sarvamKey.trim()
+              : !activeCfg && !sarvamKey.trim()
                 ? 'Local backend server is unreachable and browser Web Speech is offline/blocked. Ensure backend is running (`npm run dev`), or type below.'
-                : !hasSarvamVoice
-                  ? 'Browser speech is blocked/offline and no Sarvam API key is active on the server. Add SARVAM_API_KEY on Render or in ⚙️ Settings above, or type below.'
+                : !sarvamAvailableNow
+                  ? 'Browser speech is blocked (Brave/offline) and SARVAM_API_KEY is not set on Render yet. Tap ⚙️ Settings to paste your Sarvam key (`sk_...`) or set it on Render, or type below (AI text chat works!).'
                   : 'Network error: neither Sarvam AI nor browser speech could connect. Check your internet connection or type below.';
           setConnectionError(msg);
           sessionActiveRef.current = false;
@@ -950,12 +977,54 @@ export default function VoiceAssistant({ variant = 'compact' }) {
             border: '1px solid #FCA5A5',
             color: '#B91C1C',
             borderRadius: '8px',
-            padding: '5px 10px',
+            padding: '7px 10px',
             fontSize: '0.72rem',
             textAlign: 'center',
-            maxWidth: '94%'
+            maxWidth: '94%',
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            gap: '6px'
           }}>
-            {connectionError}
+            <span>{connectionError}</span>
+            <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap', justifyContent: 'center' }}>
+              {!hasSarvamVoice && (
+                <button
+                  type="button"
+                  onClick={() => setShowConfigDrawer(true)}
+                  style={{
+                    background: '#FFFFFF',
+                    color: '#991B1B',
+                    border: '1px solid #FCA5A5',
+                    borderRadius: '999px',
+                    padding: '3px 10px',
+                    fontSize: '0.68rem',
+                    fontWeight: 700,
+                    cursor: 'pointer'
+                  }}
+                >
+                  Open ⚙️ Sarvam Key Settings
+                </button>
+              )}
+              {!voiceConfig && (
+                <button
+                  type="button"
+                  onClick={loadConfigAndContext}
+                  style={{
+                    background: '#DC2626',
+                    color: '#FFFFFF',
+                    border: 'none',
+                    borderRadius: '999px',
+                    padding: '3px 10px',
+                    fontSize: '0.68rem',
+                    fontWeight: 700,
+                    cursor: 'pointer'
+                  }}
+                >
+                  Reconnect Backend
+                </button>
+              )}
+            </div>
           </div>
         )}
       </div>
@@ -983,26 +1052,46 @@ export default function VoiceAssistant({ variant = 'compact' }) {
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
-            gap: '8px'
+            gap: '8px',
+            flexWrap: 'wrap'
           }}>
-            <span>{connectionError}</span>
-            <button
-              type="button"
-              onClick={handleStartCall}
-              style={{
-                background: '#DC2626',
-                color: '#FFFFFF',
-                border: 'none',
-                borderRadius: '999px',
-                padding: '3px 9px',
-                fontSize: '0.68rem',
-                fontWeight: 700,
-                cursor: 'pointer',
-                flexShrink: 0
-              }}
-            >
-              Speak Again
-            </button>
+            <span style={{ flex: 1, minWidth: '180px' }}>{connectionError}</span>
+            <div style={{ display: 'flex', gap: '6px', flexShrink: 0 }}>
+              {!hasSarvamVoice && (
+                <button
+                  type="button"
+                  onClick={() => setShowConfigDrawer(true)}
+                  style={{
+                    background: '#FFFFFF',
+                    color: '#991B1B',
+                    border: '1px solid #FCA5A5',
+                    borderRadius: '999px',
+                    padding: '3px 9px',
+                    fontSize: '0.68rem',
+                    fontWeight: 700,
+                    cursor: 'pointer'
+                  }}
+                >
+                  ⚙️ Settings
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={handleStartCall}
+                style={{
+                  background: '#DC2626',
+                  color: '#FFFFFF',
+                  border: 'none',
+                  borderRadius: '999px',
+                  padding: '3px 9px',
+                  fontSize: '0.68rem',
+                  fontWeight: 700,
+                  cursor: 'pointer'
+                }}
+              >
+                Speak Again
+              </button>
+            </div>
           </div>
         )}
         {visibleMessages.map((m, idx) => {

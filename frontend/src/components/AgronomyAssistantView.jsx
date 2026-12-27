@@ -57,7 +57,10 @@ export default function AgronomyAssistantView() {
   const [showLlmSettings, setShowLlmSettings] = useState(false);
   const [llmConfig, setLlmConfig] = useState(() => {
     try {
-      return JSON.parse(sessionStorage.getItem('agriwise_llm_config')) || { provider: 'gemini', apiKey: '' };
+      return (
+        JSON.parse(sessionStorage.getItem('agriwise_llm_config') || localStorage.getItem('agriwise_llm_config') || 'null') ||
+        { provider: 'gemini', apiKey: '' }
+      );
     } catch {
       return { provider: 'gemini', apiKey: '' };
     }
@@ -98,10 +101,17 @@ export default function AgronomyAssistantView() {
 
   const handleSaveLlmKey = () => {
     const cleaned = (llmConfig.apiKey || '').trim();
-    if (cleaned) {
-      sessionStorage.setItem('agriwise_llm_config', JSON.stringify({ provider: llmConfig.provider, apiKey: cleaned }));
-    } else {
-      sessionStorage.removeItem('agriwise_llm_config');
+    try {
+      if (cleaned) {
+        const serialized = JSON.stringify({ provider: llmConfig.provider, apiKey: cleaned });
+        sessionStorage.setItem('agriwise_llm_config', serialized);
+        localStorage.setItem('agriwise_llm_config', serialized);
+      } else {
+        sessionStorage.removeItem('agriwise_llm_config');
+        localStorage.removeItem('agriwise_llm_config');
+      }
+    } catch {
+      // ignore storage errors
     }
     setShowLlmSettings(false);
   };
@@ -309,8 +319,8 @@ export default function AgronomyAssistantView() {
     try {
       const ttsRes = await api.synthesizeVoiceSpeech(text, {
         language: currentLanguageObj?.code || 'hi',
-        speaker: sessionStorage.getItem('agriwise_sarvam_speaker') || 'shubh',
-        sarvam_api_key: sessionStorage.getItem('agriwise_sarvam_key') || undefined,
+        speaker: sessionStorage.getItem('agriwise_sarvam_speaker') || localStorage.getItem('agriwise_sarvam_speaker') || 'shubh',
+        sarvam_api_key: sessionStorage.getItem('agriwise_sarvam_key') || localStorage.getItem('agriwise_sarvam_key') || undefined,
       });
       if (ttsRes?.success && ttsRes?.audio_base64) {
         const audio = getSharedAudioElement();
@@ -359,7 +369,14 @@ export default function AgronomyAssistantView() {
         }
         if (transcript) setInput(transcript);
       };
-      recognition.onerror = () => setIsListening(false);
+      recognition.onerror = (event) => {
+        setIsListening(false);
+        if (event?.error === 'network') {
+          setErrorState('Browser speech was blocked (Brave/offline) and SARVAM_API_KEY is not active on Render yet. Set SARVAM_API_KEY on Render or in Voice Copilot ⚙️ Settings, or type your question below.');
+        } else if (event?.error === 'not-allowed' || event?.error === 'service-not-allowed') {
+          setErrorState('Microphone permission blocked by browser settings.');
+        }
+      };
       recognition.onend = () => setIsListening(false);
 
       recognitionRef.current = recognition;
@@ -383,7 +400,7 @@ export default function AgronomyAssistantView() {
         blob,
         currentLanguageObj?.code || 'hi',
         {
-          sarvam_api_key: sessionStorage.getItem('agriwise_sarvam_key') || undefined,
+          sarvam_api_key: sessionStorage.getItem('agriwise_sarvam_key') || localStorage.getItem('agriwise_sarvam_key') || undefined,
           gemini_api_key: llmConfig?.provider === 'gemini' ? llmConfig?.apiKey : undefined,
         },
         filename

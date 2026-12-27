@@ -112,7 +112,7 @@ export const api = {
 
     let res = null;
     let lastFetchErr = null;
-    const maxRemoteAttempts = hasRemote && isWakeupEndpoint ? 4 : 1;
+    const maxRemoteAttempts = hasRemote && isWakeupEndpoint ? 8 : 1;
 
     for (let attempt = 0; attempt < maxRemoteAttempts; attempt++) {
       try {
@@ -130,7 +130,7 @@ export const api = {
         if (!hasRemote) break;
       }
       if (attempt + 1 < maxRemoteAttempts) {
-        await new Promise((r) => setTimeout(r, 2200 + attempt * 1000));
+        await new Promise((r) => setTimeout(r, Math.min(6000, 1800 + attempt * 800)));
       }
     }
 
@@ -441,7 +441,7 @@ export const api = {
   async chatAssistant(message, conversation_id, context = {}) {
     let savedLlm = {};
     try {
-      const raw = sessionStorage.getItem('agriwise_llm_config');
+      const raw = sessionStorage.getItem('agriwise_llm_config') || localStorage.getItem('agriwise_llm_config');
       if (raw) savedLlm = JSON.parse(raw);
     } catch {
       savedLlm = {};
