@@ -11,7 +11,8 @@ for p in (str(backend_dir), str(root_dir)):
 
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
 from sqlalchemy import text
 from .config import settings
 from .database import engine, Base, SessionLocal
@@ -57,7 +58,7 @@ origins = list(settings.ALLOWED_ORIGINS)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=origins if "*" not in origins else ["*"],
-    allow_origin_regex=r"https?://(localhost|127\.0\.0\.1)(:\d+)?|https://.*\.vercel\.app|https://.*\.onrender\.com",
+    allow_origin_regex=r"https?://(localhost|127\.0\.0\.1)(:\d+)?|https://.*\.(vercel\.app|onrender\.com|netlify\.app|pages\.dev)",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -89,8 +90,14 @@ app.include_router(admin_router, prefix=settings.API_V1_STR)
 app.include_router(decision_support_router, prefix=settings.API_V1_STR)
 app.include_router(delivery_router, prefix=settings.API_V1_STR)
 
+_frontend_dist = root_dir / "frontend" / "dist"
+_frontend_index = _frontend_dist / "index.html"
+
+
 @app.get("/")
 def root():
+    if _frontend_index.exists():
+        return FileResponse(str(_frontend_index))
     return {
         "platform": "Agri-Wise (Agrovia)",
         "tagline": "AI-Powered Smart Agriculture, Farm Management, and Market Intelligence Platform",
@@ -115,6 +122,25 @@ def health_check():
         "version": settings.VERSION,
         "database": db_status
     }
+
+
+@app.api_route("/api/{rest_of_path:path}", methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"])
+def api_not_found(rest_of_path: str):
+    return JSONResponse(status_code=404, content={"detail": f"API route not found: /api/{rest_of_path}"})
+
+
+# Optionally serve built React frontend when deployed as a single full-stack Render service
+if _frontend_index.exists():
+    _assets_dir = _frontend_dist / "assets"
+    if _assets_dir.exists():
+        app.mount("/assets", StaticFiles(directory=str(_assets_dir)), name="frontend-assets")
+
+    @app.get("/{full_path:path}", include_in_schema=False)
+    def serve_spa_frontend(full_path: str):
+        candidate = _frontend_dist / full_path
+        if full_path and candidate.exists() and candidate.is_file():
+            return FileResponse(str(candidate))
+        return FileResponse(str(_frontend_index))
 
 if __name__ == "__main__":
     import uvicorn

@@ -1,0 +1,4 @@
+{
+  "detail": "Backend API URL is not configured on this static deployment. Set VITE_API_BASE_URL in Vercel Environment Variables to your Render backend HTTPS URL.",
+  "code": "BACKEND_URL_MISSING"
+}

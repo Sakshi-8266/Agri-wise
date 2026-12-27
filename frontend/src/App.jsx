@@ -25,9 +25,9 @@ import { ToastProvider } from './context/ToastContext';
 import { api, DEMO_ACCOUNTS } from './api';
 import { useLanguage } from './i18n/LanguageContext';
 import { 
-  Home, Activity, Layers, Camera, CloudSun, 
+  Activity, Layers, Camera, CloudSun, 
   TrendingUp, ShoppingBag, Package, Users, ShieldAlert,
-  Truck, Navigation, CheckCircle2, Sprout
+  Truck, Navigation, CheckCircle2, Sprout, Server, X
 } from 'lucide-react';
 
 export default function App() {
@@ -38,6 +38,32 @@ export default function App() {
   const [showAuthModal, setShowAuthModal] = useState(false);
   const [showProfileModal, setShowProfileModal] = useState(false);
   const [showLogoutModal, setShowLogoutModal] = useState(false);
+  const [backendConfigNeeded, setBackendConfigNeeded] = useState(false);
+  const [backendUrlInput, setBackendUrlInput] = useState('');
+  const [backendUrlStatus, setBackendUrlStatus] = useState('');
+  const [connectingBackend, setConnectingBackend] = useState(false);
+
+  useEffect(() => {
+    const onConfigNeeded = () => setBackendConfigNeeded(true);
+    window.addEventListener('agriwise:backend-config-needed', onConfigNeeded);
+    return () => window.removeEventListener('agriwise:backend-config-needed', onConfigNeeded);
+  }, []);
+
+  const handleSaveBackendUrl = async (e) => {
+    e.preventDefault();
+    setBackendUrlStatus('');
+    setConnectingBackend(true);
+    try {
+      await api.testBackendHealth(backendUrlInput);
+      api.setBackendUrlOverride(backendUrlInput);
+      setBackendConfigNeeded(false);
+      window.location.reload();
+    } catch (err) {
+      setBackendUrlStatus(err.message || 'Could not reach /health on that URL.');
+    } finally {
+      setConnectingBackend(false);
+    }
+  };
 
   // Auto-login default demo farmer on first load
   useEffect(() => {
@@ -347,6 +373,62 @@ export default function App() {
         onExitToLanding={handleExitToLanding}
         currentUser={currentUser}
       />
+
+      {/* Deployed Static Frontend Backend Setup Banner (Only shown if deployed without VITE_API_BASE_URL) */}
+      {backendConfigNeeded && (
+        <div
+          style={{
+            position: 'fixed',
+            bottom: '20px',
+            left: '20px',
+            zIndex: 9998,
+            maxWidth: '460px',
+            width: 'calc(100vw - 40px)',
+            background: '#FFFFFF',
+            border: '1.5px solid #C68314',
+            borderRadius: '16px',
+            boxShadow: '0 16px 40px rgba(29, 34, 27, 0.22)',
+            padding: '16px 18px',
+          }}
+        >
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '10px', marginBottom: '8px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <Server size={18} color="#C68314" />
+              <strong style={{ fontSize: '0.88rem', color: '#1D221B' }}>Connect Deployed Backend API</strong>
+            </div>
+            <button
+              type="button"
+              onClick={() => setBackendConfigNeeded(false)}
+              style={{ background: 'transparent', border: 'none', cursor: 'pointer', color: '#4E544E', padding: '2px' }}
+              aria-label="Dismiss"
+            >
+              <X size={16} />
+            </button>
+          </div>
+          <p style={{ fontSize: '0.76rem', color: '#4E544E', margin: '0 0 10px', lineHeight: 1.45 }}>
+            This static deployment has no <code>VITE_API_BASE_URL</code> configured. Paste your live Render backend URL below (or set <code>VITE_API_BASE_URL</code> in Vercel Environment Variables and redeploy).
+          </p>
+          <form onSubmit={handleSaveBackendUrl} style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+            <input
+              type="url"
+              required
+              className="form-input"
+              value={backendUrlInput}
+              onChange={(e) => setBackendUrlInput(e.target.value)}
+              placeholder="https://agriwise-backend.onrender.com"
+              style={{ flex: 1, minWidth: '200px', padding: '7px 10px', fontSize: '0.8rem' }}
+            />
+            <button type="submit" className="btn-primary" disabled={connectingBackend} style={{ padding: '7px 14px', fontSize: '0.78rem' }}>
+              {connectingBackend ? 'Checking...' : 'Connect'}
+            </button>
+          </form>
+          {backendUrlStatus && (
+            <div style={{ fontSize: '0.72rem', color: '#DC2626', fontWeight: 600, marginTop: '6px' }}>
+              {backendUrlStatus}
+            </div>
+          )}
+        </div>
+      )}
     </ToastProvider>
   );
 }

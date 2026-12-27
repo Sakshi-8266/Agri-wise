@@ -5,6 +5,15 @@
   "framework": "vite",
   "routes": [
     {
+      "src": "/api/.*",
+      "status": 503,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "cache-control": "no-store"
+      },
+      "dest": "/api-unconfigured.json"
+    },
+    {
       "handle": "filesystem"
     },
     {

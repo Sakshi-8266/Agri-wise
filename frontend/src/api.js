@@ -55,6 +55,16 @@ export const api = {
     }
     return clean;
   },
+  async testBackendHealth(url) {
+    const clean = normalizeBackendOrigin(url);
+    if (!clean) throw new Error('Enter a valid https:// Render or API backend URL.');
+    const res = await fetch(`${clean}/health`);
+    const ctype = (res.headers.get('content-type') || '').toLowerCase();
+    if (!res.ok || ctype.includes('text/html')) {
+      throw new Error('URL did not return a healthy JSON /health response.');
+    }
+    return res.json();
+  },
   getToken: () => localStorage.getItem('agriwise_token'),
   setToken: (token) => localStorage.setItem('agriwise_token', token),
   clearToken: () => localStorage.removeItem('agriwise_token'),
@@ -157,18 +167,29 @@ export const api = {
       this.clearUser();
     }
 
+    const notifyBackendConfigNeeded = (message) => {
+      if (typeof window !== 'undefined' && !hasRemote && !isLocalHost) {
+        window.dispatchEvent(new CustomEvent('agriwise:backend-config-needed', { detail: { message } }));
+      }
+    };
+
     if (!res.ok) {
       const errData = await res.json().catch(() => ({
         detail: (res.status === 502 || res.status === 504)
           ? 'Backend API server is waking up or unreachable. Please wait a moment and try again.'
           : res.statusText
       }));
+      if (errData?.code === 'BACKEND_URL_MISSING') {
+        notifyBackendConfigNeeded(errData.detail);
+      }
       throw new Error(errData.detail || 'Network error');
     }
 
     const respType = (res.headers.get('content-type') || '').toLowerCase();
     if (respType.includes('text/html')) {
-      throw new Error('Backend API returned HTML instead of JSON. Check VITE_API_BASE_URL in your deployment settings.');
+      const msg = 'Backend API returned HTML instead of JSON. Check VITE_API_BASE_URL in your deployment settings.';
+      notifyBackendConfigNeeded(msg);
+      throw new Error(msg);
     }
 
     return res.json();
@@ -185,11 +206,22 @@ export const api = {
       this.setUser(data.user);
       return data;
     } catch (err) {
-      // Safe offline demo fallback for demo accounts when backend server is offline
+      // Safe offline demo fallback for demo accounts when backend server is offline or unconfigured
       const normalizedEmail = (email || '').trim().toLowerCase();
       const demoUser = DEMO_PROFILES[normalizedEmail];
-      if (demoUser && (err.message.includes('unreachable') || err.message.includes('Network') || err.message.includes('fetch') || err.message.includes('502') || err.message.includes('504'))) {
-        console.warn('[AgriWise] Backend is offline. Activating offline demo profile for', demoUser.role);
+      const msgLower = (err?.message || '').toLowerCase();
+      const isConnectivityOrConfigErr =
+        msgLower.includes('unreachable') ||
+        msgLower.includes('network') ||
+        msgLower.includes('fetch') ||
+        msgLower.includes('html') ||
+        msgLower.includes('vite_api_base_url') ||
+        msgLower.includes('not configured') ||
+        msgLower.includes('502') ||
+        msgLower.includes('503') ||
+        msgLower.includes('504');
+      if (demoUser && isConnectivityOrConfigErr) {
+        console.warn('[AgriWise] Backend unavailable. Activating offline demo profile for', demoUser.role);
         const demoData = {
           access_token: 'demo-token-' + demoUser.role.toLowerCase(),
           token_type: 'bearer',
@@ -275,8 +307,105 @@ export const api = {
   getCropRecommendation: (req) => api.request('/recommendations/crop', { method: 'POST', body: JSON.stringify(req) }),
   getRecommendationHistory: () => api.request('/recommendations/history'),
 
-  // Weather
-  getWeather: (lat, lon, location) => api.request(`/weather?lat=${lat || 22.5645}&lon=${lon || 72.9289}&location=${encodeURIComponent(location || 'Anand, Gujarat')}`),
+  // Weather (with direct Open-Meteo CORS fallback when deployed without backend)
+  async getWeather(lat, lon, location) {
+    const safeLat = Number(lat) || 28.9845;
+    const safeLon = Number(lon) || 77.7064;
+    const safeLoc = location || 'Meerut, Uttar Pradesh';
+    try {
+      return await api.request(`/weather?lat=${safeLat}&lon=${safeLon}&location=${encodeURIComponent(safeLoc)}`);
+    } catch {
+      const [wxRes, aqiRes] = await Promise.all([
+        fetch(
+          `https://api.open-meteo.com/v1/forecast?latitude=${safeLat}&longitude=${safeLon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,wind_speed_10m&hourly=temperature_2m,precipitation_probability,weather_code,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max&timezone=auto&forecast_days=7`
+        ),
+        fetch(
+          `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${safeLat}&longitude=${safeLon}&current=us_aqi,pm2_5,pm10&timezone=auto`
+        ).catch(() => null),
+      ]);
+      if (!wxRes.ok) throw new Error('Unable to fetch weather forecast');
+      const wx = await wxRes.json();
+      const aq = aqiRes && aqiRes.ok ? await aqiRes.json() : {};
+      const cur = wx.current || {};
+      const daily = wx.daily || {};
+      const hourly = wx.hourly || {};
+      const aqiVal = aq?.current?.us_aqi ?? 95;
+      const condLabel = (code, isDay = 1) => {
+        if (code === 0) return isDay ? 'Clear sky' : 'Clear night sky';
+        if ([1, 2].includes(code)) return 'Partly cloudy';
+        if (code === 3 || code === 45 || code === 48) return 'Overcast';
+        if ([51, 53, 55, 61, 80].includes(code)) return 'Light rain';
+        if ([63, 81].includes(code)) return 'Moderate rain';
+        if ([65, 82].includes(code)) return 'Heavy rain';
+        if ([95, 96, 99].includes(code)) return 'Thunderstorm';
+        return 'Partly cloudy';
+      };
+      const iconName = (code, isDay = 1) => {
+        if (code === 0) return isDay ? 'clear-day' : 'clear-night';
+        if ([1, 2].includes(code)) return isDay ? 'partly-cloudy-day' : 'partly-cloudy-night';
+        if (code === 3 || code === 45 || code === 48) return 'cloudy';
+        if ([95, 96, 99].includes(code)) return 'thunderstorm';
+        return 'rain';
+      };
+      const forecast = (daily.time || []).map((dtStr, i) => {
+        const dObj = new Date(dtStr + 'T12:00:00');
+        const wmo = daily.weather_code?.[i] ?? 1;
+        return {
+          date: dtStr,
+          day: dObj.toLocaleDateString('en-US', { weekday: 'short' }),
+          condition: condLabel(wmo, 1),
+          icon: iconName(wmo, 1),
+          temp_max: daily.temperature_2m_max?.[i] ?? 26,
+          temp_min: daily.temperature_2m_min?.[i] ?? 14,
+          precipitation_mm: daily.precipitation_sum?.[i] ?? 0,
+          precipitation_prob: daily.precipitation_probability_max?.[i] ?? 0,
+        };
+      });
+      const hourlyList = (hourly.time || []).slice(0, 24).map((tStr, i) => {
+        const hr = parseInt(tStr.slice(11, 13), 10);
+        const ampm = hr === 0 ? '12 AM' : hr < 12 ? `${hr} AM` : hr === 12 ? '12 PM' : `${hr - 12} PM`;
+        const wmo = hourly.weather_code?.[i] ?? 1;
+        const isD = hourly.is_day?.[i] ?? 1;
+        return {
+          time: tStr,
+          label: ampm,
+          temp: hourly.temperature_2m?.[i] ?? cur.temperature_2m ?? 22,
+          precip_prob: hourly.precipitation_probability?.[i] ?? 0,
+          condition: condLabel(wmo, isD),
+          icon: iconName(wmo, isD),
+          is_day: Boolean(isD),
+        };
+      });
+      const wCode = cur.weather_code ?? 1;
+      const isDayNow = cur.is_day ?? 1;
+      return {
+        location: safeLoc,
+        latitude: safeLat,
+        longitude: safeLon,
+        temperature: cur.temperature_2m ?? 22,
+        feels_like: cur.apparent_temperature ?? cur.temperature_2m ?? 22,
+        humidity: cur.relative_humidity_2m ?? 60,
+        rainfall: cur.precipitation ?? 0,
+        wind_speed: cur.wind_speed_10m ?? 6,
+        condition: condLabel(wCode, isDayNow),
+        is_day: Boolean(isDayNow),
+        current_icon: iconName(wCode, isDayNow),
+        aqi: aqiVal,
+        aqi_category: aqiVal <= 50 ? 'Good air quality' : aqiVal <= 100 ? 'Fair air quality' : aqiVal <= 200 ? 'Moderate air quality' : 'Poor air quality',
+        pm2_5: aq?.current?.pm2_5 ?? 35,
+        pm10: aq?.current?.pm10 ?? 68,
+        hourly: hourlyList,
+        forecast,
+        agricultural_advisories: [
+          {
+            type: 'Weather Sync',
+            severity: 'INFO',
+            message: `Live Open-Meteo telemetry for ${safeLoc}. Connect your Render backend URL for personalized crop advisories.`,
+          },
+        ],
+      };
+    }
+  },
 
   // Disease
   analyzeDisease: (formData) => api.request('/disease/analyze', { method: 'POST', body: formData }),
