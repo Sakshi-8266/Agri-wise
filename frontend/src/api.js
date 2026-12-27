@@ -119,9 +119,15 @@ export const api = {
     }
 
     if (!hasRemote && isLocalHost && isProxyDown(res)) {
-      const maxAttempts = method === 'GET' ? 6 : 2;
+      const maxAttempts = method === 'GET' ? 6 : 3;
+      const fallbackOrigins = [
+        'http://127.0.0.1:8001',
+        'http://localhost:8001',
+        'http://127.0.0.1:8000',
+        'http://localhost:8000',
+      ];
       for (let attempt = 0; attempt < maxAttempts; attempt++) {
-        for (const fallbackOrigin of ['http://127.0.0.1:8001', 'http://127.0.0.1:8000']) {
+        for (const fallbackOrigin of fallbackOrigins) {
           try {
             const candidate = await fetch(`${fallbackOrigin}/api/v1${endpoint}`, {
               ...options,
@@ -132,7 +138,7 @@ export const api = {
               break;
             }
           } catch {
-            // Backend still booting
+            // Backend still booting or port not active
           }
         }
         if (res && !isProxyDown(res)) break;

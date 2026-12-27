@@ -9,8 +9,9 @@ for p in (str(backend_dir), str(root_dir)):
     if p not in sys.path:
         sys.path.insert(0, p)
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 from sqlalchemy import text
 from .config import settings
 from .database import engine, Base, SessionLocal
@@ -61,6 +62,15 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+
+@app.exception_handler(Exception)
+async def global_exception_handler(request: Request, exc: Exception):
+    """Always return JSON on unhandled exceptions so frontend/proxy never misclassifies them as unreachable."""
+    return JSONResponse(
+        status_code=500,
+        content={"detail": f"Internal server error: {str(exc)}"},
+    )
 
 # Register All Routers under API_V1_STR
 app.include_router(auth_router, prefix=settings.API_V1_STR)
