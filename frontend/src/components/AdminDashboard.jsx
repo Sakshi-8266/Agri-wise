@@ -55,7 +55,7 @@ export default function AdminDashboard() {
 
   if (loading) {
     return (
-      <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '60vh', padding: '24px' }}>
+      <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '72vh', width: '100%', padding: '24px' }}>
         <WavyProgressLoader text="Loading platform telemetry & governance audit..." />
       </div>
     );

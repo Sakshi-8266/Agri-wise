@@ -27,7 +27,7 @@ import { useLanguage } from './i18n/LanguageContext';
 import { 
   Home, Activity, Layers, Camera, CloudSun, 
   TrendingUp, ShoppingBag, Package, Users, ShieldAlert,
-  Truck, Navigation, CheckCircle2, Sprout, Plus
+  Truck, Navigation, CheckCircle2, Sprout
 } from 'lucide-react';
 
 export default function App() {
@@ -123,7 +123,6 @@ export default function App() {
           items: [
             { id: 'market', label: t('nav.market', 'Demand Forecast'), icon: <TrendingUp size={16} /> },
             { id: 'listings', label: t('nav.listings', 'Produce Listings'), icon: <ShoppingBag size={16} /> },
-            { id: 'create-product', label: t('nav.createProduct', 'Create a Product'), icon: <Plus size={16} /> },
             { id: 'orders', label: t('nav.orders', 'Orders Received'), icon: <Package size={16} /> },
           ]
         }

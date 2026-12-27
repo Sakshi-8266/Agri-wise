@@ -3,7 +3,7 @@ import { Sprout } from 'lucide-react';
 
 /**
  * Minimal AgriWise Botanical Loader
- * Shows only the clean dual-ring rotating emblem with centered sprout.
+ * Centered dual-ring rotating emblem with centered sprout.
  */
 export default function WavyProgressLoader({
   text = 'Loading...',
@@ -11,10 +11,10 @@ export default function WavyProgressLoader({
   color = '#2F6B3E',
   accentColor = '#C68314',
 }) {
-  const ringSize = compact ? 30 : 56;
-  const innerInset = compact ? 4 : 7;
-  const badgeSize = compact ? 16 : 30;
-  const iconSize = compact ? 10 : 16;
+  const ringSize = compact ? 30 : 88;
+  const innerInset = compact ? 4 : 11;
+  const badgeSize = compact ? 16 : 48;
+  const iconSize = compact ? 10 : 25;
 
   const emblem = (
     <div
@@ -22,7 +22,6 @@ export default function WavyProgressLoader({
         position: 'relative',
         width: `${ringSize}px`,
         height: `${ringSize}px`,
-        margin: compact ? 0 : '0 auto',
         display: 'inline-flex',
         alignItems: 'center',
         justifyContent: 'center',
@@ -36,7 +35,7 @@ export default function WavyProgressLoader({
           position: 'absolute',
           inset: 0,
           borderRadius: '50%',
-          border: `${compact ? '2.2px' : '3px'} solid #E8F2EA`,
+          border: `${compact ? '2.2px' : '4.2px'} solid #E8F2EA`,
           borderTopColor: color,
           borderRightColor: '#6EC081',
           boxSizing: 'border-box',
@@ -50,9 +49,9 @@ export default function WavyProgressLoader({
           position: 'absolute',
           inset: `${innerInset}px`,
           borderRadius: '50%',
-          border: `${compact ? '1.6px' : '2px'} solid transparent`,
+          border: `${compact ? '1.6px' : '2.6px'} solid transparent`,
           borderBottomColor: accentColor,
-          opacity: 0.78,
+          opacity: 0.82,
           boxSizing: 'border-box',
         }}
       />
@@ -104,10 +103,11 @@ export default function WavyProgressLoader({
       aria-live="polite"
       aria-label={text}
       style={{
+        width: '100%',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        padding: '16px',
+        padding: '24px',
       }}
     >
       {emblem}

@@ -72,10 +72,8 @@ export default function FarmerDashboard({ onNavigate }) {
 
   if (loading) {
     return (
-      <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '60vh' }}>
-        <div style={{ maxWidth: '460px', width: '100%', textAlign: 'center', padding: '32px' }}>
-          <WavyProgressLoader text={t('dashboard.loadingIntel', 'Synthesizing Bharat Agri-Stack & Field Intelligence...')} />
-        </div>
+      <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '72vh', width: '100%' }}>
+        <WavyProgressLoader text={t('dashboard.loadingIntel', 'Synthesizing Bharat Agri-Stack & Field Intelligence...')} />
       </div>
     );
   }
